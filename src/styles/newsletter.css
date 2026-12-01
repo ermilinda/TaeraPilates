@@ -2904,3 +2904,1213 @@ img { display: block; max-width: 100%; }
   .class-panels__cta-text { writing-mode: horizontal-tb; transform: none; font-size: 12px; }
   .class-panels__cta-icon { width: 44px; height: 44px; font-size: 15px; }
 }
+
+/* =========================================================
+   Page colour themes ("Colors" in the Variants panel)
+   Everything below the hero video sits on ONE background
+   colour – no light/dark split between sections. All colours
+   come from the TÆRA palette.
+   ========================================================= */
+.nl {
+  --page-bg: var(--espresso);
+  --page-fg: var(--ivory);
+  --page-accent: var(--sand);
+  --page-on-accent: var(--espresso);
+}
+.nl[data-theme="2"] { --page-bg: var(--burgundy); }
+.nl[data-theme="3"] { --page-bg: var(--olive); }
+.nl:is([data-theme="4"], [data-theme="5"], [data-theme="6"]) {
+  --page-fg: var(--espresso);
+  --page-accent: var(--burgundy);
+  --page-on-accent: var(--ivory);
+}
+.nl[data-theme="4"] { --page-bg: var(--taupe); }
+.nl[data-theme="5"] { --page-bg: var(--sand); }
+.nl[data-theme="6"] { --page-bg: var(--ivory); }
+.nl {
+  --page-soft: color-mix(in srgb, var(--page-fg) 70%, transparent);
+  --page-faint: color-mix(in srgb, var(--page-fg) 50%, transparent);
+  --page-surface: color-mix(in srgb, var(--page-fg) 6%, transparent);
+  --page-line: color-mix(in srgb, var(--page-fg) 18%, transparent);
+  background: var(--page-bg);
+  color: var(--page-fg);
+  transition: background-color 400ms ease;
+}
+body:has(.nl) { background: var(--espresso); }
+body:has(.nl[data-theme="2"]) { background: var(--burgundy); }
+body:has(.nl[data-theme="3"]) { background: var(--olive); }
+body:has(.nl[data-theme="4"]) { background: var(--taupe); }
+body:has(.nl[data-theme="5"]) { background: var(--sand); }
+body:has(.nl[data-theme="6"]) { background: var(--ivory); }
+
+/* Variants panel: colour swatch in the "Colors" options */
+.section-rail__swatch {
+  width: 8px;
+  height: 8px;
+  margin-right: 3px;
+  display: inline-block;
+  vertical-align: -1px;
+  border: 1px solid rgba(239, 229, 220, 0.45);
+  border-radius: 50%;
+}
+
+/* Opening card */
+.opening__panel {
+  border: 1px solid var(--page-line);
+  background: var(--page-surface);
+  box-shadow: none;
+  color: var(--page-fg);
+}
+.opening__meta { color: var(--page-faint); }
+.opening__title { color: var(--page-fg); }
+.opening__text { color: var(--page-soft); }
+.opening__content .countdown-pills__pill { color: var(--page-faint); }
+.opening__content .countdown-pills__pill strong { color: var(--page-fg); }
+.opening__cta,
+.opening__cta:hover { background: var(--page-accent); color: var(--page-on-accent); }
+.opening__floating-date { border: 1px solid rgba(239, 229, 220, 0.16); }
+
+/* Letter */
+.letter__card { background: var(--page-surface); box-shadow: none; }
+.letter__pill { border-color: var(--page-line); color: var(--page-soft); }
+.letter__pill i,
+.letter__city i { background: var(--page-accent); }
+.letter__heading h2 { color: var(--page-fg); }
+.letter__copy { color: var(--page-soft); }
+.letter__mail { background: var(--page-bg); color: var(--page-on-accent); }
+.letter__mail::before { background: var(--page-accent); }
+.letter__city,
+.letter__features { background: var(--page-surface); color: var(--page-soft); }
+.letter__cta,
+.letter__cta:hover { background: var(--page-accent); color: var(--page-on-accent); }
+.letter__cta > span { background: var(--page-on-accent); color: var(--page-accent); }
+
+/* Classes – shared + versions 01–09 */
+.classes,
+.nl:is([data-classes-variant="10"], [data-classes-variant="11"], [data-classes-variant="12"]) .classes { background: transparent; }
+.classes__heading p { color: var(--page-accent); }
+.classes__heading > span { color: var(--page-soft); }
+.classes__card-arrow { background: var(--page-bg); }
+.classes__card-arrow::before,
+.classes__card-arrow::after { box-shadow: 4px -4px 0 4px var(--page-bg); }
+.classes__card-arrow span { background: var(--page-accent); color: var(--page-on-accent); }
+.classes__benefits span { border-color: var(--page-line); color: var(--page-soft); }
+.classes__benefits span::before { color: var(--page-accent); }
+.classes__cta,
+.classes__cta:hover { background: var(--page-accent); color: var(--page-on-accent); }
+.classes__cta > span { background: var(--page-on-accent); color: var(--page-accent); }
+.class-stack__photo { box-shadow: 0 0 0 10px var(--page-bg); }
+.class-stack__text p { color: var(--page-soft); }
+.class-stack__text li { color: var(--page-fg); }
+.class-stack__text li svg { stroke: var(--page-accent); }
+.class-stack__cta,
+.class-stack__cta:hover { background: var(--page-accent); color: var(--page-on-accent); }
+.class-stack__cta span { background: var(--page-on-accent); color: var(--page-accent); }
+
+/* Classes 10–12 */
+.nl[data-classes-variant="10"] .class-showcase,
+.nl[data-classes-variant="11"] .class-bento,
+.nl[data-classes-variant="12"] .class-panels {
+  --showcase-accent: var(--page-accent);
+  color: var(--page-fg);
+}
+.class-showcase__headline,
+.class-showcase__item h3,
+.class-bento__card-copy h3,
+.class-panels__lead,
+.title-lockup { color: var(--page-fg); }
+.class-showcase__muted,
+.class-bento__intro p,
+.class-bento__card-copy > span,
+.class-bento__card-copy p { color: var(--page-soft); }
+.class-showcase__item p { color: var(--page-faint); }
+.class-showcase__chip,
+.title-lockup__tag,
+.class-showcase__cta,
+.class-showcase__cta:hover,
+.class-bento__badge,
+.class-bento__cta,
+.class-bento__cta:hover,
+.class-panels__cta,
+.class-panels__cta:hover { color: var(--page-on-accent); }
+.class-showcase__cta:hover,
+.class-bento__cta:hover,
+.class-panels__cta:hover { background: color-mix(in srgb, var(--page-accent) 86%, var(--page-fg)); }
+.class-showcase__cta span,
+.class-bento__cta span,
+.class-panels__cta-icon { background: var(--page-on-accent); color: var(--page-accent); }
+.class-showcase__photo,
+.class-bento__hero,
+.class-panels__panel { background: var(--page-surface); }
+.class-bento__card { background: var(--page-surface); }
+.title-lockup__tag { background: var(--page-accent); }
+.title-lockup__word { color: var(--page-accent); }
+/* text that sits on top of photos stays light on every theme */
+.class-panels__num { color: var(--sand); }
+
+/* Details */
+.facts__item + .facts__item { border-left-color: var(--page-line); }
+.facts__label { color: var(--page-accent); }
+
+/* Footer 09 – no card edge, it continues the page colour */
+.nl[data-footer-variant="9"] #footer { padding: 0; }
+.nl[data-footer-variant="9"] .taera-footer {
+  border-radius: 0;
+  background: var(--page-bg);
+  box-shadow: none;
+  color: var(--page-fg);
+}
+.taera-footer__shade {
+  background: radial-gradient(70% 55% at 50% 45%, color-mix(in srgb, var(--page-accent) 10%, transparent) 0%, transparent 100%);
+}
+/* start exactly in the page colour – glow + grain fade in, so there is no edge with the section above */
+.nl[data-footer-variant="9"] :is(.taera-footer__shade, .taera-footer__grain) {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
+}
+.taera-footer__tagline { color: var(--page-soft); }
+.taera-footer__mark { border-color: color-mix(in srgb, var(--page-fg) 85%, transparent); }
+.nl:is([data-theme="4"], [data-theme="5"], [data-theme="6"]) .taera-footer__mark img { filter: brightness(0.25); }
+.taera-footer__lead h2 { color: var(--page-fg); }
+.taera-footer__lead h2 span { background: none; color: var(--page-accent); }
+.taera-footer__actions a { border-color: color-mix(in srgb, var(--page-fg) 32%, transparent); color: var(--page-fg); }
+.taera-footer__actions a:hover { border-color: var(--page-fg); background: var(--page-fg); color: var(--page-bg); }
+.taera-footer__contact,
+.taera-footer__contact a:hover { color: var(--page-fg); }
+.taera-footer__city { color: var(--page-soft); }
+.taera-footer__wordmark,
+.taera-footer__wordmark:hover { color: var(--page-fg); }
+.taera-footer__letter {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--page-fg) 0%, transparent) 6%,
+    color-mix(in srgb, var(--page-fg) 22%, transparent) 30%,
+    color-mix(in srgb, var(--page-fg) 72%, transparent) 62%,
+    var(--page-fg) 94%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+@media (min-width: 761px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .nl[data-footer-variant="9"] #footer { height: 165svh; }
+  .nl[data-footer-variant="9"] .taera-footer { top: 0; height: 100svh; }
+}
+
+@media (max-width: 760px) {
+  .letter__mail { background: var(--page-accent); color: var(--page-on-accent); }
+  .class-stack__photo { box-shadow: 0 0 0 8px var(--page-bg); }
+  .nl[data-footer-variant="9"] #footer { padding: 0; }
+  .nl[data-footer-variant="9"] .taera-footer { border-radius: 0; }
+}
+
+/* =========================================================
+   Opening 08 – "Grand OPENING" poster with marquee bands
+   Two bands cross in the middle and scroll nonstop in
+   opposite directions. Colours follow the page theme.
+   ========================================================= */
+.opening-poster { display: none; }
+.nl[data-opening-variant="8"] .opening {
+  max-width: none;
+  display: block;
+  padding: clamp(64px, 7vw, 110px) 0 clamp(64px, 7vw, 110px);
+  overflow: hidden;
+  overflow: clip;
+}
+.nl[data-opening-variant="8"] .opening__panel { display: none; }
+.nl[data-opening-variant="8"] .opening-poster { display: block; color: var(--page-fg); }
+
+.opening-poster__head {
+  padding-inline: var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.opening-poster__kicker {
+  margin: 0 0 clamp(18px, 2.2vw, 32px);
+  font-size: clamp(16px, 1.55vw, 22px);
+  font-weight: 500;
+}
+.opening-poster__title {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.1em;
+  font-size: clamp(56px, 8.6vw, 132px);
+  font-weight: 400;
+  line-height: 1;
+}
+.opening-poster__grand {
+  padding: 0.05em 0.28em 0.12em;
+  background: var(--page-fg);
+  color: var(--page-bg);
+  font-family: var(--sans);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.opening-poster__opening {
+  margin-top: -0.02em;
+  font-family: 'Antonio', var(--sans);
+  font-size: 1.42em;
+  font-weight: 200;
+  line-height: 0.82;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.opening-poster__sub {
+  position: relative;
+  margin: -0.15em 0 0;
+  font-size: clamp(16px, 1.65vw, 24px);
+  font-weight: 400;
+}
+
+/* Bands */
+.opening-poster__bands {
+  position: relative;
+  height: clamp(190px, 21vw, 320px);
+  margin-block: clamp(36px, 5vw, 80px);
+}
+.opening-poster__band {
+  position: absolute;
+  top: 50%;
+  left: -12%;
+  right: -12%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.opening-poster__band--a {
+  z-index: 1;
+  padding: 0.12em 0 0.06em;
+  background: var(--page-accent);
+  color: var(--page-on-accent);
+  font-family: 'Antonio', var(--sans);
+  font-size: clamp(34px, 4.6vw, 70px);
+  font-weight: 600;
+  line-height: 1.1;
+  text-transform: uppercase;
+  transform: translateY(-50%) rotate(-3.4deg);
+}
+.opening-poster__band--b {
+  z-index: 2;
+  padding: 0.28em 0 0.3em;
+  background: var(--page-fg);
+  color: var(--page-bg);
+  font-family: var(--sans);
+  font-size: clamp(28px, 3.6vw, 54px);
+  font-weight: 600;
+  line-height: 1;
+  transform: translateY(-50%) rotate(3.4deg);
+}
+.marquee__track {
+  width: max-content;
+  display: flex;
+  animation: opening-marquee 42s linear infinite;
+  will-change: transform;
+}
+.opening-poster__band--b .marquee__track {
+  animation-duration: 36s;
+  animation-direction: reverse;
+}
+.marquee__group {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding-right: 0.45em;
+}
+.marquee__sparkle {
+  width: 0.62em;
+  height: 0.62em;
+  fill: currentColor;
+}
+.marquee__dot { font-weight: 700; }
+@keyframes opening-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+/* Date / doors / studio + call to action */
+.opening-poster__bottom {
+  max-width: calc(1120px + var(--gutter) * 2);
+  margin: 0 auto;
+  padding-inline: var(--gutter);
+}
+.opening-poster__facts {
+  margin: 0 0 clamp(18px, 2vw, 28px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 24px;
+}
+.opening-poster__facts div:nth-child(2) { text-align: center; }
+.opening-poster__facts div:nth-child(3) { text-align: right; }
+.opening-poster__facts dt {
+  font-size: clamp(24px, 2.6vw, 38px);
+  font-weight: 600;
+  line-height: 1.1;
+  text-transform: none;
+}
+.opening-poster__facts div:nth-child(2) dt { text-transform: uppercase; }
+.opening-poster__facts dd {
+  margin: 4px 0 0;
+  color: var(--page-soft);
+  font-size: clamp(12px, 1.1vw, 15px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.opening-poster__card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  border: 1.5px solid color-mix(in srgb, var(--page-fg) 55%, transparent);
+  border-radius: 26px;
+}
+.opening-poster__card-title {
+  margin: 0;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  padding: 26px clamp(28px, 4vw, 56px) 26px clamp(24px, 3.4vw, 46px);
+  border-right: 1.5px solid color-mix(in srgb, var(--page-fg) 55%, transparent);
+  font-size: clamp(22px, 2.4vw, 34px);
+  font-weight: 600;
+  line-height: 1.15;
+}
+.opening-poster__card-text {
+  max-width: 21em;
+  margin: 0;
+  padding: 20px clamp(24px, 3.4vw, 46px);
+  color: var(--page-fg);
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.45;
+}
+.opening-poster__card-text strong { font-weight: 600; }
+.opening-poster__card-end {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px 18px 0;
+}
+.opening-poster__cta,
+.opening-poster__cta:hover {
+  min-height: 58px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 30px;
+  border-radius: 14px;
+  background: var(--page-accent);
+  color: var(--page-on-accent);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 250ms ease;
+}
+.opening-poster__cta:hover { background: color-mix(in srgb, var(--page-accent) 86%, var(--page-fg)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track { animation: none; }
+}
+
+@media (max-width: 760px) {
+  .opening-poster__title { flex-direction: column; align-items: center; gap: 0.12em; font-size: clamp(54px, 16vw, 72px); }
+  .opening-poster__opening { font-size: 1.3em; }
+  .opening-poster__sub { margin-top: 10px; }
+  .opening-poster__bands { height: 150px; margin-block: 28px; }
+  .opening-poster__band--a { font-size: 30px; transform: translateY(-50%) rotate(-5deg); }
+  .opening-poster__band--b { font-size: 24px; transform: translateY(-50%) rotate(5deg); }
+  .opening-poster__facts { gap: 10px; }
+  .opening-poster__facts dt { font-size: 19px; }
+  .opening-poster__facts dd { font-size: 10px; letter-spacing: 0.05em; }
+  .opening-poster__card { grid-template-columns: 1fr; border-radius: 22px; }
+  .opening-poster__card-title {
+    padding: 22px 22px 16px;
+    border-right: 0;
+    border-bottom: 1.5px solid color-mix(in srgb, var(--page-fg) 55%, transparent);
+  }
+  .opening-poster__card-text { padding: 16px 22px 6px; }
+  .opening-poster__card-end { justify-content: space-between; padding: 6px 12px 12px 22px; }
+  .opening-poster__cta { min-height: 50px; padding: 0 24px; font-size: 15px; }
+}
+
+/* =========================================================
+   Two fonts for the whole page: Jost for all text, and the
+   script (Mrs Saint Delafield) only for "Coming soon" on the
+   video. The TÆRA lettering comes from the logo artwork.
+   ========================================================= */
+.nl {
+  --serif: var(--sans);
+}
+.nl :is(button, input, select, textarea) { font-family: var(--sans); }
+.video-intro__copy strong { font-size: clamp(48px, 7vw, 104px); letter-spacing: -0.03em; }
+.hero__headline p { font-size: clamp(20px, 1.9vw, 28px); }
+.letter__heading h2 {
+  font-size: 54px;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.classes__heading h2 {
+  font-size: clamp(46px, 6.2vw, 78px);
+  font-weight: 300;
+  line-height: 0.95;
+}
+.opening__date-day,
+.opening__floating-date strong { font-weight: 300; }
+.facts__value { font-size: 40px; font-weight: 300; }
+.class-stack__text h3 {
+  font-size: clamp(34px, 3.8vw, 52px);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+/* TÆRA in the lockup + poster card = the logo, tinted with the text colour */
+.title-lockup__big,
+.opening-poster__logo {
+  display: block;
+  flex: 0 0 auto;
+  background: currentColor;
+  -webkit-mask: url('../assets/logo-taera-mark.png') center / contain no-repeat;
+  mask: url('../assets/logo-taera-mark.png') center / contain no-repeat;
+}
+.title-lockup__big {
+  width: calc(0.66em * 1577 / 338);
+  height: 0.66em;
+}
+.title-lockup__word {
+  font-family: var(--sans);
+  font-size: 0.34em;
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  line-height: 0.8;
+}
+.opening-poster__logo {
+  width: calc(30px * 1577 / 338);
+  height: 30px;
+}
+
+/* Poster: OPENING + band in Jost instead of the condensed font */
+.opening-poster__kicker { margin-bottom: clamp(22px, 2.6vw, 36px); }
+.opening-poster__title {
+  align-items: center;
+  gap: 0.24em;
+  font-size: clamp(44px, 5.8vw, 88px);
+}
+.opening-poster__sub { margin-top: clamp(22px, 2.4vw, 34px); }
+.opening-poster__opening {
+  margin-top: 0;
+  font-family: var(--sans);
+  font-size: 1em;
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+.opening-poster__band--a {
+  font-family: var(--sans);
+  font-size: clamp(26px, 3.3vw, 48px);
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 760px) {
+  .letter__heading h2 { font-size: 40px; }
+  .classes__heading h2 { font-size: clamp(36px, 9vw, 48px); }
+  .facts__value { font-size: 24px; }
+  .opening-poster__title { font-size: clamp(42px, 12vw, 56px); gap: 0.16em; }
+  .opening-poster__opening { font-size: 0.86em; }
+  .opening-poster__sub { margin-top: 18px; }
+  .opening-poster__band--a { font-size: 24px; }
+  .opening-poster__logo { width: calc(24px * 1577 / 338); height: 24px; }
+}
+
+/* =========================================================
+   Opening 09 – Ticket
+   A slightly tilted ticket with a perforated "Founding
+   member" stub, on a softly patterned background. Colours
+   follow the page theme (ticket = text colour, ink = page).
+   ========================================================= */
+.opening-ticket { display: none; }
+.nl[data-opening-variant="9"] .opening {
+  position: relative;
+  max-width: none;
+  display: block;
+  padding: clamp(80px, 9vw, 140px) var(--gutter) clamp(64px, 7vw, 110px);
+  overflow: hidden;
+  overflow: clip;
+}
+.nl[data-opening-variant="9"] .opening__panel { display: none; }
+.nl[data-opening-variant="9"] .opening-ticket { display: block; }
+
+.opening-ticket__waves {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  /* fade the pattern out at the top and bottom so there is no hard section edge */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+.opening-ticket__waves path {
+  fill: none;
+  stroke: var(--page-fg);
+  stroke-opacity: 0.05;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.opening-ticket__ticket {
+  --ticket-bg: var(--page-fg);
+  --ticket-ink: var(--page-bg);
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 23%);
+  border-radius: 30px;
+  background: var(--ticket-bg);
+  color: var(--ticket-ink);
+  box-shadow: 0 34px 80px rgba(0, 0, 0, 0.32);
+  rotate: -1.6deg;
+}
+
+/* Main part */
+.opening-ticket__main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(28px, 4.4vw, 64px) clamp(28px, 4.4vw, 64px) clamp(26px, 3vw, 44px);
+}
+.opening-ticket__kicker {
+  margin: 0 0 clamp(14px, 1.6vw, 22px);
+  font-size: clamp(15px, 1.5vw, 21px);
+  font-weight: 500;
+}
+.opening-ticket__title {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2em;
+  color: var(--ticket-ink);
+  font-size: clamp(40px, 5.4vw, 80px);
+  font-weight: 400;
+  line-height: 1;
+}
+.opening-ticket__grand {
+  padding: 0.04em 0.26em 0.1em;
+  background: var(--ticket-ink);
+  color: var(--ticket-bg);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.opening-ticket__opening {
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.opening-ticket__sub {
+  margin: clamp(16px, 1.8vw, 24px) 0 0;
+  font-size: clamp(15px, 1.5vw, 20px);
+  font-weight: 400;
+}
+.opening-ticket__facts {
+  margin: clamp(44px, 6.4vw, 100px) 0 0;
+  padding-top: clamp(16px, 1.8vw, 24px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1.5px solid var(--ticket-ink);
+}
+.opening-ticket__facts div + div {
+  padding-left: clamp(16px, 2.6vw, 40px);
+  border-left: 1.5px solid var(--ticket-ink);
+}
+.opening-ticket__facts dt {
+  font-size: clamp(20px, 2.4vw, 34px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+.opening-ticket__facts div:nth-child(2) dt { text-transform: uppercase; }
+.opening-ticket__facts dd {
+  margin: 4px 0 0;
+  font-size: clamp(11px, 1vw, 14px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Tear-off stub */
+.opening-ticket__stub {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: clamp(28px, 3.4vw, 48px) 20px;
+  border-left: 2px dashed color-mix(in srgb, var(--ticket-ink) 40%, transparent);
+  text-align: center;
+}
+.opening-ticket__stub::before,
+.opening-ticket__stub::after {
+  content: '';
+  position: absolute;
+  left: -18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--page-bg);
+}
+.opening-ticket__stub::before { top: -17px; }
+.opening-ticket__stub::after { bottom: -17px; }
+.opening-ticket__member {
+  font-size: clamp(11px, 1vw, 14px);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.opening-ticket__date {
+  font-size: clamp(52px, 6.4vw, 100px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.opening-ticket__logo {
+  width: calc(22px * 1577 / 338);
+  height: 22px;
+  background: currentColor;
+  -webkit-mask: url('../assets/logo-taera-mark.png') center / contain no-repeat;
+  mask: url('../assets/logo-taera-mark.png') center / contain no-repeat;
+}
+.opening-ticket__barcode {
+  width: 82%;
+  height: 46px;
+  background: repeating-linear-gradient(90deg,
+    var(--ticket-ink) 0 2px, transparent 2px 4px,
+    var(--ticket-ink) 4px 5px, transparent 5px 7px,
+    var(--ticket-ink) 7px 10px, transparent 10px 12px,
+    var(--ticket-ink) 12px 13px, transparent 13px 16px);
+}
+
+/* Countdown + call to action under the ticket */
+.opening-ticket__bottom {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(44px, 5vw, 72px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 32px;
+}
+.opening-ticket__bottom .countdown-pills { gap: 6px 14px; }
+.opening-ticket__bottom .countdown-pills__pill {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--page-fg);
+  font-size: clamp(16px, 1.5vw, 21px);
+}
+.opening-ticket__bottom .countdown-pills__pill strong { color: var(--page-fg); font-weight: 600; }
+.opening-ticket__cta,
+.opening-ticket__cta:hover {
+  min-height: 56px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 32px;
+  border-radius: 14px;
+  background: var(--page-accent);
+  color: var(--page-on-accent);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 250ms ease;
+}
+.opening-ticket__cta:hover { background: color-mix(in srgb, var(--page-accent) 86%, var(--page-fg)); }
+
+@media (max-width: 760px) {
+  .nl[data-opening-variant="9"] .opening { padding: 56px 18px 56px; }
+  .opening-ticket__ticket { grid-template-columns: minmax(0, 1fr); border-radius: 22px; rotate: -1deg; }
+  .opening-ticket__title { flex-direction: column; align-items: flex-start; gap: 0.12em; font-size: 42px; }
+  .opening-ticket__facts { margin-top: 32px; }
+  .opening-ticket__facts div + div { padding-left: 10px; }
+  .opening-ticket__facts dt { font-size: 17px; }
+  .opening-ticket__facts dd { font-size: 9px; letter-spacing: 0.04em; }
+  .opening-ticket__stub {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    padding: 22px 24px 24px;
+    border-top: 2px dashed color-mix(in srgb, var(--ticket-ink) 40%, transparent);
+    border-left: 0;
+    text-align: left;
+  }
+  .opening-ticket__stub::before { top: -18px; left: -17px; }
+  .opening-ticket__stub::after { top: -18px; bottom: auto; left: auto; right: -17px; }
+  .opening-ticket__date { font-size: 52px; }
+  .opening-ticket__barcode { width: 100%; height: 38px; }
+  .opening-ticket__bottom { flex-direction: column; }
+}
+
+/* =========================================================
+   Opening 10 – "Body • Mind • Soul" poster
+   The section pins to the screen while a single-line drawing
+   of a woman on a reformer draws itself as you scroll.
+   ========================================================= */
+.opening-art { display: none; }
+.nl:is([data-opening-variant="10"], [data-opening-variant="11"]) .opening {
+  max-width: none;
+  display: block;
+  padding: 0;
+}
+.nl:is([data-opening-variant="10"], [data-opening-variant="11"]) .opening__panel { display: none; }
+.nl:is([data-opening-variant="10"], [data-opening-variant="11"]) .opening-art {
+  display: block;
+  color: var(--page-fg);
+  text-align: center;
+}
+.opening-art__sticky {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(28px, 4.5svh, 60px) var(--gutter);
+  overflow: hidden;
+  overflow: clip;
+}
+.opening-art__inner {
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.opening-art__title {
+  margin: 0;
+  color: var(--page-fg);
+  font-size: clamp(30px, 4.8vw, 72px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.opening-art__title i {
+  /* round dot, soft burgundy (palette burgundy mixed with ivory) */
+  width: 0.2em;
+  height: 0.2em;
+  margin: 0 0.32em;
+  display: inline-block;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--art-dot, color-mix(in srgb, var(--burgundy) 45%, var(--ivory)));
+  color: transparent;
+  font-style: normal;
+  vertical-align: 0.24em;
+}
+.nl[data-theme="2"] { --art-dot: color-mix(in srgb, var(--burgundy) 25%, var(--ivory)); }
+.nl:is([data-theme="4"], [data-theme="5"], [data-theme="6"]) { --art-dot: var(--burgundy); }
+.opening-art__sub {
+  margin: clamp(10px, 1.4svh, 16px) 0 0;
+  color: var(--page-soft);
+  font-size: clamp(16px, 1.6vw, 24px);
+  font-style: italic;
+  font-weight: 300;
+}
+.opening-art__meta {
+  margin-top: clamp(16px, 3svh, 34px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: clamp(14px, 2vw, 28px);
+  text-transform: uppercase;
+}
+.opening-art__meta p { margin: 0; }
+.opening-art__meta strong {
+  display: block;
+  color: var(--page-fg);
+  font-size: clamp(19px, 2.3vw, 33px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+.opening-art__when { text-align: right; }
+.opening-art__where { text-align: left; }
+.opening-art__where small {
+  display: block;
+  margin-top: 8px;
+  color: var(--page-soft);
+  font-size: clamp(12px, 1vw, 15px);
+  font-style: italic;
+  font-weight: 300;
+  text-transform: none;
+}
+.opening-art__divider {
+  width: 1.5px;
+  align-self: stretch;
+  background: color-mix(in srgb, var(--page-fg) 60%, transparent);
+}
+.opening-art__drawing {
+  width: auto;
+  max-width: 100%;
+  height: clamp(200px, 42svh, 460px);
+  margin: clamp(12px, 2svh, 24px) 0;
+  color: var(--page-fg);
+}
+.reformer-art { overflow: visible; }
+.reformer-art__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+/* reformer fades in from the left, like the cropped product photo */
+.reformer-art {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%);
+}
+.reformer-art__labels {
+  opacity: var(--labels, 1);
+  transform: translateY(calc((1 - var(--labels, 1)) * 12px));
+}
+.reformer-art__label rect,
+.reformer-art__label path { fill: color-mix(in srgb, var(--page-fg) 12%, transparent); }
+.reformer-art__label text {
+  fill: var(--page-fg);
+  font-family: var(--sans);
+  font-size: 26px;
+  font-weight: 400;
+}
+/* before the scroll effect starts, the drawing is empty (it draws in as you scroll) */
+.opening-art__drawing.is-scroll-drawn .reformer-art__line { stroke-dashoffset: 1; }
+
+@media (min-width: 761px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .nl:is([data-opening-variant="10"], [data-opening-variant="11"]) .opening-art { height: 180svh; }
+  .opening-art__sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .opening-art__sticky { min-height: 0; padding: 56px 18px 64px; }
+  .opening-art__title { font-size: clamp(22px, 7.2vw, 34px); white-space: nowrap; }
+  .opening-art__title i { margin: 0 0.24em; }
+  .opening-art__meta strong { font-size: 18px; }
+  .opening-art__drawing { height: auto; width: 100%; }
+}
+
+/* =========================================================
+   Footer 10 – "Card lifts, TÆRA below"
+   The contact card has the page colour (no edge with the
+   section above). On desktop the footer pins, the card's
+   bottom edge lifts and reveals a darker stage where the
+   TÆRA letters rise one by one (same effect as Footer 09).
+   ========================================================= */
+.footer-lift { display: none; }
+.nl[data-footer-variant="10"] #footer { padding: 0; background: transparent; }
+.nl[data-footer-variant="10"] #footer > :not(.footer-lift) { display: none; }
+.nl[data-footer-variant="10"] .footer-lift {
+  --lift: 1;
+  --lift-under: color-mix(in srgb, var(--page-bg) 58%, #000);
+  --lift-radius: clamp(28px, 3.4vw, 52px);
+  display: block;
+  color: var(--page-fg);
+}
+.nl:is([data-theme="4"], [data-theme="5"], [data-theme="6"]) .footer-lift {
+  --lift-under: color-mix(in srgb, var(--page-bg) 86%, var(--page-fg));
+}
+.footer-lift__stage {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow: clip;
+  background: var(--lift-under);
+}
+
+/* Card */
+.footer-lift__card {
+  position: relative;
+  z-index: 2;
+  order: -1;
+  border-radius: 0 0 var(--lift-radius) var(--lift-radius);
+  background: var(--page-bg);
+}
+.footer-lift__content {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  padding: clamp(72px, 11svh, 150px) clamp(24px, 8.4vw, 140px) clamp(56px, 8svh, 100px);
+}
+.footer-lift__lead h2 {
+  margin: 0;
+  color: var(--page-fg);
+  font-size: clamp(44px, 6.6vw, 100px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.footer-lift__lead h2 span {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--page-accent) 75%, var(--page-fg)) 0%, var(--page-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.footer-lift__actions {
+  margin-top: clamp(22px, 3svh, 36px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-lift__actions a {
+  min-height: 58px;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 26px;
+  border: 1.5px solid color-mix(in srgb, var(--page-fg) 45%, transparent);
+  border-radius: 999px;
+  color: var(--page-fg);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background 250ms ease, color 250ms ease, border-color 250ms ease;
+}
+.footer-lift__actions a span { font-size: 16px; letter-spacing: 0; transition: transform 250ms ease; }
+.footer-lift__actions a.is-filled,
+.footer-lift__actions a:hover {
+  border-color: var(--page-fg);
+  background: var(--page-fg);
+  color: var(--page-bg);
+}
+.footer-lift__actions a:hover span { transform: translateX(3px); }
+.footer-lift__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  color: var(--page-fg);
+  font-size: clamp(17px, 1.6vw, 24px);
+  font-style: normal;
+  line-height: 1.3;
+  text-align: right;
+}
+.footer-lift__contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  color: inherit;
+  text-decoration: none;
+}
+.footer-lift__contact a:hover { color: var(--page-fg); }
+.footer-lift__contact a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.footer-lift__contact p { margin: 0; color: var(--page-soft); }
+
+/* TÆRA below the card */
+.footer-lift__wordmark {
+  display: flex;
+  justify-content: space-between;
+  padding: clamp(20px, 3svh, 40px) clamp(14px, 3.6vw, 60px) 0;
+  margin-bottom: -0.08em;
+  color: var(--page-fg);
+  font-size: min(29cqi, 50svh);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+.footer-lift__wordmark:hover { color: var(--page-fg); }
+.footer-lift__letter {
+  display: block;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--page-fg) 66%, var(--lift-under)) 0%,
+    color-mix(in srgb, var(--page-fg) 60%, var(--lift-under)) 38%,
+    color-mix(in srgb, var(--page-fg) 26%, var(--lift-under)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: translate3d(0, calc((1 - var(--letter-progress, 1)) * 1.05em), 0);
+  opacity: calc(0.1 + var(--letter-progress, 1) * 0.9);
+  transition: translate 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.footer-lift--scroll .footer-lift__letter { will-change: transform, opacity; }
+.footer-lift__wordmark:hover .footer-lift__letter { translate: 0 -0.035em; }
+
+/* Desktop: pin the footer and lift the card */
+@media (min-width: 761px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .nl[data-footer-variant="10"] .footer-lift { height: 170svh; }
+  .footer-lift__stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: block;
+  }
+  .footer-lift__card {
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+    clip-path: inset(0 0 calc(var(--lift) * 40%) 0 round 0 0 calc(var(--lift) * var(--lift-radius)) calc(var(--lift) * var(--lift-radius)));
+  }
+  .footer-lift__content {
+    position: absolute;
+    inset: 0 0 40% 0;
+    align-items: center;
+    padding-block: clamp(32px, 6svh, 80px) 0;
+  }
+  .footer-lift__wordmark {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .footer-lift__content { flex-direction: column; align-items: flex-start; gap: 32px; padding: 64px 22px 44px; }
+  .footer-lift__lead h2 { font-size: clamp(40px, 11.5vw, 52px); }
+  .footer-lift__actions a { min-height: 46px; padding: 0 20px; font-size: 11px; }
+  .footer-lift__contact { align-items: flex-start; text-align: left; font-size: 17px; }
+  .footer-lift__wordmark { padding: 26px 12px 0; font-size: 31cqi; }
+  .nl[data-footer-variant="10"] .footer-lift { padding-bottom: 64px; background: var(--lift-under); }
+}
+
+/* =========================================================
+   Big footer TÆRA (Footer 09 + 10) in the logo's letters:
+   thin serif like the logo instead of heavy Jost 800.
+   Each letter is the logo artwork used as a mask, so the
+   colour gradient + the rise-on-scroll effect stay the same.
+   ========================================================= */
+.taera-footer__wordmark,
+.footer-lift__wordmark {
+  align-items: flex-end;
+  font-weight: 400;
+}
+.taera-footer__letter,
+.footer-lift__letter {
+  flex: 0 0 auto;
+  width: calc(0.62em * var(--ratio));
+  height: 0.62em;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  -webkit-mask: var(--mask) center / contain no-repeat;
+  mask: var(--mask) center / contain no-repeat;
+}
+/* thin strokes need a softer fade so the tops stay visible */
+.taera-footer__letter {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--page-fg) 28%, transparent) 0%,
+    color-mix(in srgb, var(--page-fg) 60%, transparent) 40%,
+    var(--page-fg) 100%);
+}
+.footer-lift__letter {
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--page-fg) 82%, var(--lift-under)) 0%,
+    color-mix(in srgb, var(--page-fg) 70%, var(--lift-under)) 45%,
+    color-mix(in srgb, var(--page-fg) 38%, var(--lift-under)) 100%);
+}
+.taera-footer__wordmark { margin-bottom: 0; padding-bottom: clamp(18px, 3svh, 36px); }
+.footer-lift__wordmark { margin-bottom: 0; padding-bottom: clamp(18px, 3.4svh, 40px); }
+
+/* =========================================================
+   Opening 11 – the reformer "anatomy" drawing (nine labels)
+   inside the "Body • Mind • Soul" poster of Opening 10.
+   ========================================================= */
+.opening-art__anatomy { display: none; }
+.nl[data-opening-variant="11"] .opening-art__drawing { display: none; }
+.nl[data-opening-variant="11"] .opening-art__anatomy {
+  width: auto;
+  max-width: 100%;
+  height: clamp(210px, 44svh, 480px);
+  margin: clamp(12px, 2svh, 24px) 0;
+  display: block;
+  overflow: visible;
+  color: var(--page-fg);
+}
+.anatomy-art__line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.anatomy-art__line[data-solid] {
+  fill: color-mix(in srgb, var(--page-fg) 16%, transparent);
+  fill-opacity: var(--solid, 1);
+}
+.opening-art__anatomy.is-scroll-drawn .anatomy-art__line { stroke-dashoffset: 1; }
+.anatomy-art__label {
+  opacity: var(--label, 1);
+  transform: translateY(calc((1 - var(--label, 1)) * 8px));
+}
+.anatomy-art__leader {
+  fill: none;
+  stroke: var(--page-accent);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 7;
+}
+.anatomy-art__head {
+  fill: none;
+  stroke: var(--page-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.anatomy-art__label text {
+  fill: var(--page-fg);
+  font-family: var(--sans);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+@media (max-width: 760px) {
+  .anatomy-art__label text { font-size: 26px; }
+  .anatomy-art__line { stroke-width: 3.4; }
+  .anatomy-art__leader { stroke-width: 5; stroke-dasharray: 0.1 12; }
+  .anatomy-art__head { stroke-width: 3.6; }
+  .nl[data-opening-variant="11"] .opening-art__anatomy { width: calc(100% + 24px); height: auto; margin-inline: -12px; }
+}
+
+/* Footer 10 – "TÆRA / PILATES STUDIO" like the logo lockup */
+.footer-lift__wordmark {
+  flex-direction: column;
+  align-items: stretch;
+  font-size: min(26cqi, 44svh);
+}
+.footer-lift__letters {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.footer-lift__subtitle {
+  align-self: center;
+  margin-top: clamp(14px, 2.4svh, 28px);
+  margin-right: -0.6em; /* the last letter's spacing – keeps the line centred */
+  color: color-mix(in srgb, var(--page-fg) 62%, var(--lift-under));
+  font-size: clamp(12px, 2.5cqi, 36px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.6em;
+  text-transform: uppercase;
+  opacity: var(--sub, 1);
+  transform: translateY(calc((1 - var(--sub, 1)) * 12px));
+}
+@media (max-width: 760px) {
+  .footer-lift__wordmark { font-size: 28cqi; }
+  .footer-lift__subtitle { font-size: 3.4cqi; letter-spacing: 0.5em; margin-right: -0.5em; }
+}

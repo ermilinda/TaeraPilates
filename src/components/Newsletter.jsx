@@ -1,9 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Countdown from './Countdown.jsx';
+import ReformerLineArt from './ReformerLineArt.jsx';
+import ReformerAnatomy from './ReformerAnatomy.jsx';
 
 import heroImg from '../assets/hero.jpg';
 import logoTaera from '../assets/logo-taera.png';
 import logoIcon from '../assets/logo-icon-ivory.png';
+import logoLetterT from '../assets/logo-letter-t.png';
+import logoLetterAe from '../assets/logo-letter-ae.png';
+import logoLetterR from '../assets/logo-letter-r.png';
+import logoLetterA from '../assets/logo-letter-a.png';
 import classSculpt from '../assets/class-sculpt-mat.jpg';
 import classReformer from '../assets/class-reformer-studio.jpg';
 import classPrenatal from '../assets/class-prenatal-studio.jpg';
@@ -44,13 +50,37 @@ const CLASSES = [
   },
 ];
 
-const FOOTER_WORDMARK = ['T', 'Æ', 'R', 'A'];
+// The big footer TÆRA uses the logo's own letters (cut from the logo artwork),
+// one image per letter so each one can rise on its own while scrolling.
+const FOOTER_WORDMARK = [
+  { letter: 'T', src: logoLetterT, ratio: 0.8994 },
+  { letter: 'Æ', src: logoLetterAe, ratio: 1.284 },
+  { letter: 'R', src: logoLetterR, ratio: 0.8018 },
+  { letter: 'A', src: logoLetterA, ratio: 1.0503 },
+];
+const letterStyle = ({ src, ratio }, index) => ({ '--i': index, '--mask': `url("${src}")`, '--ratio': ratio });
+
+// One background colour for everything below the hero video – all from the TÆRA palette.
+const PAGE_THEMES = [
+  { name: 'Espresso', swatch: '#301d16' },
+  { name: 'Burgundy', swatch: '#511c24' },
+  { name: 'Olive', swatch: '#6b6a55' },
+  { name: 'Taupe', swatch: '#af9c8b' },
+  { name: 'Sand', swatch: '#d2bfae' },
+  { name: 'Ivory', swatch: '#efe5dc' },
+];
+const RAIL_OPTIONS = {
+  opening: Array.from({ length: 12 }, (_, index) => index),
+  classes: Array.from({ length: 13 }, (_, index) => index),
+  footer: Array.from({ length: 11 }, (_, index) => index),
+  theme: PAGE_THEMES.map((_, index) => index + 1),
+};
 
 /* Shared pieces for the dark "Our classes" versions (10–12) */
 function TitleLockup() {
   return (
     <h2 className="title-lockup">
-      <span className="title-lockup__big">TÆRA</span>
+      <span className="title-lockup__big" role="img" aria-label="TÆRA" />
       <span className="title-lockup__stack">
         <span className="title-lockup__tag">Mat · Reformer · Prenatal</span>
         <span className="title-lockup__word">Classes</span>
@@ -114,6 +144,7 @@ export default function Newsletter({
     classes: 1,
     facts: 1,
     footer: 1,
+    theme: 1,
   });
   const [showVideoIntro, setShowVideoIntro] = useState(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
@@ -127,6 +158,12 @@ export default function Newsletter({
   const openingMonthYear = Number.isNaN(parsedOpeningDate.getTime())
     ? 'JANUARY 2027'
     : `${new Intl.DateTimeFormat('en', { month: 'long' }).format(parsedOpeningDate).toUpperCase()} ${parsedOpeningDate.getFullYear()}`;
+  const posterDate = Number.isNaN(parsedOpeningDate.getTime())
+    ? { day: '01 January', weekday: 'FRIDAY · 2027' }
+    : {
+      day: `${pad(parsedOpeningDate.getDate())} ${new Intl.DateTimeFormat('en', { month: 'long' }).format(parsedOpeningDate)}`,
+      weekday: `${new Intl.DateTimeFormat('en', { weekday: 'long' }).format(parsedOpeningDate).toUpperCase()} · ${parsedOpeningDate.getFullYear()}`,
+    };
 
   useEffect(() => {
     const root = newsletterRef.current;
@@ -279,6 +316,129 @@ export default function Newsletter({
     };
   }, [variants.classes]);
 
+  // Opening 10 + 11: the section pins to the screen while the reformer drawing draws itself
+  // (frame first, then the parts, labels last); then the page scrolls on.
+  useEffect(() => {
+    const root = newsletterRef.current;
+    if (!root || ![10, 11].includes(variants.opening)) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const section = root.querySelector('.opening-art');
+    const drawing = root.querySelector(variants.opening === 11 ? '.opening-art__anatomy' : '.opening-art__drawing');
+    const lines = drawing ? Array.from(drawing.querySelectorAll('path[data-stage]')) : [];
+    const labelGroups = drawing ? Array.from(drawing.querySelectorAll('.anatomy-art__label')) : [];
+    if (!section || !drawing || !lines.length) return undefined;
+    const frameLines = lines.filter((line) => line.dataset.stage === 'frame');
+    const detailLines = lines.filter((line) => line.dataset.stage === 'detail');
+
+    let frame = null;
+    const update = () => {
+      frame = null;
+      const viewport = window.innerHeight;
+      const rect = section.getBoundingClientRect();
+      let progress;
+      if (rect.height > viewport + 1) {
+        // pinned (desktop): start a little before the pin, finish just before it releases
+        const lead = viewport * 0.35;
+        progress = clamp01((lead - rect.top) / (rect.height - viewport + lead));
+      } else {
+        // not pinned (mobile): draw while the drawing travels up the screen
+        progress = clamp01((viewport - drawing.getBoundingClientRect().top) / (viewport * 0.8));
+      }
+      const ease = (value) => 1 - (1 - value) ** 2;
+      frameLines.forEach((line, index) => {
+        const local = clamp01((progress - index * 0.02) / 0.38);
+        line.style.strokeDashoffset = (1 - ease(local)).toFixed(4);
+      });
+      detailLines.forEach((line, index) => {
+        const local = clamp01((progress - 0.3 - index * 0.016) / 0.3);
+        line.style.strokeDashoffset = (1 - ease(local)).toFixed(4);
+      });
+      drawing.style.setProperty('--solid', clamp01((progress - 0.55) / 0.25).toFixed(3));
+      drawing.style.setProperty('--labels', clamp01((progress - 0.86) / 0.12).toFixed(3));
+      labelGroups.forEach((label, index) => {
+        label.style.setProperty('--label', clamp01((progress - 0.76 - index * 0.016) / 0.1).toFixed(3));
+      });
+    };
+    const requestUpdate = () => {
+      if (frame === null) frame = window.requestAnimationFrame(update);
+    };
+
+    drawing.classList.add('is-scroll-drawn');
+    update();
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+
+    return () => {
+      window.removeEventListener('scroll', requestUpdate);
+      window.removeEventListener('resize', requestUpdate);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      drawing.classList.remove('is-scroll-drawn');
+      drawing.style.removeProperty('--labels');
+      drawing.style.removeProperty('--solid');
+      lines.forEach((line) => line.style.removeProperty('stroke-dashoffset'));
+      labelGroups.forEach((label) => label.style.removeProperty('--label'));
+    };
+  }, [variants.opening]);
+
+  // Footer 10: the footer pins, the contact card lifts up and reveals the TÆRA
+  // wordmark below it; the letters rise one by one (same idea as Footer 09).
+  useEffect(() => {
+    const root = newsletterRef.current;
+    if (!root || variants.footer !== 10) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const wrapper = root.querySelector('.footer-lift');
+    const wordmark = root.querySelector('.footer-lift__wordmark');
+    const letters = Array.from(root.querySelectorAll('.footer-lift__letter'));
+    if (!wrapper || !wordmark || !letters.length) return undefined;
+
+    let frame = null;
+    const update = () => {
+      frame = null;
+      const viewport = window.innerHeight;
+      const rect = wrapper.getBoundingClientRect();
+      const pinned = rect.height > viewport + 1;
+      let lift = 1;
+      let progress;
+      if (pinned) {
+        progress = clamp01(-rect.top / (rect.height - viewport));
+        lift = 1 - (1 - clamp01(progress / 0.55)) ** 2;
+      } else {
+        const remaining = Math.max(0, document.documentElement.scrollHeight - (window.scrollY + viewport));
+        const entered = viewport - wordmark.getBoundingClientRect().top;
+        progress = entered <= 0 ? 0 : clamp01(entered / (entered + remaining));
+      }
+      wrapper.style.setProperty('--lift', lift.toFixed(4));
+      wrapper.style.setProperty('--sub', clamp01((progress - (pinned ? 0.86 : 0.85)) / (pinned ? 0.12 : 0.15)).toFixed(3));
+      root.classList.toggle('nl--footer-landing', progress > 0);
+      letters.forEach((letter, index) => {
+        const start = pinned ? 0.2 + index * 0.1 : 0.12 + index * 0.11;
+        const local = clamp01((progress - start) / (pinned ? 0.42 : 0.48));
+        letter.style.setProperty('--letter-progress', (1 - (1 - local) ** 3).toFixed(4));
+      });
+    };
+    const requestUpdate = () => {
+      if (frame === null) frame = window.requestAnimationFrame(update);
+    };
+
+    wrapper.classList.add('footer-lift--scroll');
+    update();
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+
+    return () => {
+      window.removeEventListener('scroll', requestUpdate);
+      window.removeEventListener('resize', requestUpdate);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      root.classList.remove('nl--footer-landing');
+      wrapper.classList.remove('footer-lift--scroll');
+      wrapper.style.removeProperty('--lift');
+      wrapper.style.removeProperty('--sub');
+      letters.forEach((letter) => letter.style.removeProperty('--letter-progress'));
+    };
+  }, [variants.footer]);
+
   // Footer 09: the TÆRA wordmark rises letter by letter while you scroll,
   // and settles into the footer exactly when the page ends.
   useEffect(() => {
@@ -369,6 +529,7 @@ export default function Newsletter({
       data-classes-variant={variants.classes}
       data-facts-variant={variants.facts}
       data-footer-variant={variants.footer}
+      data-theme={variants.theme}
     >
       <aside className={`section-rail ${railOpen ? 'is-expanded' : 'is-collapsed'}`} aria-label="Section design variants">
         <button
@@ -395,6 +556,7 @@ export default function Newsletter({
           ['classes', 'Classes'],
           ['facts', 'Details'],
           ['footer', 'Footer'],
+          ['theme', 'Colors'],
         ].map(([key, label]) => (
           <div className={`section-rail__group ${openSection === key ? 'is-open' : ''}`} key={key}>
             <button
@@ -410,18 +572,26 @@ export default function Newsletter({
               <strong>{variants[key] === 0 ? '00' : String(variants[key]).padStart(2, '0')}</strong>
             </button>
             <div className="section-rail__options" aria-label={`${label} variants`}>
-              {Array.from({ length: { classes: 13, footer: 10 }[key] ?? 8 }, (_, index) => index).map((variant) => (
-                <button
-                  key={variant}
-                  type="button"
-                  className={variants[key] === variant ? 'is-current' : ''}
-                  aria-label={variant === 0 ? `Hide ${label} section` : `Choose ${label} version ${variant}`}
-                  aria-pressed={variants[key] === variant}
-                  onClick={() => setVariants((current) => ({ ...current, [key]: variant }))}
-                >
-                  {String(variant).padStart(2, '0')}
-                </button>
-              ))}
+              {(RAIL_OPTIONS[key] ?? Array.from({ length: 8 }, (_, index) => index)).map((variant) => {
+                const theme = key === 'theme' ? PAGE_THEMES[variant - 1] : null;
+                let optionLabel = `Choose ${label} version ${variant}`;
+                if (theme) optionLabel = `Page colour ${theme.name}`;
+                else if (variant === 0) optionLabel = `Hide ${label} section`;
+                return (
+                  <button
+                    key={variant}
+                    type="button"
+                    className={variants[key] === variant ? 'is-current' : ''}
+                    aria-label={optionLabel}
+                    title={theme?.name}
+                    aria-pressed={variants[key] === variant}
+                    onClick={() => setVariants((current) => ({ ...current, [key]: variant }))}
+                  >
+                    {theme && <i className="section-rail__swatch" style={{ background: theme.swatch }} aria-hidden="true" />}
+                    {String(variant).padStart(2, '0')}
+                  </button>
+                );
+              })}
             </div>
           </div>
         ))}
@@ -457,7 +627,7 @@ export default function Newsletter({
         </div>
       )}
 
-      {showFloatingDate && variants.opening !== 0 && (
+      {showFloatingDate && ![0, 8, 9, 10, 11].includes(variants.opening) && (
         <a className="opening__floating-date" href="#opening" aria-label={`Opening day ${openingDay} ${openingMonthYear}`}>
           <span>Opening day</span>
           <strong>{openingDay}</strong>
@@ -539,6 +709,153 @@ export default function Newsletter({
             </a>
           </div>
         </div>
+
+        {/* Opening 08 – "Grand OPENING" poster with two marquee bands that never stop moving */}
+        <section className="opening-poster" aria-labelledby="opening-poster-title">
+          <div className="opening-poster__head" data-reveal="headline">
+            <p className="opening-poster__kicker">Meet the TÆRA team in Chur!</p>
+            <h2 className="opening-poster__title" id="opening-poster-title">
+              <span className="opening-poster__grand">Grand</span>
+              <span className="opening-poster__opening">Opening</span>
+            </h2>
+            <p className="opening-poster__sub">Find your strength, connect with your body.</p>
+          </div>
+
+          <div className="opening-poster__bands" aria-hidden="true">
+            {[
+              { key: 'a', items: ['Grand Opening', 'TÆRA Studio Chur', `Doors ${timeLabel}`], sparkle: true },
+              { key: 'b', items: ['Reformer Pilates & More', 'Founding Memberships'], sparkle: false },
+            ].map((band) => (
+              <div className={`opening-poster__band opening-poster__band--${band.key}`} key={band.key}>
+                <div className="marquee__track">
+                  {[0, 1].map((copy) => (
+                    <div className="marquee__group" key={copy}>
+                      {[0, 1, 2].flatMap((round) => band.items.map((item) => (
+                        <span className="marquee__item" key={`${round}-${item}`}>
+                          {item}
+                          {band.sparkle ? (
+                            <svg className="marquee__sparkle" viewBox="0 0 24 24">
+                              <path d="M12 2c.6 5.6 4.4 9.4 10 10-5.6.6-9.4 4.4-10 10-.6-5.6-4.4-9.4-10-10 5.6-.6 9.4-4.4 10-10Z" />
+                            </svg>
+                          ) : (
+                            <span className="marquee__dot">·</span>
+                          )}
+                        </span>
+                      )))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="opening-poster__bottom" data-reveal="panel">
+            <dl className="opening-poster__facts">
+              <div>
+                <dt>{posterDate.day}</dt>
+                <dd>{posterDate.weekday}</dd>
+              </div>
+              <div>
+                <dt>Doors</dt>
+                <dd><time dateTime={openingDate}>{timeLabel}</time></dd>
+              </div>
+              <div>
+                <dt>TÆRA</dt>
+                <dd>Studio · Chur</dd>
+              </div>
+            </dl>
+
+            <div className="opening-poster__card">
+              <p className="opening-poster__card-title">Be there<br />on day one</p>
+              <p className="opening-poster__card-text">
+                Leave your email and get the <strong>opening schedule</strong> first.
+              </p>
+              <div className="opening-poster__card-end">
+                <span className="opening-poster__logo" aria-hidden="true" />
+                <a className="opening-poster__cta" href={ctaUrl}>Stay Tuned</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Opening 09 – the Grand Opening as a ticket with a tear-off "Founding member" stub */}
+        <section className="opening-ticket" aria-labelledby="opening-ticket-title">
+          <svg className="opening-ticket__waves" aria-hidden="true" focusable="false">
+            <defs>
+              <pattern id="opening-ticket-waves" width="120" height="44" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+                <path d="M0 22 C 20 6, 40 6, 60 22 S 100 38, 120 22" />
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#opening-ticket-waves)" />
+          </svg>
+
+          <div className="opening-ticket__ticket" data-reveal="panel">
+            <div className="opening-ticket__main">
+              <p className="opening-ticket__kicker">You’re invited to our very first class.</p>
+              <h2 className="opening-ticket__title" id="opening-ticket-title">
+                <span className="opening-ticket__grand">Grand</span>
+                <span className="opening-ticket__opening">Opening</span>
+              </h2>
+              <p className="opening-ticket__sub">Find your strength, connect with your body.</p>
+
+              <dl className="opening-ticket__facts">
+                <div>
+                  <dt>{posterDate.day}</dt>
+                  <dd>{posterDate.weekday}</dd>
+                </div>
+                <div>
+                  <dt>Doors</dt>
+                  <dd><time dateTime={openingDate}>{timeLabel}</time></dd>
+                </div>
+                <div>
+                  <dt>TÆRA</dt>
+                  <dd>Studio · Chur</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div className="opening-ticket__stub">
+              <span className="opening-ticket__member">Founding<br />member</span>
+              <strong className="opening-ticket__date">{openingDay}.{pad(parsedOpeningDate.getMonth() + 1 || 1)}</strong>
+              <span className="opening-ticket__logo" role="img" aria-label="TÆRA" />
+              <span className="opening-ticket__barcode" aria-hidden="true" />
+            </div>
+          </div>
+
+          <div className="opening-ticket__bottom">
+            <Countdown target={openingDate} variant="pills" />
+            <a className="opening-ticket__cta" href={ctaUrl}>Stay Tuned</a>
+          </div>
+        </section>
+
+        {/* Opening 10 + 11 – "Body • Mind • Soul": pins while the reformer drawing draws itself on scroll
+            (10 = reformer with three labels, 11 = full reformer "anatomy" with nine labels) */}
+        <section className="opening-art" aria-labelledby="opening-art-title">
+          <div className="opening-art__sticky">
+            <div className="opening-art__inner">
+              <h2 className="opening-art__title" id="opening-art-title">
+                Body <i aria-hidden="true">•</i> Mind <i aria-hidden="true">•</i> Soul
+              </h2>
+              <p className="opening-art__sub">how we shape the quality of our life</p>
+
+              <div className="opening-art__meta">
+                <p className="opening-art__when">
+                  <strong>{posterDate.day}</strong>
+                  <strong>Doors <time dateTime={openingDate}>{timeLabel}</time></strong>
+                </p>
+                <span className="opening-art__divider" aria-hidden="true" />
+                <p className="opening-art__where">
+                  <strong>TÆRA</strong>
+                  <strong>Pilates</strong>
+                  <small>7000 Chur, Switzerland</small>
+                </p>
+              </div>
+
+              <ReformerLineArt className="opening-art__drawing" />
+              <ReformerAnatomy className="opening-art__anatomy" />
+            </div>
+          </div>
+        </section>
       </div>
 
       {/* ---------- Letter ---------- */}
@@ -827,6 +1144,49 @@ export default function Newsletter({
 
       {/* ---------- Footer ---------- */}
       <footer className="footer" id="footer">
+        {/* Footer 10 – contact card lifts, the TÆRA wordmark rises below it */}
+        <div className="footer-lift">
+          <div className="footer-lift__stage">
+            <a className="footer-lift__wordmark" href="#hero" aria-label="TÆRA Pilates Studio, back to top">
+              <span className="footer-lift__letters">
+                {FOOTER_WORDMARK.map((item, index) => (
+                  <span className="footer-lift__letter" aria-hidden="true" key={item.letter} style={letterStyle(item, index)} />
+                ))}
+              </span>
+              <span className="footer-lift__subtitle" aria-hidden="true">Pilates Studio</span>
+            </a>
+
+            <div className="footer-lift__card">
+              <div className="footer-lift__content">
+                <div className="footer-lift__lead">
+                  <h2>Let’s begin<br /><span>with a breath.</span></h2>
+                  <div className="footer-lift__actions">
+                    <a className="is-filled" href={phoneHref}>Book a call <span aria-hidden="true">→</span></a>
+                    <a href={`mailto:${email}`}>Drop us an email <span aria-hidden="true">@</span></a>
+                  </div>
+                </div>
+                <address className="footer-lift__contact">
+                  <a href={phoneHref}>
+                    <svg className="taera-footer__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                      <path d="M21 16.4v2.9a1.9 1.9 0 0 1-2.1 1.9 18.8 18.8 0 0 1-8.2-2.9 18.5 18.5 0 0 1-5.7-5.7 18.8 18.8 0 0 1-2.9-8.2A1.9 1.9 0 0 1 4 2.3h2.9a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.8.7 2.7a1.9 1.9 0 0 1-.4 2L7.8 9.8a15.2 15.2 0 0 0 5.7 5.7l1.2-1.2a1.9 1.9 0 0 1 2-.4c.9.3 1.8.6 2.7.7a1.9 1.9 0 0 1 1.6 1.8Z" />
+                    </svg>
+                    <span>{phone}</span>
+                  </a>
+                  <a href={instagramUrl} target="_blank" rel="noreferrer">
+                    <svg className="taera-footer__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" />
+                    </svg>
+                    <span>@{instagramHandle}</span>
+                  </a>
+                  <p>7000 Chur, Switzerland</p>
+                </address>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Footer 09 – dark card with the scroll-built TÆRA wordmark */}
         <div className="taera-footer">
           <div className="taera-footer__shade" aria-hidden="true" />
@@ -873,10 +1233,8 @@ export default function Newsletter({
           </div>
 
           <a className="taera-footer__wordmark" href="#hero" aria-label="TÆRA Pilates Studio, back to top">
-            {FOOTER_WORDMARK.map((letter, index) => (
-              <span className="taera-footer__letter" aria-hidden="true" key={letter} style={{ '--i': index }}>
-                {letter}
-              </span>
+            {FOOTER_WORDMARK.map((item, index) => (
+              <span className="taera-footer__letter" aria-hidden="true" key={item.letter} style={letterStyle(item, index)} />
             ))}
           </a>
         </div>
