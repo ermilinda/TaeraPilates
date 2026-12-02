@@ -1323,10 +1323,10 @@ img { display: block; max-width: 100%; }
   overflow: hidden;
   color: var(--espresso);
   font-family: var(--sans);
-  font-size: clamp(180px, 32vw, 460px);
+  font-size: clamp(28px, 8vw, 120px);
   font-weight: 800;
-  line-height: .68;
-  letter-spacing: -.105em;
+  line-height: .9;
+  letter-spacing: -.075em;
   text-decoration: none;
   white-space: nowrap;
   opacity: .94;
@@ -1825,8 +1825,8 @@ img { display: block; max-width: 100%; }
   .nl[data-footer-variant="8"] .footer-deck__wordmark {
     bottom: 46px;
     left: 0;
-    font-size: clamp(140px, 36vw, 270px);
-    letter-spacing: -.1em;
+    font-size: clamp(22px, 8vw, 58px);
+    letter-spacing: -.075em;
   }
   .nl[data-footer-variant="8"] .footer-deck__bottom {
     min-height: 52px;
@@ -3816,9 +3816,9 @@ body:has(.nl[data-theme="6"]) { background: var(--ivory); }
    TÆRA letters rise one by one (same effect as Footer 09).
    ========================================================= */
 .footer-lift { display: none; }
-.nl[data-footer-variant="10"] #footer { padding: 0; background: transparent; }
-.nl[data-footer-variant="10"] #footer > :not(.footer-lift) { display: none; }
-.nl[data-footer-variant="10"] .footer-lift {
+.nl:is([data-footer-variant="10"], [data-footer-variant="11"], [data-footer-variant="12"]) #footer { padding: 0; background: transparent; }
+.nl:is([data-footer-variant="10"], [data-footer-variant="11"], [data-footer-variant="12"]) #footer > :not(.footer-lift) { display: none; }
+.nl:is([data-footer-variant="10"], [data-footer-variant="11"], [data-footer-variant="12"]) .footer-lift {
   --lift: 1;
   --lift-under: color-mix(in srgb, var(--page-bg) 58%, #000);
   --lift-radius: clamp(28px, 3.4vw, 52px);
@@ -3951,7 +3951,7 @@ body:has(.nl[data-theme="6"]) { background: var(--ivory); }
 
 /* Desktop: pin the footer and lift the card */
 @media (min-width: 761px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
-  .nl[data-footer-variant="10"] .footer-lift { height: 170svh; }
+  .nl:is([data-footer-variant="10"], [data-footer-variant="11"], [data-footer-variant="12"]) .footer-lift { height: 170svh; }
   .footer-lift__stage {
     position: sticky;
     top: 0;
@@ -3978,13 +3978,19 @@ body:has(.nl[data-theme="6"]) { background: var(--ivory); }
   }
 }
 
+@media (min-width: 761px) {
+  .nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__wordmark {
+    bottom: clamp(36px, 7svh, 96px);
+  }
+}
+
 @media (max-width: 760px) {
   .footer-lift__content { flex-direction: column; align-items: flex-start; gap: 32px; padding: 64px 22px 44px; }
   .footer-lift__lead h2 { font-size: clamp(40px, 11.5vw, 52px); }
   .footer-lift__actions a { min-height: 46px; padding: 0 20px; font-size: 11px; }
   .footer-lift__contact { align-items: flex-start; text-align: left; font-size: 17px; }
   .footer-lift__wordmark { padding: 26px 12px 0; font-size: 31cqi; }
-  .nl[data-footer-variant="10"] .footer-lift { padding-bottom: 64px; background: var(--lift-under); }
+  .nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift { padding-bottom: 64px; background: var(--lift-under); }
 }
 
 /* =========================================================
@@ -4088,29 +4094,242 @@ body:has(.nl[data-theme="6"]) { background: var(--ivory); }
 
 /* Footer 10 – "TÆRA / PILATES STUDIO" like the logo lockup */
 .footer-lift__wordmark {
-  flex-direction: column;
-  align-items: stretch;
-  font-size: min(26cqi, 44svh);
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  padding-right: 0;
+  padding-left: 0;
+  font-size: 10.5vw;
 }
 .footer-lift__letters {
   display: flex;
-  align-items: flex-end;
+  width: 100%;
+  flex: 1 1 100%;
+  align-items: baseline;
   justify-content: space-between;
+  white-space: nowrap;
 }
-.footer-lift__subtitle {
-  align-self: center;
-  margin-top: clamp(14px, 2.4svh, 28px);
-  margin-right: -0.6em; /* the last letter's spacing – keeps the line centred */
-  color: color-mix(in srgb, var(--page-fg) 62%, var(--lift-under));
-  font-size: clamp(12px, 2.5cqi, 36px);
-  font-weight: 400;
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__letter {
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  display: inline-block;
+  -webkit-mask: none;
+  mask: none;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, #f3ddd0 12%, var(--lift-under)) 0%,
+    color-mix(in srgb, #a54f2d 52%, var(--lift-under)) 55%,
+    #f0a27b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--sans);
+  font-size: 1em;
+  font-weight: 300;
   line-height: 1;
-  letter-spacing: 0.6em;
-  text-transform: uppercase;
-  opacity: var(--sub, 1);
-  transform: translateY(calc((1 - var(--sub, 1)) * 12px));
+  letter-spacing: -.055em;
+  opacity: calc(0.1 + var(--letter-progress, 1) * 0.9);
+  transform: translate3d(0, calc((1 - var(--letter-progress, 1)) * 1.05em), 0);
 }
 @media (max-width: 760px) {
-  .footer-lift__wordmark { font-size: 28cqi; }
-  .footer-lift__subtitle { font-size: 3.4cqi; letter-spacing: 0.5em; margin-right: -0.5em; }
+  .nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__wordmark {
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    transform: translateY(-18px);
+    padding-right: 0;
+    padding-left: 0;
+    font-size: 10.5vw;
+  }
+}
+
+/* Footer 10 – "TÆRA PILATES STUDIO": one line, smaller and bold, fits the screen */
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__wordmark { font-size: 8.6vw; }
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__letters { justify-content: center; }
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__letter {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 760px) {
+  .nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__wordmark { padding-top: 28px; transform: none; }
+}
+
+/* Footer 10 – like the "studio noun" reference: the line fills the width edge to edge,
+   sits low, and the card only lifts as far as the text needs (no big empty band) */
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift { --reveal: 12.5vw; }
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__wordmark { font-size: 9.4vw; }
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__letter {
+  line-height: 0.8;
+  letter-spacing: -0.035em;
+}
+@media (min-width: 761px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .nl:is([data-footer-variant="10"], [data-footer-variant="11"], [data-footer-variant="12"]) .footer-lift__card {
+    clip-path: inset(0 0 calc(var(--lift) * var(--reveal)) 0 round 0 0 calc(var(--lift) * var(--lift-radius)) calc(var(--lift) * var(--lift-radius)));
+  }
+  .nl:is([data-footer-variant="10"], [data-footer-variant="11"], [data-footer-variant="12"]) .footer-lift__content { inset: 0 0 var(--reveal) 0; }
+  .nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__wordmark {
+    bottom: 1.8vw;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+@media (max-width: 760px) {
+  .nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__wordmark { padding-top: 22px; font-size: 9vw; }
+  .nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift { padding-bottom: 24px; }
+}
+
+/* Footer 10 – taller letters: same width, stretched upwards (the rise-on-scroll stays) */
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift { --reveal: 15vw; --letter-stretch: 1.4; }
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__letter {
+  transform-origin: 50% 100%;
+  transform:
+    translate3d(0, calc((1 - var(--letter-progress, 1)) * 1.05em), 0)
+    scaleY(var(--letter-stretch));
+}
+@media (max-width: 760px) {
+  .nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__wordmark { padding-top: 36px; }
+}
+
+/* Footer 10 – taller, thinner, more air between the letters */
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift { --reveal: 17vw; --letter-stretch: 2; }
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__wordmark { font-size: 8.25vw; }
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__letter {
+  font-weight: 300;
+  letter-spacing: 0.1em;
+}
+/* no trailing space after the last letter, so the line stays centred */
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__letter:last-child { letter-spacing: 0; }
+@media (max-width: 760px) {
+  .nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__wordmark { font-size: 7.9vw; padding-top: 50px; }
+}
+
+/* Footer 10 – contact lines: same size, all starting on one left edge (like "7000 Chur…") */
+.footer-lift__contact {
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* Footer 10 – "Antonio 400 · letters rise from the line":
+   tall condensed letters that rise out of a straight line (their baseline) on scroll */
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift { --reveal: 17.5vw; --letter-stretch: 1; }
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__wordmark { font-size: 11vw; }
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__letters {
+  align-items: flex-end;
+  overflow: hidden;
+  overflow: clip; /* the line: letters are hidden below it until they rise */
+}
+.nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__letter {
+  font-family: 'Antonio', var(--sans);
+  font-weight: 400;
+  line-height: 1.01; /* puts the baseline exactly on the bottom edge (the line) */
+  letter-spacing: 0.06em;
+  transform: translate3d(0, calc((1 - var(--letter-progress, 1)) * 1.05em), 0);
+}
+@media (min-width: 761px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__wordmark { bottom: 3.4vw; }
+}
+@media (max-width: 760px) {
+  .nl:is([data-footer-variant="10"], [data-footer-variant="12"]) .footer-lift__wordmark { font-size: 11vw; padding-top: 26px; }
+}
+
+/* =========================================================
+   Footer 11 – like the "Scriptlinkrx" footer: one huge
+   wordmark that fades out and is cut by the bottom edge.
+   ========================================================= */
+.footer-lift__under { display: none; }
+.nl[data-footer-variant="11"] .footer-lift {
+  --reveal: 13.5vw;
+  --lift-under: color-mix(in srgb, var(--page-bg) 70%, #000);
+}
+.nl[data-footer-variant="11"] .footer-lift__stage {
+  background:
+    radial-gradient(60% 55% at 50% 100%, color-mix(in srgb, var(--page-accent) 16%, transparent) 0%, transparent 100%),
+    var(--lift-under);
+}
+.nl[data-footer-variant="11"] .footer-lift__under {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow: clip;
+}
+/* the huge wordmark: one line, mixed case, light at the top and fading out downwards */
+.nl[data-footer-variant="11"] .footer-lift__wordmark--wide {
+  position: static;
+  width: 100%;
+  margin: 0 0 -0.15em; /* the cut falls on the letters' baseline */
+  padding: 0;
+  display: block;
+  font-size: 13.6vw;
+  line-height: 1;
+}
+.nl[data-footer-variant="11"] .footer-lift__wordmark--wide .footer-lift__letters {
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+}
+.nl[data-footer-variant="11"] .footer-lift__wordmark--wide .footer-lift__letter {
+  width: auto;
+  height: auto;
+  flex: 0 0 auto;
+  display: inline-block;
+  -webkit-mask: none;
+  mask: none;
+  background: linear-gradient(180deg,
+    color-mix(in srgb, var(--page-fg) 92%, transparent) 8%,
+    color-mix(in srgb, var(--page-fg) 62%, transparent) 42%,
+    color-mix(in srgb, var(--page-fg) 18%, transparent) 70%,
+    transparent 84%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: var(--sans);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  opacity: calc(0.1 + var(--letter-progress, 1) * 0.9);
+  transform: translate3d(0, calc((1 - var(--letter-progress, 1)) * 0.9em), 0);
+}
+.nl[data-footer-variant="11"] .footer-lift__wordmark--wide .footer-lift__letter:last-child { letter-spacing: 0; }
+
+/* desktop: the © bar + wordmark sit at the bottom of the pinned screen */
+@media (min-width: 761px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .nl[data-footer-variant="11"] .footer-lift__under {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .nl[data-footer-variant="11"] .footer-lift { padding-bottom: 0; background: var(--lift-under); }
+  .nl[data-footer-variant="11"] .footer-lift__under { padding-top: 28px; }
+  .nl[data-footer-variant="11"] .footer-lift__wordmark--wide { margin-bottom: -0.12em; }
+}
+
+/* =========================================================
+   Footer 12 – "Antonio 500 · from the centre out, soft blur":
+   same as Footer 10, slightly bolder; the letters appear from
+   the middle of the word outwards, sharpening from a soft blur.
+   ========================================================= */
+.nl[data-footer-variant="12"] .footer-lift__letters { overflow: visible; }
+.nl[data-footer-variant="12"] .footer-lift__letter {
+  font-weight: 500;
+  opacity: var(--letter-progress, 1);
+  filter: blur(calc((1 - var(--letter-progress, 1)) * 16px));
+  transform: scale(calc(0.97 + var(--letter-progress, 1) * 0.03));
+  transform-origin: 50% 100%;
+}
+.nl[data-footer-variant="12"] .footer-lift--scroll .footer-lift__letter { will-change: opacity, filter, transform; }
+
+/* Footer 10 – bigger "TÆRA PILATES STUDIO": tighter spacing, fills ~97% of the width */
+.nl[data-footer-variant="10"] .footer-lift { --reveal: 18vw; }
+.nl[data-footer-variant="10"] .footer-lift__wordmark { font-size: 12.9vw; }
+.nl[data-footer-variant="10"] .footer-lift__letter { letter-spacing: 0.02em; }
+.nl[data-footer-variant="10"] .footer-lift__letter:last-child { letter-spacing: 0; }
+@media (min-width: 761px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
+  .nl[data-footer-variant="10"] .footer-lift__wordmark { bottom: 2.6vw; }
+}
+@media (max-width: 760px) {
+  .nl[data-footer-variant="10"] .footer-lift__wordmark { font-size: 12.4vw; }
 }

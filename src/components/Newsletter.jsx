@@ -58,6 +58,8 @@ const FOOTER_WORDMARK = [
   { letter: 'R', src: logoLetterR, ratio: 0.8018 },
   { letter: 'A', src: logoLetterA, ratio: 1.0503 },
 ];
+const FOOTER_LOCKUP = Array.from('TÆRA PILATES STUDIO');
+const FOOTER_WIDE = Array.from('Tæra Pilates Studio');
 const letterStyle = ({ src, ratio }, index) => ({ '--i': index, '--mask': `url("${src}")`, '--ratio': ratio });
 
 // One background colour for everything below the hero video – all from the TÆRA palette.
@@ -72,7 +74,7 @@ const PAGE_THEMES = [
 const RAIL_OPTIONS = {
   opening: Array.from({ length: 12 }, (_, index) => index),
   classes: Array.from({ length: 13 }, (_, index) => index),
-  footer: Array.from({ length: 11 }, (_, index) => index),
+  footer: Array.from({ length: 13 }, (_, index) => index),
   theme: PAGE_THEMES.map((_, index) => index + 1),
 };
 
@@ -385,7 +387,7 @@ export default function Newsletter({
   // wordmark below it; the letters rise one by one (same idea as Footer 09).
   useEffect(() => {
     const root = newsletterRef.current;
-    if (!root || variants.footer !== 10) return undefined;
+    if (!root || ![10, 11, 12].includes(variants.footer)) return undefined;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
 
     const wrapper = root.querySelector('.footer-lift');
@@ -412,9 +414,16 @@ export default function Newsletter({
       wrapper.style.setProperty('--lift', lift.toFixed(4));
       wrapper.style.setProperty('--sub', clamp01((progress - (pinned ? 0.86 : 0.85)) / (pinned ? 0.12 : 0.15)).toFixed(3));
       root.classList.toggle('nl--footer-landing', progress > 0);
+      const fromCentre = root.dataset.footerVariant === '12';
       letters.forEach((letter, index) => {
-        const start = pinned ? 0.2 + index * 0.1 : 0.12 + index * 0.11;
-        const local = clamp01((progress - start) / (pinned ? 0.42 : 0.48));
+        const isFullLockup = ['10', '11', '12'].includes(root.dataset.footerVariant);
+        // Footer 12: letters appear from the middle of the word outwards
+        const order = fromCentre ? Math.abs(index - (letters.length - 1) / 2) : index;
+        const step = fromCentre ? 0.045 : 0.025;
+        const start = pinned
+          ? (isFullLockup ? 0.18 + order * step : 0.2 + order * 0.1)
+          : (isFullLockup ? 0.1 + order * step : 0.12 + order * 0.11);
+        const local = clamp01((progress - start) / (isFullLockup ? 0.35 : pinned ? 0.42 : 0.48));
         letter.style.setProperty('--letter-progress', (1 - (1 - local) ** 3).toFixed(4));
       });
     };
@@ -1147,14 +1156,39 @@ export default function Newsletter({
         {/* Footer 10 – contact card lifts, the TÆRA wordmark rises below it */}
         <div className="footer-lift">
           <div className="footer-lift__stage">
-            <a className="footer-lift__wordmark" href="#hero" aria-label="TÆRA Pilates Studio, back to top">
-              <span className="footer-lift__letters">
-                {FOOTER_WORDMARK.map((item, index) => (
-                  <span className="footer-lift__letter" aria-hidden="true" key={item.letter} style={letterStyle(item, index)} />
-                ))}
-              </span>
-              <span className="footer-lift__subtitle" aria-hidden="true">Pilates Studio</span>
-            </a>
+            {variants.footer === 11 ? (
+              /* Footer 11 – one huge wordmark that fades out into the bottom edge */
+              <div className="footer-lift__under">
+                <a className="footer-lift__wordmark footer-lift__wordmark--wide" href="#hero" aria-label="TÆRA Pilates Studio, back to top">
+                  <span className="footer-lift__letters">
+                    {FOOTER_WIDE.map((character, index) => (
+                      <span className="footer-lift__letter" aria-hidden="true" key={`${character}-${index}`} style={{ '--i': index }}>
+                        {character === ' ' ? '\u00a0' : character}
+                      </span>
+                    ))}
+                  </span>
+                </a>
+              </div>
+            ) : (
+              <a className="footer-lift__wordmark" href="#hero" aria-label="TÆRA Pilates Studio, back to top">
+                <span className="footer-lift__letters">
+                  {[10, 12].includes(variants.footer)
+                    ? FOOTER_LOCKUP.map((character, index) => (
+                      <span
+                        className="footer-lift__letter"
+                        aria-hidden="true"
+                        key={`${character}-${index}`}
+                        style={{ '--i': index }}
+                      >
+                        {character === ' ' ? '\u00a0' : character}
+                      </span>
+                    ))
+                    : FOOTER_WORDMARK.map((item, index) => (
+                      <span className="footer-lift__letter" aria-hidden="true" key={item.letter} style={letterStyle(item, index)} />
+                    ))}
+                </span>
+              </a>
+            )}
 
             <div className="footer-lift__card">
               <div className="footer-lift__content">
@@ -1172,7 +1206,7 @@ export default function Newsletter({
                     </svg>
                     <span>{phone}</span>
                   </a>
-                  <a href={instagramUrl} target="_blank" rel="noreferrer">
+                  <a className="footer-lift__instagram" href={instagramUrl} target="_blank" rel="noreferrer">
                     <svg className="taera-footer__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
                       <rect x="3" y="3" width="18" height="18" rx="5" />
                       <circle cx="12" cy="12" r="4" />
@@ -1262,7 +1296,7 @@ export default function Newsletter({
             </div>
           </div>
           <a className="footer-deck__wordmark" href="#hero" aria-label="TÆRA Pilates Studio, back to top" data-reveal="footer">
-            <span aria-hidden="true">TÆRA</span>
+            <span aria-hidden="true">TÆRA PILATES STUDIO</span>
           </a>
           <div className="footer-deck__bottom">
             <span>© {new Date().getFullYear()} TÆRA Studio · Chur, Switzerland</span>
