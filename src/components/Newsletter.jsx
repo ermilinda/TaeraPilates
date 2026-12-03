@@ -6,10 +6,10 @@ import ReformerAnatomy from './ReformerAnatomy.jsx';
 import heroImg from '../assets/hero.jpg';
 import logoTaera from '../assets/logo-taera.png';
 import logoIcon from '../assets/logo-icon-ivory.png';
-import logoLetterT from '../assets/logo-letter-t.png';
-import logoLetterAe from '../assets/logo-letter-ae.png';
-import logoLetterR from '../assets/logo-letter-r.png';
-import logoLetterA from '../assets/logo-letter-a.png';
+import logoLetterT from '../assets/logo-letter-t.svg';
+import logoLetterAe from '../assets/logo-letter-ae.svg';
+import logoLetterR from '../assets/logo-letter-r.svg';
+import logoLetterA from '../assets/logo-letter-a.svg';
 import classSculpt from '../assets/class-sculpt-mat.jpg';
 import classReformer from '../assets/class-reformer-studio.jpg';
 import classPrenatal from '../assets/class-prenatal-studio.jpg';
@@ -50,8 +50,10 @@ const CLASSES = [
   },
 ];
 
-// The big footer TÆRA uses the logo's own letters (cut from the logo artwork),
-// one image per letter so each one can rise on its own while scrolling.
+// The big footer TÆRA uses the logo's own letters, traced from the logo artwork
+// into SVG so they stay sharp at any size. One file per letter so each one can
+// rise on its own while scrolling. Each SVG keeps the old PNG's canvas, so `ratio`
+// (width / height) is unchanged.
 const FOOTER_WORDMARK = [
   { letter: 'T', src: logoLetterT, ratio: 0.8994 },
   { letter: 'Æ', src: logoLetterAe, ratio: 1.284 },
@@ -71,12 +73,18 @@ const PAGE_THEMES = [
   { name: 'Sand', swatch: '#d2bfae' },
   { name: 'Ivory', swatch: '#efe5dc' },
 ];
+// Version numbers stay fixed, so a removed version leaves a gap (00 = hide the section).
 const RAIL_OPTIONS = {
-  opening: Array.from({ length: 12 }, (_, index) => index),
-  classes: Array.from({ length: 13 }, (_, index) => index),
-  footer: Array.from({ length: 13 }, (_, index) => index),
+  hero: [0, 1, 3, 6, 7],
+  opening: [0, 1, 2, 3, 5, 7, 8, 9, 10, 11],
+  letter: [0, 1, 2, 3, 4, 5],
+  classes: [0, 1, 2, 3, 5, 6, 7, 9, 10, 11, 12],
+  facts: [0, 1, 2, 4],
+  footer: [0, 1, 7, 8, 9, 10, 11, 12],
   theme: PAGE_THEMES.map((_, index) => index + 1),
 };
+// Sections that can take their own colour from PAGE_THEMES (0 = follow the page colour in "Colors").
+const TONE_SECTIONS = ['opening', 'letter', 'classes', 'facts', 'footer'];
 
 /* Shared pieces for the dark "Our classes" versions (10–12) */
 function TitleLockup() {
@@ -136,9 +144,6 @@ export default function Newsletter({
   const [railOpen, setRailOpen] = useState(false);
   const [stackActive, setStackActive] = useState(0);
   const [openPanel, setOpenPanel] = useState(1);
-  const [activeClass, setActiveClass] = useState(1);
-  const [deckDragX, setDeckDragX] = useState(0);
-  const deckDragRef = useRef({ startX: 0, dragging: false });
   const [variants, setVariants] = useState({
     hero: 1,
     opening: 1,
@@ -148,6 +153,8 @@ export default function Newsletter({
     footer: 1,
     theme: 1,
   });
+  const [sectionTones, setSectionTones] = useState(() => Object.fromEntries(TONE_SECTIONS.map((key) => [key, 0])));
+  const toneOf = (key) => sectionTones[key] || undefined;
   const [showVideoIntro, setShowVideoIntro] = useState(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     return window.sessionStorage.getItem('taera-video-intro') !== 'seen';
@@ -209,57 +216,23 @@ export default function Newsletter({
       updateFloatingDate();
     }
 
-    const classCards = Array.from(root.querySelectorAll('.classes__card'));
-    let classFrame = null;
-    const updateClassCards = () => {
-      if (root.dataset.classesVariant !== '4') {
-        classCards.forEach((card) => {
-          card.style.removeProperty('--class-scale');
-          card.style.removeProperty('--class-opacity');
-          card.style.removeProperty('translate');
-        });
-        return;
-      }
-      if (window.innerWidth <= 760 || classCards.length < 2) return;
-      const section = root.querySelector('.classes');
-      if (!section) return;
-      const rect = section.getBoundingClientRect();
-      const distance = Math.max(rect.height - window.innerHeight, 1);
-      const progress = Math.max(0, Math.min(1, -rect.top / distance));
-
-      classCards.forEach((card, index) => {
-        const rise = 30 * index;
-        const y = -rise * progress;
-        const scaleStage = Math.max(0, Math.min(1, (progress - index * 0.28) / 0.28));
-        const scale = 1 - scaleStage * 0.12;
-        const opacity = 1 - scaleStage * 0.1;
-
-        card.style.setProperty('translate', `0 ${y.toFixed(1)}px`);
-        card.style.setProperty('--class-scale', scale.toFixed(3));
-        card.style.setProperty('--class-opacity', opacity.toFixed(3));
+    // Flag when the footer is on screen so the floating date card can step aside
+    // instead of covering the footer links.
+    const footer = root.querySelector('#footer');
+    let footerObserver = null;
+    if (footer && 'IntersectionObserver' in window) {
+      footerObserver = new IntersectionObserver(([entry]) => {
+        root.classList.toggle('nl--footer-in-view', entry.isIntersecting);
       });
-    };
-    const requestClassCardsUpdate = () => {
-      if (classFrame === null) classFrame = window.requestAnimationFrame(() => {
-        updateClassCards();
-        classFrame = null;
-      });
-    };
-    if (classCards.length) {
-      window.addEventListener('scroll', requestClassCardsUpdate, { passive: true });
-      window.addEventListener('resize', requestClassCardsUpdate);
-      updateClassCards();
+      footerObserver.observe(footer);
     }
 
     return () => {
       revealObserver?.disconnect();
       dateObserver?.disconnect();
+      footerObserver?.disconnect();
+      root.classList.remove('nl--footer-in-view');
       if (updateFloatingDate) window.removeEventListener('scroll', updateFloatingDate);
-      if (classCards.length) {
-        window.removeEventListener('scroll', requestClassCardsUpdate);
-        window.removeEventListener('resize', requestClassCardsUpdate);
-      }
-      if (classFrame !== null) window.cancelAnimationFrame(classFrame);
     };
   }, []);
 
@@ -505,29 +478,6 @@ export default function Newsletter({
     return () => window.clearTimeout(timer);
   }, [showVideoIntro]);
 
-  const startDeckDrag = (event) => {
-    deckDragRef.current = { startX: event.clientX, dragging: true };
-    event.currentTarget.setPointerCapture?.(event.pointerId);
-  };
-
-  const moveDeckDrag = (event) => {
-    if (!deckDragRef.current.dragging) return;
-    setDeckDragX(Math.max(-180, Math.min(180, event.clientX - deckDragRef.current.startX)));
-  };
-
-  const endDeckDrag = (event) => {
-    if (!deckDragRef.current.dragging) return;
-    deckDragRef.current.dragging = false;
-    event.currentTarget.releasePointerCapture?.(event.pointerId);
-    if (Math.abs(deckDragX) > 48) {
-      setActiveClass((current) => {
-        if (deckDragX < 0) return Math.min(CLASSES.length - 1, current + 1);
-        return Math.max(0, current - 1);
-      });
-    }
-    setDeckDragX(0);
-  };
-
   return (
     <main
       className="nl nl--section-editor"
@@ -577,11 +527,16 @@ export default function Newsletter({
                 document.getElementById(key === 'facts' ? 'details' : key)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
               }}
             >
-              <span>{label}</span>
+              <span>
+                {sectionTones[key] > 0 && (
+                  <i className="section-rail__swatch" style={{ background: PAGE_THEMES[sectionTones[key] - 1].swatch }} aria-hidden="true" />
+                )}
+                {label}
+              </span>
               <strong>{variants[key] === 0 ? '00' : String(variants[key]).padStart(2, '0')}</strong>
             </button>
             <div className="section-rail__options" aria-label={`${label} variants`}>
-              {(RAIL_OPTIONS[key] ?? Array.from({ length: 8 }, (_, index) => index)).map((variant) => {
+              {RAIL_OPTIONS[key].map((variant) => {
                 const theme = key === 'theme' ? PAGE_THEMES[variant - 1] : null;
                 let optionLabel = `Choose ${label} version ${variant}`;
                 if (theme) optionLabel = `Page colour ${theme.name}`;
@@ -601,6 +556,32 @@ export default function Newsletter({
                   </button>
                 );
               })}
+              {TONE_SECTIONS.includes(key) && (
+                <div className="section-rail__tones" role="group" aria-label={`${label} colour`}>
+                  <span className="section-rail__tones-title">Colour</span>
+                  <button
+                    type="button"
+                    className={`section-rail__tones-page ${sectionTones[key] === 0 ? 'is-current' : ''}`}
+                    aria-label={`${label} follows the page colour`}
+                    aria-pressed={sectionTones[key] === 0}
+                    onClick={() => setSectionTones((current) => ({ ...current, [key]: 0 }))}
+                  >
+                    Page
+                  </button>
+                  {PAGE_THEMES.map((theme, index) => (
+                    <button
+                      key={theme.name}
+                      type="button"
+                      className={`section-rail__tone ${sectionTones[key] === index + 1 ? 'is-current' : ''}`}
+                      style={{ '--swatch': theme.swatch }}
+                      aria-label={`${label} colour ${theme.name}`}
+                      title={theme.name}
+                      aria-pressed={sectionTones[key] === index + 1}
+                      onClick={() => setSectionTones((current) => ({ ...current, [key]: index + 1 }))}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         ))}
@@ -694,7 +675,7 @@ export default function Newsletter({
       </section>
 
       {/* ---------- Grand Opening glass panel ---------- */}
-      <div id="opening" className="opening container">
+      <div id="opening" className="opening container" data-tone={toneOf('opening')}>
         <div className="opening__panel" data-reveal="panel">
           <aside className="opening__date" aria-label={`Opening day ${openingDay} ${openingMonthYear}`}>
             <span className="opening__date-label">Opening day</span>
@@ -868,7 +849,7 @@ export default function Newsletter({
       </div>
 
       {/* ---------- Letter ---------- */}
-      <section className="letter container" id="letter" aria-labelledby="letter-heading">
+      <section className="letter container" id="letter" aria-labelledby="letter-heading" data-tone={toneOf('letter')}>
         <div className="letter__card" data-reveal="letter-body">
           <header className="letter__heading">
             <span className="letter__pill"><i aria-hidden="true" /> newsletter no. 01</span>
@@ -905,34 +886,15 @@ export default function Newsletter({
       </section>
 
       {/* ---------- Classes ---------- */}
-      <section id="classes" className="classes container">
+      <section id="classes" className="classes container" data-tone={toneOf('classes')}>
         <header className="classes__heading" data-reveal="classes-copy">
           <div>
             <p>Reformer Pilates &amp; More</p>
             <h2>Our <em>Classes</em></h2>
           </div>
-          <div className="classes__deck-copy" aria-hidden="true">
-            <p>OPENING {dateLabel}</p>
-            <h3>Your first class<br />is <em>almost here</em></h3>
-          </div>
           <span>
             From Mat to Reformer and Prenatal Pilates, embrace strength, flexibility, and mindful movement at every stage of your journey.
           </span>
-          <div className="classes__deck-tabs" aria-label="Class selection">
-            <button type="button" className={activeClass === 1 ? 'is-current' : ''} onClick={() => setActiveClass(1)}>
-              <small>01</small><span>Opening day</span>
-            </button>
-            {CLASSES.map((item, index) => (
-              <button
-                type="button"
-                key={item.title}
-                className={activeClass === index ? 'is-current' : ''}
-                onClick={() => setActiveClass(index)}
-              >
-                <small>0{index + 2}</small><span>{item.title}</span>
-              </button>
-            ))}
-          </div>
         </header>
 
         {/* Classes 09 – pinned card: photos stack over each other, text switches */}
@@ -1095,17 +1057,7 @@ export default function Newsletter({
 
         <div className="classes__cards">
           {CLASSES.map((item, index) => (
-            <figure
-              className={`classes__card ${activeClass === index ? 'is-active' : ''}`}
-              key={item.title}
-              data-reveal="class-card"
-              data-card-index={index}
-              style={{ '--deck-drag-x': `${deckDragX}px` }}
-              onPointerDown={startDeckDrag}
-              onPointerMove={moveDeckDrag}
-              onPointerUp={endDeckDrag}
-              onPointerCancel={endDeckDrag}
-            >
+            <figure className="classes__card" key={item.title} data-reveal="class-card">
               <div className="classes__card-image">
                 <img
                   src={item.img}
@@ -1125,9 +1077,6 @@ export default function Newsletter({
           ))}
         </div>
         <div className="classes__footer">
-          <div className="classes__deck-countdown" aria-label="Countdown until opening">
-            <Countdown target={openingDate} variant="pills" />
-          </div>
           <div className="classes__benefits" aria-label="Class benefits">
             <span>Small groups</span>
             <span>Every level</span>
@@ -1140,7 +1089,7 @@ export default function Newsletter({
       </section>
 
       {/* ---------- Opening / location ---------- */}
-      <section className="facts container" id="details">
+      <section className="facts container" id="details" data-tone={toneOf('facts')}>
         <div className="facts__item" data-reveal="fact">
           <span className="facts__label">Opening</span>
           <span className="facts__value">{dateLabel}</span>
@@ -1152,7 +1101,7 @@ export default function Newsletter({
       </section>
 
       {/* ---------- Footer ---------- */}
-      <footer className="footer" id="footer">
+      <footer className="footer" id="footer" data-tone={toneOf('footer')}>
         {/* Footer 10 – contact card lifts, the TÆRA wordmark rises below it */}
         <div className="footer-lift">
           <div className="footer-lift__stage">
