@@ -144,13 +144,14 @@ export default function Newsletter({
   const [railOpen, setRailOpen] = useState(false);
   const [stackActive, setStackActive] = useState(0);
   const [openPanel, setOpenPanel] = useState(1);
+  // The versions a visitor sees when the page opens.
   const [variants, setVariants] = useState({
     hero: 1,
-    opening: 1,
+    opening: 11,
     letter: 1,
-    classes: 1,
+    classes: 12,
     facts: 1,
-    footer: 1,
+    footer: 9,
     theme: 1,
   });
   const [sectionTones, setSectionTones] = useState(() => Object.fromEntries(TONE_SECTIONS.map((key) => [key, 0])));

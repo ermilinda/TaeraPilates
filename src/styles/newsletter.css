@@ -1552,8 +1552,9 @@ img { display: block; max-width: 100%; }
     border-left: 1px solid rgba(239,229,220,.1);
   }
   .section-rail__panel[hidden] { display: none; }
+  /* static, so each options sheet is placed against the whole bar, not its tab */
   .section-rail__group {
-    position: relative;
+    position: static;
     min-width: 0;
     flex: 1 1 0;
   }
@@ -1564,12 +1565,16 @@ img { display: block; max-width: 100%; }
   }
   .section-rail__section span { font-size: 8px; }
   .section-rail__section strong { display: none; }
+  /* opens above the bar, centred and as wide as the bar allows, so tabs near
+     the screen edges (Hero, Footer, Colors) never push it off screen */
   .section-rail__options {
     position: absolute;
-    left: 50%;
-    bottom: 48px;
-    width: 220px;
-    transform: translateX(-50%);
+    left: 0;
+    right: 0;
+    bottom: calc(100% + 6px);
+    width: auto;
+    max-width: 340px;
+    margin-inline: auto;
     border-radius: 12px;
     background: rgba(48,29,22,.96);
   }
