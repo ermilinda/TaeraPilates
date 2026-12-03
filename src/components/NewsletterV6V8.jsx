@@ -7,7 +7,7 @@ import prenatalImage from '../assets/class-prenatal.jpg';
 import logoTaera from '../assets/logo-taera.png';
 import '../styles/newsletter-v6-v8.css';
 
-const VERSIONS = Array.from({ length: 12 }, (_, index) => `V${index + 1}`);
+const VERSIONS = Array.from({ length: 13 }, (_, index) => `V${index + 1}`);
 
 function VersionNav({ current, dark = false }) {
   return (

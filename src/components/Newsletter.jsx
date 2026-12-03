@@ -649,7 +649,7 @@ export default function Newsletter({
             <details className="hero__version-menu">
               <summary aria-label="Choose a design version">V</summary>
               <div className="hero__version-options" aria-label="Design versions">
-                {Array.from({ length: 12 }, (_, index) => {
+                {Array.from({ length: 13 }, (_, index) => {
                   const version = index + 1;
                   return (
                     <a

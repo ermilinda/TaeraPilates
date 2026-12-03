@@ -45,6 +45,7 @@ export default function NewsletterV2({ openingDate = '2027-01-01T09:00:00', ctaU
           <a href="/v10">V10</a>
           <a href="/v11">V11</a>
           <a href="/v12">V12</a>
+          <a href="/v13">V13</a>
         </nav>
         <a className="v2__nav-cta" href={ctaUrl}>Join the waitlist <span aria-hidden="true">↗</span></a>
       </header>

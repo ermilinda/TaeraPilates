@@ -5,6 +5,7 @@ import NewsletterV2 from './components/NewsletterV2.jsx';
 import { NewsletterV3, NewsletterV4, NewsletterV5 } from './components/NewsletterConcepts.jsx';
 import { NewsletterV6, NewsletterV7, NewsletterV8 } from './components/NewsletterV6V8.jsx';
 import NewsletterV9V11 from './components/NewsletterV9V11.jsx';
+import NewsletterV13 from './components/NewsletterV13.jsx';
 import v12Video from './assets/v12-pilates.mp4';
 import v12Poster from './assets/v12-pilates-poster.jpg';
 import './styles/newsletter.css';
@@ -26,6 +27,7 @@ const routes = {
   '/v10': NewsletterV10,
   '/v11': NewsletterV11,
   '/v12': NewsletterV12,
+  '/v13': NewsletterV13,
 };
 const Page = routes[window.location.pathname.replace(/\/+$/, '')] ?? Newsletter;
 
