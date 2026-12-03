@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import useCountdown from '../hooks/useCountdown.js';
 import ReformerLineArt from './ReformerLineArt.jsx';
-import heroVideo from '../assets/v12-pilates.mp4';
-import heroPoster from '../assets/v12-pilates-poster.jpg';
+// The empty-studio clip: no people in frame, so no warped bodies from the AI generation.
+import heroVideo from '../assets/studio-teaser.mp4';
+import heroPoster from '../assets/studio-teaser-poster.jpg';
 import logoTaera from '../assets/logo-taera.png';
 import logoIcon from '../assets/logo-icon-ivory.png';
 import reformerImage from '../assets/class-reformer-studio.jpg';
