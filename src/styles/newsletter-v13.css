@@ -261,7 +261,9 @@ html:has(.v13) {
   position: absolute;
   z-index: -1;
   inset: 0;
+  /* side + bottom shade for the text, top shade so the nav stays readable over the bright curtains */
   background:
+    linear-gradient(180deg, rgba(48, 29, 22, 0.55) 0%, transparent 22%),
     linear-gradient(90deg, rgba(48, 29, 22, 0.82) 0%, rgba(48, 29, 22, 0.55) 42%, rgba(48, 29, 22, 0.08) 78%),
     linear-gradient(0deg, rgba(48, 29, 22, 0.7) 0%, transparent 46%);
 }
@@ -853,7 +855,9 @@ html:has(.v13) {
 
   .v13-hero { min-height: max(640px, 100svh); }
   .v13-hero::after {
-    background: linear-gradient(0deg, rgba(48, 29, 22, 0.92) 0%, rgba(48, 29, 22, 0.62) 52%, rgba(48, 29, 22, 0.18) 100%);
+    background:
+      linear-gradient(180deg, rgba(48, 29, 22, 0.5) 0%, transparent 18%),
+      linear-gradient(0deg, rgba(48, 29, 22, 0.92) 0%, rgba(48, 29, 22, 0.62) 52%, rgba(48, 29, 22, 0.18) 100%);
   }
   .v13-hero__inner { padding-block: 120px 32px; gap: 28px; }
   .v13-hero__lead { margin: 18px 0 24px; }
