@@ -3844,9 +3844,12 @@ body:has(.nl[data-theme="6"]) { background: var(--ivory); }
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
-.anatomy-art__line[data-solid] {
-  fill: color-mix(in srgb, var(--page-fg) 16%, transparent);
+/* leather carriage, wooden platform and padded footbar: a soft fill that fades in once drawn */
+.anatomy-art__fill,
+.reformer-art__fill {
+  fill: color-mix(in srgb, var(--page-accent) 24%, transparent);
   fill-opacity: var(--solid, 1);
+  stroke: none;
 }
 .opening-art__anatomy.is-scroll-drawn .anatomy-art__line { stroke-dashoffset: 1; }
 .anatomy-art__label {

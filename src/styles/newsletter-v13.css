@@ -594,7 +594,7 @@ html:has(.v13) {
   color: color-mix(in srgb, var(--sand) 30%, transparent);
   pointer-events: none;
 }
-.v13 .v13-intro__art .reformer-art__labels { display: none; }
+.v13 .v13-intro__art :is(.reformer-art__labels, .reformer-art__fill) { display: none; }
 .v13 .v13-intro__art .reformer-art__line { transition: stroke-dashoffset 2600ms var(--ease) 200ms; }
 .v13--motion .v13-intro:not([data-in]) .reformer-art__line { stroke-dashoffset: 1; }
 
