@@ -8,7 +8,7 @@ import sculptImage from '../assets/class-sculpt.jpg';
 import prenatalImage from '../assets/class-prenatal.jpg';
 import '../styles/newsletter-v9-v11.css';
 
-const VERSIONS = Array.from({ length: 12 }, (_, index) => `V${index + 1}`);
+const VERSIONS = Array.from({ length: 13 }, (_, index) => `V${index + 1}`);
 
 const TEASERS = {
   V9: {

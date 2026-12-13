@@ -1175,6 +1175,94 @@ img { display: block; max-width: 100%; }
 .nl[data-hero-variant="7"] .hero__shade { background: radial-gradient(circle at 72% 45%, transparent 0 18%, rgba(81,28,36,.78) 60%), rgba(81,28,36,.3); }
 .nl[data-hero-variant="7"] .hero__headline { padding-top: 190px; align-items: flex-start; text-align: left; }
 .nl[data-hero-variant="7"] .hero__headline h1 { font-size: clamp(72px, 8vw, 128px); }
+/* V13 – the bright Dreamina studio video shown in full colour: no dimming
+   filter, only soft shading at the top (nav) and behind the headline. */
+.nl[data-version="13"][data-hero-variant="1"] .hero__video { filter: saturate(.96) contrast(1.02); }
+.nl[data-version="13"][data-hero-variant="1"] .hero__shade {
+  background:
+    radial-gradient(ellipse 48% 34% at 50% 46%, rgba(48,29,22,.48), transparent 74%),
+    linear-gradient(180deg, rgba(48,29,22,.42) 0%, rgba(48,29,22,.06) 26%, rgba(48,29,22,.06) 70%, rgba(48,29,22,.3) 100%);
+}
+.nl[data-version="13"][data-hero-variant="1"] .hero__headline :is(h1, p) { text-shadow: 0 2px 28px rgba(48,29,22,.45); }
+@media (max-width: 760px) {
+  /* Phones: the whole landscape video in a smaller 16:9 frame under the
+     headline, instead of a tall zoomed-in crop behind it. */
+  .nl[data-version="13"][data-hero-variant="1"] .hero {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 36px;
+    background: var(--espresso);
+  }
+  .nl[data-version="13"][data-hero-variant="1"] .hero__img,
+  .nl[data-version="13"][data-hero-variant="1"] .hero__shade { display: none; }
+  .nl[data-version="13"][data-hero-variant="1"] .hero__headline {
+    position: relative;
+    bottom: auto;
+    order: 1;
+    padding: 30px 20px 28px;
+  }
+  .nl[data-version="13"][data-hero-variant="1"] .hero__headline h1 { font-size: 80px; }
+  .nl[data-version="13"][data-hero-variant="1"] .hero__video {
+    position: relative;
+    order: 2;
+    inset: auto;
+    width: calc(100% - 24px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin: 0 12px;
+    border-radius: 18px;
+    filter: none;
+  }
+}
+/* Hero 08 – the ivory split from Hero 02, with the reformer studio video
+   on the right instead of the photo. Logo and links turn espresso so they
+   read on the light background. */
+.nl[data-hero-variant="8"] .hero { height: 760px; background: var(--ivory); }
+.nl[data-hero-variant="8"] .hero__img { display: none; }
+.nl[data-hero-variant="8"] .hero__video { width: 58%; left: auto; object-position: 68% center; filter: saturate(.92); }
+.nl[data-hero-variant="8"] .hero__shade { background: linear-gradient(90deg, var(--ivory) 44%, transparent 70%), rgba(48,29,22,.04); }
+.nl[data-hero-variant="8"] .hero__logo { filter: brightness(0); opacity: .82; }
+.nl[data-hero-variant="8"] .hero__links a:not(.btn) { color: var(--espresso); }
+.nl[data-hero-variant="8"] .hero__version-menu summary { border-color: rgba(48,29,22,.35); color: var(--espresso); }
+.nl[data-hero-variant="8"] .hero__headline { align-items: flex-start; padding-top: 210px; text-align: left; }
+.nl[data-hero-variant="8"] .hero__headline h1 { color: var(--espresso); font-size: clamp(84px, 9vw, 150px); }
+.nl[data-hero-variant="8"] .hero__headline p { color: var(--burgundy); }
+@media (max-width: 760px) {
+  /* Phones: video on top, fading down into ivory under the headline */
+  .nl[data-hero-variant="8"] .hero { height: 720px; }
+  .nl[data-hero-variant="8"] .hero__video { width: 100%; height: 64%; object-position: 58% center; }
+  .nl[data-hero-variant="8"] .hero__shade { background: linear-gradient(0deg, var(--ivory) 36%, transparent 62%), rgba(48,29,22,.04); }
+  .nl[data-hero-variant="8"] .hero__headline { align-items: center; padding-top: 0; text-align: center; bottom: 150px; }
+  .nl[data-hero-variant="8"] .hero__headline h1 { font-size: 80px; }
+}
+/* Hero 09 – the golden-hour reformer studio video, full bleed and in full
+   colour. It is scaled up 14% from the top edge so the "AI" badge (top left)
+   and the "Dreamina AI" watermark (bottom right) always fall outside the
+   frame, at any screen size. */
+.nl[data-hero-variant="9"] .hero { background: #2a1a12; }
+.nl[data-hero-variant="9"] .hero__img { display: none; }
+.nl[data-hero-variant="9"] .hero__video {
+  filter: saturate(.94) contrast(1.03);
+  transform: scale(1.14);
+  transform-origin: 50% 0;
+}
+.nl[data-hero-variant="9"] .hero__shade {
+  background:
+    radial-gradient(ellipse 44% 30% at 50% 42%, rgba(48,29,22,.6), transparent 76%),
+    linear-gradient(180deg, rgba(48,29,22,.5) 0%, rgba(48,29,22,.08) 24%, rgba(48,29,22,.04) 64%, rgba(48,29,22,.4) 100%);
+}
+.nl[data-hero-variant="9"] .hero__headline :is(h1, p) { text-shadow: 0 2px 28px rgba(48,29,22,.5); }
+.nl[data-hero-variant="9"] .hero__headline p { color: var(--ivory); }
+@media (max-width: 760px) {
+  /* Phones: frame one window with the olive tree and a reformer below it,
+     instead of cutting through the middle of the centre reformer. The
+     headline sits low, so the shading moves down with it. */
+  .nl[data-hero-variant="9"] .hero__video { object-position: 72% center; }
+  .nl[data-hero-variant="9"] .hero__shade {
+    background: linear-gradient(180deg, rgba(48,29,22,.45) 0%, rgba(48,29,22,.06) 22%, rgba(48,29,22,.12) 48%, rgba(48,29,22,.6) 100%);
+  }
+}
 
 /* Opening 05-07 */
 .nl[data-opening-variant="5"] .opening__panel { max-width: 1060px; flex-basis: 1060px; border: 1px solid rgba(81,28,36,.12); border-radius: 4px; background: transparent; box-shadow: none; }
@@ -4029,6 +4117,20 @@ body:has(.nl[data-theme="6"]) { background: var(--ivory); }
 }
 .taera-footer__wordmark { margin-bottom: 0; padding-bottom: clamp(18px, 3svh, 36px); }
 .footer-lift__wordmark { margin-bottom: 0; padding-bottom: clamp(18px, 3.4svh, 40px); }
+/* Footer 09: real text letters instead of the stretched logo images,
+   so the giant TÆRA stays sharp on every screen size. */
+.taera-footer__letter {
+  width: auto;
+  height: auto;
+  -webkit-mask: none;
+  mask: none;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 400;
+  line-height: 0.8;
+}
 
 /* =========================================================
    Opening 11 – the reformer "anatomy" drawing (nine labels)

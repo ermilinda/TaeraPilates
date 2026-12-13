@@ -7,12 +7,15 @@ import { NewsletterV6, NewsletterV7, NewsletterV8 } from './components/Newslette
 import NewsletterV9V11 from './components/NewsletterV9V11.jsx';
 import v12Video from './assets/v12-pilates.mp4';
 import v12Poster from './assets/v12-pilates-poster.jpg';
+import v13Video from './assets/v13-pilates.mp4';
+import v13Poster from './assets/v13-pilates-poster.jpg';
 import './styles/newsletter.css';
 
 const NewsletterV9 = (props) => <NewsletterV9V11 {...props} version="V9" />;
 const NewsletterV10 = (props) => <NewsletterV9V11 {...props} version="V10" />;
 const NewsletterV11 = (props) => <NewsletterV9V11 {...props} version="V11" />;
-const NewsletterV12 = (props) => <Newsletter {...props} heroVideo={v12Video} heroPoster={v12Poster} />;
+const NewsletterV12 = (props) => <Newsletter {...props} version={12} heroVideo={v12Video} heroPoster={v12Poster} />;
+const NewsletterV13 = (props) => <Newsletter {...props} version={13} heroVideo={v13Video} heroPoster={v13Poster} />;
 
 const routes = {
   '/v2': NewsletterV2,
@@ -26,6 +29,7 @@ const routes = {
   '/v10': NewsletterV10,
   '/v11': NewsletterV11,
   '/v12': NewsletterV12,
+  '/v13': NewsletterV13,
 };
 const Page = routes[window.location.pathname.replace(/\/+$/, '')] ?? Newsletter;
 

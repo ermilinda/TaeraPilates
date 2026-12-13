@@ -15,6 +15,10 @@ import classReformer from '../assets/class-reformer-studio.jpg';
 import classPrenatal from '../assets/class-prenatal-studio.jpg';
 import studioVideo from '../assets/studio-teaser.mp4';
 import studioPoster from '../assets/studio-teaser-poster.jpg';
+import reformerStudioVideo from '../assets/hero-reformer-studio.mp4';
+import reformerStudioPoster from '../assets/hero-reformer-studio-poster.jpg';
+import goldenStudioVideo from '../assets/hero-golden-studio.mp4';
+import goldenStudioPoster from '../assets/hero-golden-studio-poster.jpg';
 
 const CLASSES = [
   {
@@ -72,10 +76,16 @@ const PAGE_THEMES = [
   { name: 'Ivory', swatch: '#efe5dc' },
 ];
 const RAIL_OPTIONS = {
+  hero: Array.from({ length: 10 }, (_, index) => index),
   opening: Array.from({ length: 12 }, (_, index) => index),
   classes: Array.from({ length: 13 }, (_, index) => index),
   footer: Array.from({ length: 13 }, (_, index) => index),
   theme: PAGE_THEMES.map((_, index) => index + 1),
+};
+// Hero variants that play their own video instead of the page's hero video.
+const HERO_VIDEO_SWAPS = {
+  8: { key: 'reformer', src: reformerStudioVideo, poster: reformerStudioPoster },
+  9: { key: 'golden', src: goldenStudioVideo, poster: goldenStudioPoster },
 };
 
 /* Shared pieces for the dark "Our classes" versions (10–12) */
@@ -129,6 +139,7 @@ export default function Newsletter({
   websiteUrl = '#',
   heroVideo = studioVideo,
   heroPoster = studioPoster,
+  version = 1,
 }) {
   const newsletterRef = useRef(null);
   const [showFloatingDate, setShowFloatingDate] = useState(false);
@@ -139,13 +150,14 @@ export default function Newsletter({
   const [activeClass, setActiveClass] = useState(1);
   const [deckDragX, setDeckDragX] = useState(0);
   const deckDragRef = useRef({ startX: 0, dragging: false });
+  // What the page shows when it first opens (0 = section hidden).
   const [variants, setVariants] = useState({
-    hero: 1,
-    opening: 1,
-    letter: 1,
-    classes: 1,
-    facts: 1,
-    footer: 1,
+    hero: 1, // full-screen video
+    opening: 11,
+    letter: 0,
+    classes: 12,
+    facts: 0,
+    footer: 12,
     theme: 1,
   });
   const [showVideoIntro, setShowVideoIntro] = useState(() => {
@@ -539,6 +551,7 @@ export default function Newsletter({
       data-facts-variant={variants.facts}
       data-footer-variant={variants.footer}
       data-theme={variants.theme}
+      data-version={version}
     >
       <aside className={`section-rail ${railOpen ? 'is-expanded' : 'is-collapsed'}`} aria-label="Section design variants">
         <button
@@ -646,10 +659,12 @@ export default function Newsletter({
 
       {/* ---------- Hero ---------- */}
       <section className="hero" id="hero">
+        {/* Hero 08 and 09 swap in their own studio videos */}
         <video
+          key={HERO_VIDEO_SWAPS[variants.hero]?.key ?? 'studio'}
           className="hero__video"
-          src={heroVideo}
-          poster={heroPoster}
+          src={HERO_VIDEO_SWAPS[variants.hero]?.src ?? heroVideo}
+          poster={HERO_VIDEO_SWAPS[variants.hero]?.poster ?? heroPoster}
           muted
           autoPlay
           loop
@@ -667,15 +682,15 @@ export default function Newsletter({
             <details className="hero__version-menu">
               <summary aria-label="Choose a design version">V</summary>
               <div className="hero__version-options" aria-label="Design versions">
-                {Array.from({ length: 12 }, (_, index) => {
-                  const version = index + 1;
+                {Array.from({ length: 13 }, (_, index) => {
+                  const option = index + 1;
                   return (
                     <a
-                      key={version}
-                      href={version === 1 ? '/' : `/v${version}`}
-                      aria-current={version === 1 ? 'page' : undefined}
+                      key={option}
+                      href={option === 1 ? '/' : `/v${option}`}
+                      aria-current={option === version ? 'page' : undefined}
                     >
-                      V{version}
+                      V{option}
                     </a>
                   );
                 })}
@@ -1268,7 +1283,9 @@ export default function Newsletter({
 
           <a className="taera-footer__wordmark" href="#hero" aria-label="TÆRA Pilates Studio, back to top">
             {FOOTER_WORDMARK.map((item, index) => (
-              <span className="taera-footer__letter" aria-hidden="true" key={item.letter} style={letterStyle(item, index)} />
+              <span className="taera-footer__letter" aria-hidden="true" key={item.letter} style={{ '--i': index }}>
+                {item.letter}
+              </span>
             ))}
           </a>
         </div>
