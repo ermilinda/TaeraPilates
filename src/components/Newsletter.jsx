@@ -23,6 +23,8 @@ import reformerGlideVideo from '../assets/hero-reformer-glide.mp4';
 import reformerGlidePoster from '../assets/hero-reformer-glide-poster.jpg';
 import reformerGlide4kVideo from '../assets/hero-reformer-glide-4k.mp4';
 import reformerGlide4kPoster from '../assets/hero-reformer-glide-4k-poster.jpg';
+import reformerGlideWideVideo from '../assets/hero-reformer-glide-wide.mp4';
+import reformerGlideWidePoster from '../assets/hero-reformer-glide-wide-poster.jpg';
 
 const CLASSES = [
   {
@@ -83,7 +85,7 @@ const PAGE_THEMES = [
 ];
 // Version numbers stay fixed, so a removed version leaves a gap (00 = hide the section).
 const RAIL_OPTIONS = {
-  hero: [0, 1, 3, 6, 7, 8, 9, 10, 11],
+  hero: [0, 1, 3, 6, 7, 8, 9, 10, 11, 12],
   opening: [0, 1, 2, 3, 5, 7, 8, 9, 10, 11],
   letter: [0, 1, 2, 3, 4, 5],
   classes: [0, 1, 2, 3, 5, 6, 7, 9, 10, 11, 12],
@@ -97,6 +99,7 @@ const HERO_VIDEO_SWAPS = {
   9: { key: 'golden', src: goldenStudioVideo, poster: goldenStudioPoster },
   10: { key: 'glide', src: reformerGlideVideo, poster: reformerGlidePoster },
   11: { key: 'glide-4k', src: reformerGlide4kVideo, poster: reformerGlide4kPoster },
+  12: { key: 'glide-wide', src: reformerGlideWideVideo, poster: reformerGlideWidePoster },
 };
 // Sections that can take their own colour from PAGE_THEMES (0 = follow the page colour in "Colors").
 const TONE_SECTIONS = ['opening', 'letter', 'classes', 'facts', 'footer'];
@@ -647,7 +650,7 @@ export default function Newsletter({
 
       {/* ---------- Hero ---------- */}
       <section className="hero" id="hero">
-        {/* Hero 08–11 swap in their own studio videos */}
+        {/* Hero 08–12 swap in their own studio videos */}
         <video
           key={HERO_VIDEO_SWAPS[variants.hero]?.key ?? 'studio'}
           className="hero__video"

@@ -1199,35 +1199,36 @@ img { display: block; max-width: 100%; }
   .nl[data-hero-variant="10"] .hero__headline { bottom: 110px; }
   .nl[data-hero-variant="10"] .hero__headline h1 { font-size: 88px; }
 }
-/* Hero 11 – the same glide in full 4K quality: the original file, no
+/* Hero 11 and 12 share one design. 11: the glide in full 4K quality; 12: the
+   wider 4K glide past two reformers. Both are the original files, no
    darkening or colour filter, and only light shading where the menu and
    headline need it. The 10% zoom (lossless at 4K) keeps the "AI" badge in the
    top-left corner outside the frame. */
-.nl[data-hero-variant="11"] .hero { background: #2a1a12; }
-.nl[data-hero-variant="11"] .hero__img { display: none; }
-.nl[data-hero-variant="11"] .hero__video {
+.nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero { background: #2a1a12; }
+.nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero__img { display: none; }
+.nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero__video {
   filter: none;
   transform: scale(1.1);
 }
-.nl[data-hero-variant="11"] .hero__shade {
+.nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero__shade {
   background:
     radial-gradient(ellipse 36% 22% at 50% 90%, rgba(48,29,22,.42), transparent 78%),
     linear-gradient(180deg, rgba(48,29,22,.58) 0%, rgba(48,29,22,.3) 9%, transparent 19%, transparent 58%, rgba(48,29,22,.5) 100%);
 }
-.nl[data-hero-variant="11"] .hero__headline {
+.nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero__headline {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 54px;
   padding-top: 0;
 }
-.nl[data-hero-variant="11"] .hero__headline h1 { font-size: clamp(96px, 9.5vw, 150px); }
-.nl[data-hero-variant="11"] .hero__headline :is(h1, p) { text-shadow: 0 2px 24px rgba(48,29,22,.6); }
+.nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero__headline h1 { font-size: clamp(96px, 9.5vw, 150px); }
+.nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero__headline :is(h1, p) { text-shadow: 0 2px 24px rgba(48,29,22,.6); }
 /* The menu sits on bright curtains: a soft shadow on the menu itself keeps it
    readable without darkening the video. */
-.nl[data-hero-variant="11"] .hero__logo { filter: brightness(0) invert(1) drop-shadow(0 1px 10px rgba(48,29,22,.55)); }
-.nl[data-hero-variant="11"] .hero__links a:not(.btn) { text-shadow: 0 1px 12px rgba(48,29,22,.75), 0 0 2px rgba(48,29,22,.35); }
-.nl[data-hero-variant="11"] .hero__version-menu summary {
+.nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero__logo { filter: brightness(0) invert(1) drop-shadow(0 1px 10px rgba(48,29,22,.55)); }
+.nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero__links a:not(.btn) { text-shadow: 0 1px 12px rgba(48,29,22,.75), 0 0 2px rgba(48,29,22,.35); }
+.nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero__version-menu summary {
   border-color: rgba(239,229,220,.85);
   background: rgba(48,29,22,.22);
   backdrop-filter: blur(6px);
@@ -1237,22 +1238,22 @@ img { display: block; max-width: 100%; }
      instead of a tall zoomed-in crop behind it. The frame is a touch wider
      than the video, so object-fit trims a sliver off the top (where the "AI"
      badge sits) rather than zooming. */
-  .nl[data-hero-variant="11"] .hero {
+  .nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero {
     height: auto;
     display: flex;
     flex-direction: column;
     padding-bottom: 36px;
     background: var(--espresso);
   }
-  .nl[data-hero-variant="11"] .hero__shade { display: none; }
-  .nl[data-hero-variant="11"] .hero__headline {
+  .nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero__shade { display: none; }
+  .nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero__headline {
     position: relative;
     bottom: auto;
     order: 1;
     padding: 30px 20px 26px;
   }
-  .nl[data-hero-variant="11"] .hero__headline h1 { font-size: 80px; }
-  .nl[data-hero-variant="11"] .hero__video {
+  .nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero__headline h1 { font-size: 80px; }
+  .nl:is([data-hero-variant="11"], [data-hero-variant="12"]) .hero__video {
     position: relative;
     order: 2;
     inset: auto;
