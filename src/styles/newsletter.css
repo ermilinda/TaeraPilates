@@ -1171,6 +1171,100 @@ img { display: block; max-width: 100%; }
     background: linear-gradient(180deg, rgba(48,29,22,.45) 0%, rgba(48,29,22,.06) 22%, rgba(48,29,22,.12) 48%, rgba(48,29,22,.6) 100%);
   }
 }
+/* Hero 10 – the camera glides between two reformers towards a third one in
+   front of the windows. Full bleed and in full colour, with the headline set
+   low on the floor so the windows and the centre reformer stay clear. Scaled
+   up 12% from the centre so the "AI" badge (top left) stays outside the frame. */
+.nl[data-hero-variant="10"] .hero { background: #2a1a12; }
+.nl[data-hero-variant="10"] .hero__img { display: none; }
+.nl[data-hero-variant="10"] .hero__video {
+  filter: saturate(.95) contrast(1.03);
+  transform: scale(1.12);
+}
+.nl[data-hero-variant="10"] .hero__shade {
+  background:
+    radial-gradient(ellipse 40% 26% at 50% 92%, rgba(48,29,22,.5), transparent 78%),
+    linear-gradient(180deg, rgba(48,29,22,.48) 0%, rgba(48,29,22,.06) 22%, transparent 50%, rgba(48,29,22,.3) 70%, rgba(48,29,22,.72) 100%);
+}
+.nl[data-hero-variant="10"] .hero__headline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 54px;
+  padding-top: 0;
+}
+.nl[data-hero-variant="10"] .hero__headline h1 { font-size: clamp(96px, 9.5vw, 150px); }
+.nl[data-hero-variant="10"] .hero__headline :is(h1, p) { text-shadow: 0 2px 28px rgba(48,29,22,.55); }
+@media (max-width: 760px) {
+  .nl[data-hero-variant="10"] .hero__headline { bottom: 110px; }
+  .nl[data-hero-variant="10"] .hero__headline h1 { font-size: 88px; }
+}
+/* Hero 11 – the same glide in full 4K quality: the original file, no
+   darkening or colour filter, and only light shading where the menu and
+   headline need it. The 10% zoom (lossless at 4K) keeps the "AI" badge in the
+   top-left corner outside the frame. */
+.nl[data-hero-variant="11"] .hero { background: #2a1a12; }
+.nl[data-hero-variant="11"] .hero__img { display: none; }
+.nl[data-hero-variant="11"] .hero__video {
+  filter: none;
+  transform: scale(1.1);
+}
+.nl[data-hero-variant="11"] .hero__shade {
+  background:
+    radial-gradient(ellipse 36% 22% at 50% 90%, rgba(48,29,22,.42), transparent 78%),
+    linear-gradient(180deg, rgba(48,29,22,.58) 0%, rgba(48,29,22,.3) 9%, transparent 19%, transparent 58%, rgba(48,29,22,.5) 100%);
+}
+.nl[data-hero-variant="11"] .hero__headline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 54px;
+  padding-top: 0;
+}
+.nl[data-hero-variant="11"] .hero__headline h1 { font-size: clamp(96px, 9.5vw, 150px); }
+.nl[data-hero-variant="11"] .hero__headline :is(h1, p) { text-shadow: 0 2px 24px rgba(48,29,22,.6); }
+/* The menu sits on bright curtains: a soft shadow on the menu itself keeps it
+   readable without darkening the video. */
+.nl[data-hero-variant="11"] .hero__logo { filter: brightness(0) invert(1) drop-shadow(0 1px 10px rgba(48,29,22,.55)); }
+.nl[data-hero-variant="11"] .hero__links a:not(.btn) { text-shadow: 0 1px 12px rgba(48,29,22,.75), 0 0 2px rgba(48,29,22,.35); }
+.nl[data-hero-variant="11"] .hero__version-menu summary {
+  border-color: rgba(239,229,220,.85);
+  background: rgba(48,29,22,.22);
+  backdrop-filter: blur(6px);
+}
+@media (max-width: 760px) {
+  /* Phones: the whole video, smaller, in a rounded frame under the headline
+     instead of a tall zoomed-in crop behind it. The frame is a touch wider
+     than the video, so object-fit trims a sliver off the top (where the "AI"
+     badge sits) rather than zooming. */
+  .nl[data-hero-variant="11"] .hero {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 36px;
+    background: var(--espresso);
+  }
+  .nl[data-hero-variant="11"] .hero__shade { display: none; }
+  .nl[data-hero-variant="11"] .hero__headline {
+    position: relative;
+    bottom: auto;
+    order: 1;
+    padding: 30px 20px 26px;
+  }
+  .nl[data-hero-variant="11"] .hero__headline h1 { font-size: 80px; }
+  .nl[data-hero-variant="11"] .hero__video {
+    position: relative;
+    order: 2;
+    inset: auto;
+    width: calc(100% - 24px);
+    height: auto;
+    aspect-ratio: 1.9;
+    margin: 0 12px;
+    border-radius: 18px;
+    object-position: 50% 100%;
+    transform: none;
+  }
+}
 
 /* Opening 05-07 */
 .nl[data-opening-variant="5"] .opening__panel { max-width: 1060px; flex-basis: 1060px; border: 1px solid rgba(81,28,36,.12); border-radius: 4px; background: transparent; box-shadow: none; }

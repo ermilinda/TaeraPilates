@@ -19,6 +19,10 @@ import reformerStudioVideo from '../assets/hero-reformer-studio.mp4';
 import reformerStudioPoster from '../assets/hero-reformer-studio-poster.jpg';
 import goldenStudioVideo from '../assets/hero-golden-studio.mp4';
 import goldenStudioPoster from '../assets/hero-golden-studio-poster.jpg';
+import reformerGlideVideo from '../assets/hero-reformer-glide.mp4';
+import reformerGlidePoster from '../assets/hero-reformer-glide-poster.jpg';
+import reformerGlide4kVideo from '../assets/hero-reformer-glide-4k.mp4';
+import reformerGlide4kPoster from '../assets/hero-reformer-glide-4k-poster.jpg';
 
 const CLASSES = [
   {
@@ -79,7 +83,7 @@ const PAGE_THEMES = [
 ];
 // Version numbers stay fixed, so a removed version leaves a gap (00 = hide the section).
 const RAIL_OPTIONS = {
-  hero: [0, 1, 3, 6, 7, 8, 9],
+  hero: [0, 1, 3, 6, 7, 8, 9, 10, 11],
   opening: [0, 1, 2, 3, 5, 7, 8, 9, 10, 11],
   letter: [0, 1, 2, 3, 4, 5],
   classes: [0, 1, 2, 3, 5, 6, 7, 9, 10, 11, 12],
@@ -91,6 +95,8 @@ const RAIL_OPTIONS = {
 const HERO_VIDEO_SWAPS = {
   8: { key: 'reformer', src: reformerStudioVideo, poster: reformerStudioPoster },
   9: { key: 'golden', src: goldenStudioVideo, poster: goldenStudioPoster },
+  10: { key: 'glide', src: reformerGlideVideo, poster: reformerGlidePoster },
+  11: { key: 'glide-4k', src: reformerGlide4kVideo, poster: reformerGlide4kPoster },
 };
 // Sections that can take their own colour from PAGE_THEMES (0 = follow the page colour in "Colors").
 const TONE_SECTIONS = ['opening', 'letter', 'classes', 'facts', 'footer'];
@@ -156,12 +162,14 @@ export default function Newsletter({
   const [openPanel, setOpenPanel] = useState(1);
   // What the page shows when it first opens (0 = section hidden).
   const [variants, setVariants] = useState({
-    hero: 1, // full-screen video
+    // Main page opens on Hero 11 (4K reformer glide). V12 and V14 keep Hero 01,
+    // which plays their own hero video.
+    hero: version === 1 ? 11 : 1,
     opening: 11,
     letter: 0,
     classes: 12,
-    facts: 0,
-    footer: 12,
+    facts: 1,
+    footer: 9,
     theme: 1,
   });
   const [sectionTones, setSectionTones] = useState(() => Object.fromEntries(TONE_SECTIONS.map((key) => [key, 0])));
@@ -639,7 +647,7 @@ export default function Newsletter({
 
       {/* ---------- Hero ---------- */}
       <section className="hero" id="hero">
-        {/* Hero 08 and 09 swap in their own studio videos */}
+        {/* Hero 08–11 swap in their own studio videos */}
         <video
           key={HERO_VIDEO_SWAPS[variants.hero]?.key ?? 'studio'}
           className="hero__video"
