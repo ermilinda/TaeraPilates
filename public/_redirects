@@ -1,0 +1,3 @@
+# Single-page app: /v2 … /v14 are handled by React, so every path serves index.html.
+# (Netlify needs this rule; Cloudflare Pages does this on its own and skips the rule.)
+/*    /index.html   200
