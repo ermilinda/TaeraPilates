@@ -611,7 +611,9 @@ export default function Newsletter({
         </div>
       </aside>
 
-      {showVideoIntro && variants.hero !== 0 && (
+      {/* The opening intro plays the page's own video (Hero 01–07, V12, V14). Heroes
+          with their own video (08–12) skip it, so the page opens straight on that video. */}
+      {showVideoIntro && variants.hero !== 0 && !HERO_VIDEO_SWAPS[variants.hero] && (
         <div className="video-intro" role="presentation" onAnimationEnd={(event) => {
           if (event.animationName === 'videoIntroExit') {
             window.sessionStorage.setItem('taera-video-intro', 'seen');
