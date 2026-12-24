@@ -1,0 +1,140 @@
+/* Designed at 390 x 844. The auto-growing gaps absorb other screen heights. */
+.welcome {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 430px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+}
+
+.welcome::before {
+  content: '';
+  flex: 19 0 0;
+}
+
+.welcome-brand {
+  text-align: center;
+}
+
+.welcome-wordmark {
+  font: 400 42px/1 var(--serif);
+  letter-spacing: 0.08em;
+  margin-right: -0.08em;
+}
+
+.welcome-tagline {
+  margin-top: 10.5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.52em;
+  margin-right: -0.52em;
+  text-transform: uppercase;
+}
+
+.welcome-photo {
+  flex: none;
+  aspect-ratio: 342 / 192;
+  margin-top: clamp(28px, 7.2svh, 72px);
+  border-radius: 28px;
+  overflow: hidden;
+}
+
+.welcome-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.welcome-intro {
+  margin-top: clamp(28px, 10.2svh, 96px);
+  padding: 0 4px;
+}
+
+.welcome-eyebrow {
+  color: var(--ivory-muted);
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.31em;
+  text-transform: uppercase;
+}
+
+.welcome-title {
+  margin-top: 14.5px;
+  font: italic 400 46px/1.1 var(--serif);
+}
+
+.welcome-text {
+  margin-top: 14px;
+  color: var(--ivory-muted);
+  font-size: 16px;
+  letter-spacing: -0.0125em;
+  line-height: 24.5px;
+}
+
+.welcome-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 30.5px;
+  padding: 0 4px;
+}
+
+.welcome-note {
+  margin-top: 20px;
+  color: var(--ivory-muted);
+  font-size: 13px;
+  letter-spacing: -0.014em;
+  line-height: 20px;
+  text-align: center;
+}
+
+.welcome-note strong {
+  color: var(--ivory);
+  font-weight: 600;
+}
+
+.welcome::after {
+  content: '';
+  flex: 9 0 0;
+}
+
+/* Short phones: tighten the gaps and crop the photo so both buttons stay in view. */
+@media (max-height: 740px) {
+  .welcome-photo {
+    aspect-ratio: auto;
+    height: clamp(120px, 24svh, 178px);
+    margin-top: 28px;
+  }
+
+  .welcome-intro {
+    margin-top: 28px;
+  }
+
+  .welcome-title {
+    margin-top: 10px;
+    font-size: 40px;
+  }
+
+  .welcome-text {
+    margin-top: 10px;
+  }
+
+  .welcome-actions {
+    margin-top: 20px;
+  }
+
+  .welcome-note {
+    margin-top: 14px;
+  }
+}
+
+@media (max-height: 600px) {
+  .welcome-photo,
+  .welcome-intro {
+    margin-top: 18px;
+  }
+}
