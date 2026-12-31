@@ -28,6 +28,14 @@ src/
   assets/                   photos and logos
 ```
 
+## Links page (QR code)
+
+`/links` is a separate, lightweight page (`links.html` → `src/links.jsx`) with five designs.
+
+- **Links, handles, WhatsApp number and which design is live:** `src/links.config.js`. A link with an empty value stays hidden on `/links`.
+- **Compare the designs:** `/links?v=1` … `/links?v=5`.
+- **Markup and styles:** `src/components/Links.jsx`, `src/styles/links.css`.
+
 ## Changing content
 
 - **Opening date:** `src/main.jsx` → `openingDate="2027-01-01T09:00:00"` (the date label and countdown update automatically).
