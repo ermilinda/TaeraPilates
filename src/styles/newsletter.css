@@ -1301,7 +1301,7 @@ body:has(.nl) { background: var(--espresso); }
    Footer – headline and newsletter sign-up are one block,
    contact details sit beside it. Colours follow the page colour.
    ========================================================= */
-.taera-footer__intro { grid-template-columns: minmax(min(600px, 64cqi), max-content) auto; justify-content: space-between; column-gap: 28px; }
+.taera-footer__intro { grid-template-columns: minmax(min(600px, 64cqi), max-content) auto; justify-content: start; column-gap: clamp(28px, 10cqi - 24px, 160px); }
 /* the giant TÆRA letters have a tall invisible click area that reaches over the form; keep the form on top */
 .taera-footer__intro { position: relative; z-index: 1; }
 .taera-footer__lead { grid-column: 1; min-width: 0; }
