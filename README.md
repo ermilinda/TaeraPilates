@@ -3,8 +3,8 @@
 React + Vite implementation of the TÆRA "Coming Soon" newsletter.
 
 One responsive codebase:
-- **Desktop (≥ 761px):** wide web layout – nav bar, glass "Grand Opening" panel on the right, two-column letter and Founding sections.
-- **Mobile (≤ 760px):** email-style layout – centered logo and headline, full-width panel, three class photos in a row, mat photo beside the Founding text.
+- **Desktop (≥ 761px):** wide web layout – nav bar, full-screen sections, sign-up form and contact details side by side.
+- **Mobile (≤ 760px):** stacked layout – every section in one column.
 
 All layout switching is done with CSS media queries in `src/styles/newsletter.css` (see the "MOBILE" block at the bottom).
 
@@ -21,9 +21,10 @@ npm run build    # production build in /dist
 ```
 src/
   main.jsx                  entry – sets the opening date
-  components/Newsletter.jsx all sections (hero, arch, letter, classes, founding, footer)
+  components/Newsletter.jsx all sections (hero, opening, letter, classes, details, footer)
   components/NewsletterSignup.jsx  sign-up form in the footer
-  components/Countdown.jsx  live days / hours / minutes / seconds
+  components/HeroIntro.jsx  opening screen with the countdown
+  components/ReformerAnatomy.jsx  the reformer drawing
   hooks/useCountdown.js     countdown logic
   styles/newsletter.css     brand colors (CSS variables) + layout
   assets/                   photos and logos
@@ -49,9 +50,10 @@ To send the sign-ups to another address, create a new key with that address.
 
 ## Changing content
 
-- **Opening date:** `src/main.jsx` → `openingDate="2027-01-01T09:00:00"` (the date label and countdown update automatically).
-- **Links / address / email:** props on `<Newsletter />`: `ctaUrl`, `address`, `email`, `instagramUrl`, `websiteUrl`.
-- **Classes and Founding perks:** the `CLASSES` and `FOUNDING_PERKS` arrays at the top of `Newsletter.jsx`.
+- **Opening date:** `src/main.jsx` → `openingDate="2027-03-01T09:00:00"` (the date label and countdown update automatically).
+- **Links / email / phone:** props on `<Newsletter />`: `ctaUrl`, `email`, `phone`, `instagramHandle`.
+- **Letter ("Dear TÆRA community"):** hidden for now; set `SHOW_LETTER` to `true` at the top of `Newsletter.jsx` to show it.
+- **Classes:** the `CLASSES` array at the top of `Newsletter.jsx`.
 - **Colors:** CSS variables at the top of `newsletter.css`.
 
 ## Note on email clients

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 
 // Get the key at https://web3forms.com – sign-ups go to the email address you enter there.
 // The key is meant to be public, so it can live here. Without it the form can't send.
-const WEB3FORMS_ACCESS_KEY = '';
+const WEB3FORMS_ACCESS_KEY = 'ba0f61f2-cd02-40f8-82d8-415cc2bc8f86';
 
 const NOT_BLANK = { pattern: '.*\\S.*', title: 'Please fill in your name' };
 const FIELDS = [

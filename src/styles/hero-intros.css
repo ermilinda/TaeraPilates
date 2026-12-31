@@ -1,18 +1,16 @@
 /* =========================================================
-   V15 · the intro screen on the hero video (Hero 11, the 4K
-   reformer glide). Markup: components/HeroIntro.jsx.
-   Scoped with .nl[data-intro], which is only set while
-   Hero 11 is chosen, so the Variants rail still works.
+   The intro screen on the hero video.
+   Markup: components/HeroIntro.jsx. Loaded after newsletter.css.
    ========================================================= */
 
 /* ---------- Shared ---------- */
-.nl[data-intro] .hero {
+.nl .hero {
   height: 100vh;
   height: 100svh;
   min-height: 660px;
   background: #1c120d;
 }
-.nl[data-intro] .hero__nav {
+.nl .hero__nav {
   z-index: 3;
   animation: introNav 1s var(--intro-nav-delay, 1.4s) cubic-bezier(.2, .7, .2, 1) both;
 }
@@ -65,17 +63,13 @@
   from { opacity: 0; transform: translate3d(0, 18px, 0); filter: blur(6px); }
   to { opacity: 1; transform: none; filter: blur(0); }
 }
-@keyframes introFade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
 
 /* =========================================================
-   V15 · Through the letters
+   Through the letters
    ========================================================= */
-.nl[data-intro="15"] { --intro-nav-delay: 3s; }
-.nl[data-intro="15"] .hero__video { filter: brightness(.88) contrast(1.06) saturate(.9) sepia(.06); }
-.nl[data-intro="15"] .hero__shade {
+.nl { --intro-nav-delay: 3s; }
+.nl .hero__video { filter: brightness(.88) contrast(1.06) saturate(.9) sepia(.06); }
+.nl .hero__shade {
   background:
     radial-gradient(ellipse 46% 34% at 50% 72%, rgba(28,18,13,.5), transparent 75%),
     linear-gradient(180deg, rgba(28,18,13,.55) 0%, rgba(28,18,13,.14) 15%, transparent 28%, transparent 38%, rgba(28,18,13,.46) 58%, rgba(28,18,13,.88) 100%);
@@ -147,59 +141,38 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: clamp(92px, 12.5vh, 128px);
+  bottom: clamp(48px, 8vh, 84px);
   padding: 0 var(--gutter);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
-.i15-kicker {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  color: var(--sand);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .34em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 12px rgba(28,18,13,.75), 0 0 2px rgba(28,18,13,.4);
-  animation: introRise 1s 3s cubic-bezier(.2,.7,.2,1) both;
-}
-.i15-kicker i { width: 30px; height: 1px; background: currentColor; opacity: .7; }
 .i15-title {
   --write-delay: 2.85s;
-  margin-top: 18px;
+  /* room for the tail of the "g", so it never runs into the line below */
+  margin-bottom: .24em;
   font-size: clamp(96px, 11.5vw, 184px);
   text-shadow: 0 2px 30px rgba(28,18,13,.45);
 }
 .i15-sub {
-  margin-top: 0;
-  color: var(--sand);
+  color: var(--ivory);
   font-size: clamp(19px, 1.7vw, 25px);
-  font-style: italic;
   font-weight: 300;
   text-shadow: 0 1px 16px rgba(28,18,13,.6);
   animation: introRise 1s 3.5s cubic-bezier(.2,.7,.2,1) both;
 }
 .i15-count {
-  margin-top: 24px;
-  padding: 11px 6px;
+  margin-top: 18px;
   display: flex;
-  border: 1px solid rgba(239,229,220,.3);
-  border-radius: 999px;
-  background: rgba(28,18,13,.22);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  gap: 32px;
   animation: introRise 1s 3.7s cubic-bezier(.2,.7,.2,1) both;
 }
 .i15-count span {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  padding: 0 20px;
 }
-.i15-count span + span { border-left: 1px solid rgba(239,229,220,.22); }
 .i15-count strong {
   font-size: 21px;
   font-weight: 400;
@@ -207,58 +180,25 @@
 }
 .i15-count small {
   color: var(--sand);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: .24em;
+  letter-spacing: .2em;
   text-transform: uppercase;
-}
-.i15-rail {
-  position: absolute;
-  left: var(--gutter);
-  right: var(--gutter);
-  bottom: 26px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding-top: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid rgba(239,229,220,.22);
-  color: rgba(239,229,220,.78);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: .3em;
-  text-transform: uppercase;
-  animation: introFade 1.2s 3.9s ease both;
-}
-.i15-rail__scroll { display: flex; align-items: center; gap: 12px; }
-.i15-rail__scroll::before {
-  content: '';
-  width: 38px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, currentColor);
-  transform-origin: left;
-  animation: i15Scroll 2.4s ease-in-out infinite;
-}
-@keyframes i15Scroll {
-  0% { transform: scaleX(0); opacity: 0; }
-  40% { transform: scaleX(1); opacity: 1; }
-  100% { transform: scaleX(1) translateX(14px); opacity: 0; }
 }
 
 /* =========================================================
    Phones
    ========================================================= */
 @media (max-width: 760px) {
-  /* Hero 11 puts the video in a small frame on phones; the intro keeps it full screen. */
-  .nl[data-intro] .hero {
+  /* newsletter.css puts the video in a small frame on phones; the intro keeps it full screen. */
+  .nl .hero {
     height: 100vh;
     height: 100svh;
     min-height: 620px;
     display: block;
     padding-bottom: 0;
   }
-  .nl[data-intro] .hero__video {
+  .nl .hero__video {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -269,29 +209,22 @@
     object-position: 50% 50%;
     transform: scale(1.1);
   }
-  .nl[data-intro] .hero__shade { display: block; }
+  .nl .hero__shade { display: block; }
 
-  /* V15 */
   .i15-veil-note { top: calc(50% + 7.6vw + 22px); font-size: 9px; letter-spacing: .4em; }
-  .i15-copy { bottom: 84px; }
-  .i15-kicker { gap: 10px; font-size: 9px; letter-spacing: .24em; }
-  .i15-kicker i { width: 18px; }
+  .i15-copy { bottom: 56px; }
   .i15-title { font-size: 88px; }
   .i15-sub { font-size: 18px; }
-  .i15-count { margin-top: 20px; padding: 9px 4px; }
-  .i15-count span { flex-direction: column; align-items: center; gap: 3px; padding: 0 13px; }
+  .i15-count { gap: 22px; }
+  .i15-count span { gap: 6px; }
   .i15-count strong { font-size: 18px; }
-  .i15-count small { font-size: 7px; letter-spacing: .18em; }
-  .i15-rail { left: 64px; right: 20px; bottom: 22px; padding-top: 0; border-top: 0; font-size: 8px; letter-spacing: .22em; }
-  .i15-rail > span:first-child,
-  .i15-rail__scroll { display: none; }
-  .i15-rail > span:last-child { margin-left: auto; }
+  .i15-count small { font-size: 10px; letter-spacing: .16em; }
 }
 
 /* Reduced motion: show the intro in its finished state straight away. */
 @media (prefers-reduced-motion: reduce) {
-  .nl[data-intro] .hero__nav,
-  .nl[data-intro] .hero__video,
-  .nl[data-intro] .intro,
-  .nl[data-intro] .intro * { animation-delay: 0s !important; }
+  .nl .hero__nav,
+  .nl .hero__video,
+  .nl .intro,
+  .nl .intro * { animation-delay: 0s !important; }
 }

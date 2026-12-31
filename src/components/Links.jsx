@@ -1,6 +1,6 @@
 import React from 'react';
 import { LINKS, LINKS_VERSION } from '../links.config.js';
-import logoTaera from '../assets/logo-taera.png';
+import logoTaera from '../assets/logo-taera-pilates-studio.svg';
 import studioMirror from '../assets/links-studio-mirror.jpg';
 import studioPortrait from '../assets/links-studio-portrait.jpg';
 import studioWide from '../assets/links-studio-wide.jpg';

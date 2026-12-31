@@ -4,23 +4,21 @@ import { WordmarkLetters, WORDMARK_HEIGHT, WORDMARK_WIDTH } from './TaeraWordmar
 
 const pad = (n) => String(n).padStart(2, '0');
 
-function openingFacts(openingDate) {
+function openingDay(openingDate) {
   const date = new Date(openingDate);
-  if (Number.isNaN(date.getTime())) return { date: '01.01.2027', time: '09:00' };
-  return {
-    date: `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()}`,
-    time: `${pad(date.getHours())}:${pad(date.getMinutes())}`,
-  };
+  if (Number.isNaN(date.getTime())) return '01 March 2027';
+  const month = new Intl.DateTimeFormat('en', { month: 'long' }).format(date);
+  return `${pad(date.getDate())} ${month} ${date.getFullYear()}`;
 }
 
 /**
- * The hero's opening screen (V15 · Through the letters): TÆRA cut out of a dark
- * veil, then the camera flies through the Æ into the 4K reformer-glide video
- * (Hero 11). Styles live in styles/hero-intros.css, scoped by .nl[data-intro].
+ * The hero's opening screen ("Through the letters"): TÆRA cut out of a dark
+ * veil, then the camera flies through the Æ into the 4K reformer-glide
+ * video. Styles live in styles/hero-intros.css.
  */
 export default function HeroIntro({ openingDate }) {
-  const units = useCountdown(openingDate);
-  const facts = openingFacts(openingDate);
+  // Days, hours and minutes only: ticking seconds make the calm hero restless.
+  const units = useCountdown(openingDate).slice(0, 3);
 
   return (
     <div className="intro intro--15">
@@ -49,13 +47,8 @@ export default function HeroIntro({ openingDate }) {
       </p>
 
       <div className="i15-copy">
-        <p className="i15-kicker">
-          <span>Opening {facts.date}</span>
-          <i aria-hidden="true" />
-          <span>Doors {facts.time}</span>
-        </p>
         <h1 className="intro-script i15-title"><span className="intro-write">Coming soon</span></h1>
-        <p className="i15-sub">it's almost time, Chur.</p>
+        <p className="i15-sub">Opening {openingDay(openingDate)} in Chur</p>
         <div className="i15-count" role="timer" aria-label="Countdown to opening">
           {units.map((unit) => (
             <span key={unit.label}>
@@ -64,12 +57,6 @@ export default function HeroIntro({ openingDate }) {
             </span>
           ))}
         </div>
-      </div>
-
-      <div className="i15-rail" aria-hidden="true">
-        <span>Reformer Pilates &amp; More</span>
-        <span className="i15-rail__scroll">Scroll</span>
-        <span>Chur, Switzerland</span>
       </div>
     </div>
   );
