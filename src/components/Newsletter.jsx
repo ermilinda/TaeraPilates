@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Countdown from './Countdown.jsx';
 import ReformerLineArt from './ReformerLineArt.jsx';
 import ReformerAnatomy from './ReformerAnatomy.jsx';
+import HeroIntro, { INTRO_VERSIONS } from './HeroIntro.jsx';
 
 import heroImg from '../assets/hero.jpg';
 import logoTaera from '../assets/logo-taera.png';
@@ -165,9 +166,9 @@ export default function Newsletter({
   const [openPanel, setOpenPanel] = useState(1);
   // What the page shows when it first opens (0 = section hidden).
   const [variants, setVariants] = useState({
-    // Main page opens on Hero 11 (4K reformer glide). V12 and V14 keep Hero 01,
-    // which plays their own hero video.
-    hero: version === 1 ? 11 : 1,
+    // Main page opens on Hero 11 (4K reformer glide), and so do the intro
+    // versions V15–V20. V12 and V14 keep Hero 01, which plays their own video.
+    hero: version === 1 || INTRO_VERSIONS.includes(version) ? 11 : 1,
     opening: 11,
     letter: 0,
     classes: 12,
@@ -177,6 +178,9 @@ export default function Newsletter({
   });
   const [sectionTones, setSectionTones] = useState(() => Object.fromEntries(TONE_SECTIONS.map((key) => [key, 0])));
   const toneOf = (key) => sectionTones[key] || undefined;
+  // V15–V20 replace the hero's "Coming soon" with their own intro screen, as
+  // long as Hero 11 (the V1 video) is chosen.
+  const intro = INTRO_VERSIONS.includes(version) && variants.hero === 11 ? version : undefined;
   const [showVideoIntro, setShowVideoIntro] = useState(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     return window.sessionStorage.getItem('taera-video-intro') !== 'seen';
@@ -512,6 +516,7 @@ export default function Newsletter({
       data-footer-variant={variants.footer}
       data-theme={variants.theme}
       data-version={version}
+      data-intro={intro}
     >
       <aside className={`section-rail ${railOpen ? 'is-expanded' : 'is-collapsed'}`} aria-label="Section design variants">
         <button
@@ -666,6 +671,7 @@ export default function Newsletter({
         />
         <img className="hero__img" src={heroImg} alt="Woman performing a stretch on a reformer" />
         <div className="hero__shade" aria-hidden="true" />
+        {intro && <HeroIntro version={intro} openingDate={openingDate} ctaUrl={ctaUrl} />}
 
         <header className="hero__nav container" data-reveal="nav">
           <img className="hero__logo" src={logoTaera} alt="TÆRA Pilates Studio" />
@@ -675,7 +681,7 @@ export default function Newsletter({
             <details className="hero__version-menu">
               <summary aria-label="Choose a design version">V</summary>
               <div className="hero__version-options" aria-label="Design versions">
-                {Array.from({ length: 14 }, (_, index) => {
+                {Array.from({ length: 20 }, (_, index) => {
                   const option = index + 1;
                   return (
                     <a
@@ -695,10 +701,12 @@ export default function Newsletter({
           </nav>
         </header>
 
-        <div className="hero__headline container" data-reveal="headline">
-          <h1>Coming soon</h1>
-          <p>it's almost time, Chur.</p>
-        </div>
+        {!intro && (
+          <div className="hero__headline container" data-reveal="headline">
+            <h1>Coming soon</h1>
+            <p>it's almost time, Chur.</p>
+          </div>
+        )}
       </section>
 
       {/* ---------- Grand Opening glass panel ---------- */}

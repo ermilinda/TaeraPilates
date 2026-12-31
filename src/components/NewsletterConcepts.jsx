@@ -28,6 +28,12 @@ const VERSIONS = [
   { label: 'V12', href: '/v12' },
   { label: 'V13', href: '/v13' },
   { label: 'V14', href: '/v14' },
+  { label: 'V15', href: '/v15' },
+  { label: 'V16', href: '/v16' },
+  { label: 'V17', href: '/v17' },
+  { label: 'V18', href: '/v18' },
+  { label: 'V19', href: '/v19' },
+  { label: 'V20', href: '/v20' },
 ];
 
 function VersionNav({ current, theme = 'dark' }) {

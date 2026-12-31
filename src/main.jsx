@@ -11,12 +11,15 @@ import v12Poster from './assets/v12-pilates-poster.jpg';
 import v14Video from './assets/v14-pilates.mp4';
 import v14Poster from './assets/v14-pilates-poster.jpg';
 import './styles/newsletter.css';
+import './styles/hero-intros.css';
 
 const NewsletterV9 = (props) => <NewsletterV9V11 {...props} version="V9" />;
 const NewsletterV10 = (props) => <NewsletterV9V11 {...props} version="V10" />;
 const NewsletterV11 = (props) => <NewsletterV9V11 {...props} version="V11" />;
 const NewsletterV12 = (props) => <Newsletter {...props} version={12} heroVideo={v12Video} heroPoster={v12Poster} />;
 const NewsletterV14 = (props) => <Newsletter {...props} version={14} heroVideo={v14Video} heroPoster={v14Poster} />;
+// V15–V20: V1 with six different intro screens (see components/HeroIntro.jsx).
+const introVersion = (version) => (props) => <Newsletter {...props} version={version} />;
 
 const routes = {
   '/v2': NewsletterV2,
@@ -32,6 +35,12 @@ const routes = {
   '/v12': NewsletterV12,
   '/v13': NewsletterV13,
   '/v14': NewsletterV14,
+  '/v15': introVersion(15),
+  '/v16': introVersion(16),
+  '/v17': introVersion(17),
+  '/v18': introVersion(18),
+  '/v19': introVersion(19),
+  '/v20': introVersion(20),
 };
 const Page = routes[window.location.pathname.replace(/\/+$/, '')] ?? Newsletter;
 

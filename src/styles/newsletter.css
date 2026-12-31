@@ -276,12 +276,12 @@ img { display: block; max-width: 100%; }
   z-index: 10;
   top: calc(100% + 10px);
   left: 50%;
-  min-width: 88px;
+  min-width: 180px;
   padding: 7px;
   border: 1px solid rgba(239, 229, 220, 0.16);
   border-radius: 14px;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 4px;
   background: rgba(48, 29, 22, 0.96);
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);

@@ -46,7 +46,7 @@ const { groupSize, founding, intro, schedule, classMinutes } = LAUNCH;
 const FIRST_CLASS = schedule.weekdays[0];
 const LAST_CLASS = schedule.weekdays[schedule.weekdays.length - 1];
 const INSTAGRAM_URL = `https://www.instagram.com/${LAUNCH.instagramHandle}/`;
-const VERSIONS = Array.from({ length: 14 }, (_, index) => index + 1);
+const VERSIONS = Array.from({ length: 20 }, (_, index) => index + 1);
 const LANG_KEY = 'taera-v13-lang';
 
 const COPY = {
