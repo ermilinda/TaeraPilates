@@ -1,9 +1,23 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+// Get the key at https://web3forms.com – sign-ups go to the email address you enter there.
+// The key is meant to be public, so it can live here. Without it the form can't send.
+const WEB3FORMS_ACCESS_KEY = '';
+
+const NOT_BLANK = { pattern: '.*\\S.*', title: 'Please fill in your name' };
 const FIELDS = [
-  { name: 'firstName', label: 'First name', autoComplete: 'given-name', maxLength: 80, required: true },
-  { name: 'lastName', label: 'Last name', autoComplete: 'family-name', maxLength: 80, required: true },
-  { name: 'email', label: 'Email', type: 'email', autoComplete: 'email', maxLength: 254, required: true },
+  { name: 'firstName', label: 'First name', autoComplete: 'given-name', maxLength: 80, required: true, ...NOT_BLANK },
+  { name: 'lastName', label: 'Last name', autoComplete: 'family-name', maxLength: 80, required: true, ...NOT_BLANK },
+  {
+    name: 'email',
+    label: 'Email',
+    type: 'email',
+    autoComplete: 'email',
+    maxLength: 254,
+    required: true,
+    pattern: '.+@.+\\..+',
+    title: 'An email address, for example anna@example.com',
+  },
   {
     name: 'phone',
     label: 'Phone (optional)',
@@ -17,10 +31,10 @@ const FIELDS = [
 
 /**
  * Newsletter sign-up in the footer.
- * Sends to /api/newsletter (functions/api/newsletter.js), which emails the studio.
+ * Web3Forms emails each sign-up to the studio; "Reply" answers the person directly.
  */
 export default function NewsletterSignup({ email }) {
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | invalid | failed
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | failed
   const [firstName, setFirstName] = useState('');
   const thanksRef = useRef(null);
 
@@ -33,23 +47,32 @@ export default function NewsletterSignup({ email }) {
     event.preventDefault();
     if (status === 'sending') return;
 
-    const data = Object.fromEntries(new FormData(event.currentTarget));
+    const form = new FormData(event.currentTarget);
+    const value = (name) => form.get(name).trim();
     setStatus('sending');
     try {
-      const response = await fetch('/api/newsletter', {
+      if (!WEB3FORMS_ACCESS_KEY) throw new Error('WEB3FORMS_ACCESS_KEY is missing in NewsletterSignup.jsx');
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New newsletter sign-up: ${value('firstName')} ${value('lastName')}`,
+          from_name: 'TÆRA website',
+          first_name: value('firstName'),
+          last_name: value('lastName'),
+          email: value('email'), // also becomes the reply-to address
+          phone: value('phone') || '–',
+          botcheck: form.has('botcheck'),
+        }),
         signal: AbortSignal.timeout(15000),
       });
       const result = await response.json();
-      if (result.ok === true) {
-        setFirstName(data.firstName.trim());
-        setStatus('sent');
-      } else {
-        setStatus(result.error === 'invalid' ? 'invalid' : 'failed');
-      }
-    } catch {
+      if (result.success !== true) throw new Error(`Web3Forms answered ${response.status}`);
+      setFirstName(value('firstName'));
+      setStatus('sent');
+    } catch (error) {
+      console.error('Newsletter sign-up failed:', error);
       setStatus('failed');
     }
   };
@@ -75,17 +98,14 @@ export default function NewsletterSignup({ email }) {
           </div>
         ))}
       </div>
-      {/* Spam trap: hidden from people, bots fill it in */}
-      <div className="signup__trap" aria-hidden="true">
-        <input name="trap" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
+      {/* Spam trap: hidden from people, bots tick it and Web3Forms drops the message */}
+      <input name="botcheck" type="checkbox" tabIndex={-1} style={{ display: 'none' }} />
       <div className="signup__send">
         <p className="signup__note" role="status">
-          {status === 'invalid' && 'Please check your details and try again.'}
           {status === 'failed' && (
             <>That didn’t go through. Please try again or write to <a href={`mailto:${email}`}>{email}</a>.</>
           )}
-          {(status === 'idle' || status === 'sending') && 'By signing up, you agree to receive our news by email. Unsubscribe anytime.'}
+          {status !== 'failed' && 'By signing up, you agree to receive our news by email. Unsubscribe anytime.'}
         </p>
         <button type="submit" aria-disabled={status === 'sending'}>
           {status === 'sending' ? 'Sending…' : 'Sign up'} <span aria-hidden="true">→</span>

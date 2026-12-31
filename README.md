@@ -39,17 +39,13 @@ src/
 
 ## Newsletter sign-up
 
-The form in the footer (`src/components/NewsletterSignup.jsx`) sends to `/api/newsletter`, a Cloudflare Pages Function (`functions/api/newsletter.js`). The function emails each sign-up to `info@taerastudio.ch` through [Resend](https://resend.com). Replying to that email answers the person who signed up.
+The form in the footer (`src/components/NewsletterSignup.jsx`) sends through [Web3Forms](https://web3forms.com), which emails each sign-up to the studio. Replying to that email answers the person who signed up.
 
-Setup, once:
+1. On web3forms.com, enter the email address that should receive the sign-ups. The access key arrives in that inbox.
+2. Paste it into `WEB3FORMS_ACCESS_KEY` at the top of `NewsletterSignup.jsx`. The key is meant to be public.
+3. After deploying, send one test sign-up from the live site: Web3Forms blocks some free subdomains.
 
-1. Create a Resend account and verify the domain `taerastudio.ch` there (Resend shows the DNS records to add).
-2. Create a Resend API key with "Sending access".
-3. In Cloudflare Pages → the project → Settings → Variables and Secrets, add `RESEND_API_KEY` as a secret, then redeploy.
-
-Optional variables: `NEWSLETTER_TO` (who receives the sign-ups) and `NEWSLETTER_FROM` (the sender, on a domain verified in Resend).
-
-`npm run dev` does not run the function, so the form shows its error message there. To try the real thing, put `RESEND_API_KEY=…` in a file called `.dev.vars` (ignored by git) and run `npm run build && npx wrangler pages dev dist`.
+To send the sign-ups to another address, create a new key with that address.
 
 ## Changing content
 

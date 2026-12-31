@@ -4199,8 +4199,6 @@ body:has(.nl[data-theme="6"]) { background: var(--ivory); }
 .signup__field input:is(:focus, :not(:placeholder-shown)) + label { transform: translateY(-16px) scale(0.75); }
 .signup__field input:autofill + label { transform: translateY(-16px) scale(0.75); }
 
-.signup__trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-
 .signup__send {
   display: flex;
   align-items: center;
