@@ -117,14 +117,17 @@
   from { fill: #fff; }
   to { fill: #000; }
 }
+/* One continuous acceleration: scale = 160 ^ (time ^ 2.4). A zoom only looks even
+   when the scale grows by a steady ratio, so each step has its own easing, worked
+   out to leave at exactly the speed the next one starts with. Plain "linear" steps
+   make the letters surge and brake at every step. Change these values as a set. */
 @keyframes i15Zoom {
-  0% { transform: scale(1); }
-  20% { transform: scale(1.05); }
-  40% { transform: scale(1.5); }
-  58% { transform: scale(3.2); }
-  72% { transform: scale(8); }
-  84% { transform: scale(30); }
-  93% { transform: scale(80); }
+  0% { transform: scale(1); animation-timing-function: cubic-bezier(.3333, 0, .6667, .126); }
+  25% { transform: scale(1.2); animation-timing-function: cubic-bezier(.3333, .154, .6667, .384); }
+  45% { transform: scale(2.11); animation-timing-function: cubic-bezier(.3333, .181, .6667, .432); }
+  60% { transform: scale(4.434); animation-timing-function: cubic-bezier(.3333, .159, .6667, .376); }
+  75% { transform: scale(12.74); animation-timing-function: cubic-bezier(.3333, .154, .6667, .366); }
+  88% { transform: scale(41.86); animation-timing-function: cubic-bezier(.3333, .144, .6667, .34); }
   100% { transform: scale(160); }
 }
 @keyframes i15VeilOut {
