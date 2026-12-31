@@ -29,6 +29,12 @@ const ICONS = {
       <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
     </g>
   ),
+  email: (
+    <g fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+      <rect x="2.6" y="4.8" width="18.8" height="14.4" rx="3" />
+      <path d="m3.6 6.6 8.4 6.6 8.4-6.6" strokeLinecap="round" />
+    </g>
+  ),
   tiktok: (
     <path
       fill="currentColor"
@@ -49,17 +55,24 @@ function Icon({ id }) {
   return <svg className="lk-icon" viewBox="0 0 24 24" aria-hidden="true">{ICONS[id]}</svg>;
 }
 
-// A link without an address yet (previews only) renders without href, so it can't be tapped.
+// The logo leads to the landing page.
+function Logo({ light }) {
+  return (
+    <h1>
+      <a href="/"><img className={light ? 'lk-logo-light' : undefined} src={logoTaera} alt="TÆRA Pilates Studio" /></a>
+    </h1>
+  );
+}
+
 function LinkItem({ link, className, style, children }) {
-  const external = link.href?.startsWith('http');
+  const external = link.href.startsWith('http');
   return (
     <a
       className={className}
       style={style}
-      href={link.href || undefined}
+      href={link.href}
       target={external ? '_blank' : undefined}
       rel={external ? 'noreferrer' : undefined}
-      aria-disabled={link.href ? undefined : true}
     >
       {children}
     </a>
@@ -73,7 +86,7 @@ function ArchLinks({ links }) {
       <div className="lk-arch__mirror">
         <div className="lk-arch__glass">
           <img className="lk-arch__view" src={studioMirror} alt="Sunlit studio with three reformers in front of tall windows" />
-          <h1><img className="lk-logo-light" src={logoTaera} alt="TÆRA Pilates Studio" /></h1>
+          <Logo light />
         </div>
       </div>
       <nav aria-label="Links">
@@ -96,7 +109,7 @@ function StudioLinks({ links }) {
         <source media="(min-aspect-ratio: 1/1)" srcSet={studioWide} />
         <img className="lk-studio__photo" src={studioPortrait} alt="" />
       </picture>
-      <h1><img className="lk-logo-light" src={logoTaera} alt="TÆRA Pilates Studio" /></h1>
+      <Logo light />
       <nav aria-label="Links">
         {links.map((link) => (
           <LinkItem key={link.id} link={link} className="lk-studio__row">
@@ -119,7 +132,7 @@ const SPRING_PATH = `M0 20 H8 ${Array.from({ length: COILS }, (_, i) => {
 function SpringLinks({ links }) {
   return (
     <main className="lk lk-springs">
-      <h1><img className="lk-logo-light" src={logoTaera} alt="TÆRA Pilates Studio" /></h1>
+      <Logo light />
       <nav aria-label="Links">
         {links.map((link, index) => (
           <LinkItem key={link.id} link={link} className="lk-springs__row" style={{ '--i': index }}>
@@ -138,11 +151,11 @@ function SpringLinks({ links }) {
   );
 }
 
-/* 4 – Tiles: big thumb-sized blocks in the studio colours */
+/* 4 – Tiles: the studio photo on top, wide bars in the studio colours below */
 function TileLinks({ links }) {
   return (
     <main className="lk lk-tiles">
-      <h1><img src={logoTaera} alt="TÆRA Pilates Studio" /></h1>
+      <Logo />
       <nav aria-label="Links">
         {links.map((link) => (
           <LinkItem key={link.id} link={link} className={`lk-tiles__tile lk-tiles__tile--${link.id}`}>
@@ -159,7 +172,7 @@ function TileLinks({ links }) {
   );
 }
 
-/* 5 – Letters: four letters in the name, four links */
+/* 5 – Letters: four letters in the name, a link beside each (up to four) */
 const LETTERS = [
   { letter: 'T', src: letterT, ratio: 0.8994 },
   { letter: 'Æ', src: letterAe, ratio: 1.284 },
@@ -198,36 +211,11 @@ function LetterLinks({ links }) {
   );
 }
 
-const VERSIONS = [
-  { name: 'Arch', Page: ArchLinks },
-  { name: 'Studio', Page: StudioLinks },
-  { name: 'Springs', Page: SpringLinks },
-  { name: 'Tiles', Page: TileLinks },
-  { name: 'Letters', Page: LetterLinks },
-];
-
-function PreviewBar({ current }) {
-  return (
-    <nav className="lk-preview" aria-label="Design versions">
-      {VERSIONS.map(({ name }, index) => (
-        <a key={name} href={`?v=${index + 1}`} aria-current={current === index + 1 ? 'page' : undefined}>
-          {index + 1}<span> {name}</span>
-        </a>
-      ))}
-    </nav>
-  );
-}
+const VERSIONS = [ArchLinks, StudioLinks, SpringLinks, TileLinks, LetterLinks];
 
 export default function Links() {
   const requested = Number(new URLSearchParams(window.location.search).get('v'));
-  const isPreview = Boolean(VERSIONS[requested - 1]);
-  const version = isPreview ? requested : LINKS_VERSION;
-  const { Page } = VERSIONS[version - 1];
+  const Page = VERSIONS[requested - 1] ?? VERSIONS[LINKS_VERSION - 1];
 
-  return (
-    <div className={isPreview ? 'lk-root is-preview' : 'lk-root'}>
-      {isPreview && <PreviewBar current={version} />}
-      <Page links={isPreview ? LINKS : LINKS.filter((link) => link.href)} />
-    </div>
-  );
+  return <Page links={LINKS} />;
 }
