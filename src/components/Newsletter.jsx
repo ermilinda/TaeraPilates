@@ -2,7 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import Countdown from './Countdown.jsx';
 import ReformerLineArt from './ReformerLineArt.jsx';
 import ReformerAnatomy from './ReformerAnatomy.jsx';
-import HeroIntro, { INTRO_VERSIONS } from './HeroIntro.jsx';
+import HeroIntro from './HeroIntro.jsx';
+import NewsletterSignup from './NewsletterSignup.jsx';
 
 import heroImg from '../assets/hero.jpg';
 import logoTaera from '../assets/logo-taera.png';
@@ -149,14 +150,11 @@ export default function Newsletter({
   openingDate = '2027-01-01T09:00:00',
   ctaUrl = '#',
   address = '[STREET & NO.]',
-  email = 'hello@[YOUR-DOMAIN].ch',
+  email = 'info@taerastudio.ch',
   phone = '+41 81 000 000',
   instagramHandle = 'taerastudio',
   instagramUrl = `https://www.instagram.com/${instagramHandle}/`,
   websiteUrl = '#',
-  heroVideo = studioVideo,
-  heroPoster = studioPoster,
-  version = 1,
 }) {
   const newsletterRef = useRef(null);
   const [showFloatingDate, setShowFloatingDate] = useState(false);
@@ -166,9 +164,7 @@ export default function Newsletter({
   const [openPanel, setOpenPanel] = useState(1);
   // What the page shows when it first opens (0 = section hidden).
   const [variants, setVariants] = useState({
-    // Main page opens on Hero 11 (4K reformer glide), and so do the intro
-    // versions V15–V20. V12 and V14 keep Hero 01, which plays their own video.
-    hero: version === 1 || INTRO_VERSIONS.includes(version) ? 11 : 1,
+    hero: 11, // the 4K reformer glide, with the V15 intro on top
     opening: 11,
     letter: 0,
     classes: 12,
@@ -178,13 +174,8 @@ export default function Newsletter({
   });
   const [sectionTones, setSectionTones] = useState(() => Object.fromEntries(TONE_SECTIONS.map((key) => [key, 0])));
   const toneOf = (key) => sectionTones[key] || undefined;
-  // V15–V20 replace the hero's "Coming soon" with their own intro screen, as
-  // long as Hero 11 (the V1 video) is chosen.
-  const intro = INTRO_VERSIONS.includes(version) && variants.hero === 11 ? version : undefined;
-  const [showVideoIntro, setShowVideoIntro] = useState(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
-    return window.sessionStorage.getItem('taera-video-intro') !== 'seen';
-  });
+  // The intro screen replaces the hero's "Coming soon" as long as Hero 11 is chosen.
+  const showIntro = variants.hero === 11;
   const phoneHref = `tel:${phone.replace(/[^\d+]/g, '')}`;
   const dateLabel = formatDate(openingDate);
   const timeLabel = formatTime(openingDate);
@@ -493,17 +484,6 @@ export default function Newsletter({
     };
   }, [variants.footer]);
 
-  useEffect(() => {
-    if (!showVideoIntro) return undefined;
-
-    const finishIntro = () => {
-      window.sessionStorage.setItem('taera-video-intro', 'seen');
-      setShowVideoIntro(false);
-    };
-    const timer = window.setTimeout(finishIntro, 3200);
-    return () => window.clearTimeout(timer);
-  }, [showVideoIntro]);
-
   return (
     <main
       className="nl nl--section-editor"
@@ -515,8 +495,7 @@ export default function Newsletter({
       data-facts-variant={variants.facts}
       data-footer-variant={variants.footer}
       data-theme={variants.theme}
-      data-version={version}
-      data-intro={intro}
+      data-intro={showIntro ? 15 : undefined}
     >
       <aside className={`section-rail ${railOpen ? 'is-expanded' : 'is-collapsed'}`} aria-label="Section design variants">
         <button
@@ -616,37 +595,6 @@ export default function Newsletter({
         </div>
       </aside>
 
-      {/* The opening intro plays the page's own video (Hero 01–07, V12, V14). Heroes
-          with their own video (08–12) skip it, so the page opens straight on that video. */}
-      {showVideoIntro && variants.hero !== 0 && !HERO_VIDEO_SWAPS[variants.hero] && (
-        <div className="video-intro" role="presentation" onAnimationEnd={(event) => {
-          if (event.animationName === 'videoIntroExit') {
-            window.sessionStorage.setItem('taera-video-intro', 'seen');
-            setShowVideoIntro(false);
-          }
-        }}>
-          <video
-            className="video-intro__video"
-            src={heroVideo}
-            poster={heroPoster}
-            muted
-            autoPlay
-            playsInline
-            aria-hidden="true"
-          />
-          <div className="video-intro__shade" aria-hidden="true" />
-          <div className="video-intro__copy" aria-label="TÆRA Studio coming soon">
-            <span>TÆRA Studio</span>
-            <strong>Coming soon</strong>
-            <small>Reformer Pilates · Chur</small>
-          </div>
-          <button className="video-intro__skip" type="button" onClick={() => {
-            window.sessionStorage.setItem('taera-video-intro', 'seen');
-            setShowVideoIntro(false);
-          }}>Skip</button>
-        </div>
-      )}
-
       {showFloatingDate && ![0, 8, 9, 10, 11].includes(variants.opening) && (
         <a className="opening__floating-date" href="#opening" aria-label={`Opening day ${openingDay} ${openingMonthYear}`}>
           <span>Opening day</span>
@@ -661,8 +609,8 @@ export default function Newsletter({
         <video
           key={HERO_VIDEO_SWAPS[variants.hero]?.key ?? 'studio'}
           className="hero__video"
-          src={HERO_VIDEO_SWAPS[variants.hero]?.src ?? heroVideo}
-          poster={HERO_VIDEO_SWAPS[variants.hero]?.poster ?? heroPoster}
+          src={HERO_VIDEO_SWAPS[variants.hero]?.src ?? studioVideo}
+          poster={HERO_VIDEO_SWAPS[variants.hero]?.poster ?? studioPoster}
           muted
           autoPlay
           loop
@@ -671,37 +619,20 @@ export default function Newsletter({
         />
         <img className="hero__img" src={heroImg} alt="Woman performing a stretch on a reformer" />
         <div className="hero__shade" aria-hidden="true" />
-        {intro && <HeroIntro version={intro} openingDate={openingDate} ctaUrl={ctaUrl} />}
+        {showIntro && <HeroIntro openingDate={openingDate} />}
 
         <header className="hero__nav container" data-reveal="nav">
           <img className="hero__logo" src={logoTaera} alt="TÆRA Pilates Studio" />
           <nav className="hero__links" aria-label="Newsletter sections">
             <a href="#classes">Classes</a>
             <a href="#opening">Opening</a>
-            <details className="hero__version-menu">
-              <summary aria-label="Choose a design version">V</summary>
-              <div className="hero__version-options" aria-label="Design versions">
-                {Array.from({ length: 20 }, (_, index) => {
-                  const option = index + 1;
-                  return (
-                    <a
-                      key={option}
-                      href={option === 1 ? '/' : `/v${option}`}
-                      aria-current={option === version ? 'page' : undefined}
-                    >
-                      V{option}
-                    </a>
-                  );
-                })}
-              </div>
-            </details>
             <a className="btn btn--pill btn--sm" href={ctaUrl}>
               Save my spot
             </a>
           </nav>
         </header>
 
-        {!intro && (
+        {!showIntro && (
           <div className="hero__headline container" data-reveal="headline">
             <h1>Coming soon</h1>
             <p>it's almost time, Chur.</p>
@@ -1224,6 +1155,9 @@ export default function Newsletter({
                 <a href={phoneHref}>Book a call <span aria-hidden="true">→</span></a>
                 <a href={`mailto:${email}`}>Drop us an email <span aria-hidden="true">@</span></a>
               </div>
+            </div>
+            <div className="taera-footer__signup" data-reveal="footer-intro">
+              <NewsletterSignup email={email} />
             </div>
             <address className="taera-footer__contact" data-reveal="footer-intro">
               <a href={phoneHref} aria-label={`Call TÆRA Studio ${phone}`}>

@@ -12,7 +12,7 @@ const pathOf = (svg) => svg.match(/\sd="([^"]+)"/)?.[1] ?? '';
 
 export const WORDMARK_WIDTH = 1577;
 export const WORDMARK_HEIGHT = 338;
-export const WORDMARK_LETTERS = [
+const WORDMARK_LETTERS = [
   { key: 't', d: pathOf(letterT), x: 3 },
   { key: 'ae', d: pathOf(letterAe), x: 325 },
   { key: 'r', d: pathOf(letterR), x: 910 },
@@ -27,19 +27,4 @@ export function WordmarkLetters({ fill = 'currentColor', letterClassName }) {
       <path className={letterClassName} d={letter.d} fill={fill} fillRule="evenodd" style={{ '--i': index }} />
     </g>
   ));
-}
-
-export default function TaeraWordmark({ className, letterClassName, label = 'TÆRA' }) {
-  return (
-    <svg
-      className={className}
-      viewBox={`0 0 ${WORDMARK_WIDTH} ${WORDMARK_HEIGHT}`}
-      role={label ? 'img' : undefined}
-      aria-label={label || undefined}
-      aria-hidden={label ? undefined : 'true'}
-      focusable="false"
-    >
-      <WordmarkLetters letterClassName={letterClassName} />
-    </svg>
-  );
 }
