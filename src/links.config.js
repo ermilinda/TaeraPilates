@@ -7,7 +7,7 @@ export const LINKS_VERSION = 4;
 // Leave a value empty ('') and that link stays hidden,
 // so nobody lands on a dead button. Fill it in and the link appears.
 const INSTAGRAM_HANDLE = 'taerastudio';
-const EMAIL = 'info@taerastudio.ch';
+const EMAIL = 'info@taera.ch';
 const TIKTOK_HANDLE = ''; // without the @
 const WHATSAPP_NUMBER = ''; // with country code, e.g. '+41 79 123 45 67'
 

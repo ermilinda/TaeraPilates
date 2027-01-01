@@ -1,6 +1,6 @@
 import React from 'react';
 import { LINKS, LINKS_VERSION } from '../links.config.js';
-import logoTaera from '../assets/logo-taera-pilates-studio.svg';
+import TaeraLogo from './TaeraLogo.jsx';
 import studioMirror from '../assets/links-studio-mirror.jpg';
 import studioPortrait from '../assets/links-studio-portrait.jpg';
 import studioWide from '../assets/links-studio-wide.jpg';
@@ -59,7 +59,7 @@ function Icon({ id }) {
 function Logo({ light }) {
   return (
     <h1>
-      <a href="/"><img className={light ? 'lk-logo-light' : undefined} src={logoTaera} alt="TÆRA Pilates Studio" /></a>
+      <a href="/"><TaeraLogo className={light ? 'lk-logo-light' : ''} /></a>
     </h1>
   );
 }

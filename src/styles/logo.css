@@ -1,0 +1,26 @@
+/* =========================================================
+   The TÆRA logo as text.
+   Samsung Internet (and some other Android browsers) recolour
+   pages in dark mode: white logo pictures turn black, and a
+   site cannot reliably switch that off. Light text is left
+   alone, so the logo is a small font made from the artwork:
+   "TÆRA" draws the whole logo, "t" the round-badge monogram.
+   Size it with --logo-w (a length), colour it with `color`.
+   ========================================================= */
+@font-face {
+  font-family: 'Taera Logo';
+  src: url('../assets/fonts/taera-logo.woff2') format('woff2');
+  font-display: block;
+}
+.taera-logo {
+  display: block;
+  width: var(--logo-w);
+  font: 400 calc(var(--logo-w) * 0.36728)/1 'Taera Logo', serif; /* 265.1 / 721.8, the logo's height / width */
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+.taera-logo--mark { font-size: calc(var(--logo-w) * 0.83752); } /* 433 / 517 */

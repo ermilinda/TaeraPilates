@@ -85,13 +85,19 @@
   animation: i15VeilOut .45s 2.95s ease both;
 }
 .i15-veil__fill { fill: #1c120d; }
-/* Each letter opens up into a window on the video, one after another. */
-.i15-veil__letter { animation: i15Letter .9s calc(.2s + var(--i) * .14s) ease both; }
-/* Zoom around the middle of the Æ's upright stem (x 593 of 1577 in the logo,
-   so 8% + 84% × 0.376 = 39.6% across), until the stem fills the screen. */
+/* A cover lies over each hole and fades, so each letter opens up into a window on the
+   video, one after another. The thin stroke hides the seam between cover and veil. */
+.i15-veil__letter {
+  fill: #1c120d;
+  stroke: #1c120d;
+  stroke-width: 3;
+  animation: i15Letter .9s calc(.2s + var(--i) * .14s) ease both;
+}
+/* Zoom around the middle of the Æ's upright stem (593, 169 in the 1577 × 338 logo),
+   until the stem fills the screen. */
 .i15-veil__zoom {
-  transform-box: fill-box;
-  transform-origin: 39.6% 50%;
+  transform-box: view-box;
+  transform-origin: 593px 169px;
   animation: i15Zoom 2.1s 1s linear both;
 }
 .i15-veil-note {
@@ -114,8 +120,8 @@
 .i15-veil-note i { width: 36px; height: 1px; background: currentColor; opacity: .6; }
 
 @keyframes i15Letter {
-  from { fill: #fff; }
-  to { fill: #000; }
+  from { opacity: 1; }
+  to { opacity: 0; }
 }
 /* One continuous acceleration: scale = 160 ^ (time ^ 2.4). A zoom only looks even
    when the scale grows by a steady ratio, so each step has its own easing, worked
@@ -134,6 +140,7 @@
   from { opacity: 1; }
   to { opacity: 0; visibility: hidden; }
 }
+@keyframes i15Shade { from { opacity: 0; } }
 @keyframes i15Note {
   0% { opacity: 0; transform: translateY(8px); }
   40%, 62% { opacity: 1; transform: none; }
@@ -193,29 +200,48 @@
    Phones
    ========================================================= */
 @media (max-width: 760px) {
-  /* newsletter.css puts the video in a small frame on phones; the intro keeps it full screen. */
+  /* The phone cut of the video fills the width and ends at --scene-end; below that its
+     floor fades into the background, where the headline sits. On short screens the
+     extra curtain at the top slides out of view. */
   .nl .hero {
-    height: 100vh;
-    height: 100svh;
-    min-height: 620px;
+    --view: max(100vh, 620px); /* the part of the hero above the browser's own bar */
+    --under-bar: 0px;
+    --scene-h: 138.78vw; /* 1176 × 1632 video at full width */
+    --scene-end: min(var(--scene-h), var(--view) * 0.76);
+    height: calc(var(--view) + var(--under-bar));
+    min-height: 0;
     display: block;
     padding-bottom: 0;
+    background: var(--espresso); /* the colour of the section below, so there is no edge */
   }
   .nl .hero__video {
     position: absolute;
-    inset: 0;
+    inset: calc(var(--scene-end) - var(--scene-h)) 0 auto;
     width: 100%;
-    height: 100%;
+    height: var(--scene-h);
     margin: 0;
     border-radius: 0;
     aspect-ratio: auto;
-    object-position: 50% 50%;
-    transform: scale(1.1);
+    transform: none;
+    -webkit-mask-image: linear-gradient(to top, transparent, #000 18vw);
+    mask-image: linear-gradient(to top, transparent, #000 18vw);
   }
-  .nl .hero__shade { display: block; }
+  .nl .hero__shade {
+    display: block;
+    background:
+      linear-gradient(180deg,
+        transparent calc(var(--scene-end) - 46vw),
+        rgba(48,29,22,.42) calc(var(--scene-end) - 27vw),
+        rgba(48,29,22,.84) calc(var(--scene-end) - 10vw),
+        var(--espresso) calc(var(--scene-end) - 1px)),
+      linear-gradient(180deg, rgba(28,18,13,.55) 0%, rgba(28,18,13,.14) 15%, transparent 28%);
+    /* The letters open over the sunlit floor: shade it only once the veil is nearly gone. */
+    animation: i15Shade .9s 2.3s ease both;
+  }
 
-  .i15-veil-note { top: calc(50% + 7.6vw + 22px); font-size: 9px; letter-spacing: .4em; }
-  .i15-copy { bottom: 56px; }
+  .i15-veil { height: var(--view); } /* its dark surface reaches far beyond its box */
+  .i15-veil-note { top: calc(var(--view) / 2 + 7.6vw + 22px); font-size: 9px; letter-spacing: .4em; }
+  .i15-copy { bottom: calc(var(--under-bar) + 56px); }
   .i15-title { font-size: 88px; }
   .i15-sub { font-size: 18px; }
   .i15-count { gap: 22px; }
@@ -224,10 +250,22 @@
   .i15-count small { font-size: 10px; letter-spacing: .16em; }
 }
 
+/* Safari on newer iPhones floats its address bar over the page. The hero runs on behind it,
+   so the next section does not peek out below; the text stays clear of the bar. */
+@supports (height: 100svh) {
+  @media (max-width: 760px) {
+    .nl .hero {
+      --view: max(100svh, 620px);
+      --under-bar: calc(100lvh - 100svh + 72px);
+    }
+  }
+}
+
 /* Reduced motion: show the intro in its finished state straight away. */
 @media (prefers-reduced-motion: reduce) {
   .nl .hero__nav,
   .nl .hero__video,
+  .nl .hero__shade,
   .nl .intro,
   .nl .intro * { animation-delay: 0s !important; }
 }

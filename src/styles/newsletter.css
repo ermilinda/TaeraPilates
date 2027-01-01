@@ -908,6 +908,7 @@ img { display: block; max-width: 100%; }
   font-size: 18px;
   transition: transform 250ms ease;
 }
+.class-panels__cta-icon svg { width: .8em; height: .8em; fill: none; stroke: currentColor; stroke-width: 1.3; }
 .class-panels__cta:hover .class-panels__cta-icon { transform: rotate(45deg); }
 .class-panels__cta-text {
   writing-mode: vertical-rl;

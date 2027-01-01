@@ -3,13 +3,16 @@ import ReformerAnatomy from './ReformerAnatomy.jsx';
 import HeroIntro from './HeroIntro.jsx';
 import NewsletterSignup from './NewsletterSignup.jsx';
 
-import logoTaera from '../assets/logo-taera-pilates-studio.svg';
-import logoIcon from '../assets/logo-icon-ivory.png';
 import classSculpt from '../assets/class-sculpt-mat.jpg';
 import classReformer from '../assets/class-reformer-studio.jpg';
 import classPrenatal from '../assets/class-prenatal-studio.jpg';
 import reformerGlide4kVideo from '../assets/hero-reformer-glide-4k.mp4';
 import reformerGlide4kPoster from '../assets/hero-reformer-glide-4k-poster.jpg';
+// The same video cut for tall screens: the camera stands further back, so the whole reformer is in view.
+import reformerGlidePhoneVideo from '../assets/hero-reformer-glide-phone.mp4';
+import reformerGlidePhonePoster from '../assets/hero-reformer-glide-phone-poster.jpg';
+import useMediaQuery from '../hooks/useMediaQuery.js';
+import TaeraLogo, { TaeraMark } from './TaeraLogo.jsx';
 
 const CLASSES = [
   {
@@ -83,12 +86,13 @@ function formatTime(date) {
 export default function Newsletter({
   openingDate = '2027-03-01T09:00:00',
   ctaUrl = '#newsletter', // the sign-up form in the footer
-  email = 'info@taerastudio.ch',
+  email = 'info@taera.ch',
   phone = '', // no number yet; while empty, the call buttons and number stay hidden
   instagramHandle = 'taerastudio',
   instagramUrl = `https://www.instagram.com/${instagramHandle}/`,
 }) {
   const newsletterRef = useRef(null);
+  const isPhone = useMediaQuery('(max-width: 760px)');
   const [openPanel, setOpenPanel] = useState(1);
   const phoneHref = phone && `tel:${phone.replace(/[^\d+]/g, '')}`;
   const dateLabel = formatDate(openingDate);
@@ -243,8 +247,8 @@ export default function Newsletter({
       <section className="hero" id="hero">
         <video
           className="hero__video"
-          src={reformerGlide4kVideo}
-          poster={reformerGlide4kPoster}
+          src={isPhone ? reformerGlidePhoneVideo : reformerGlide4kVideo}
+          poster={isPhone ? reformerGlidePhonePoster : reformerGlide4kPoster}
           muted
           autoPlay
           loop
@@ -255,7 +259,7 @@ export default function Newsletter({
         <HeroIntro openingDate={openingDate} />
 
         <header className="hero__nav container" data-reveal="nav">
-          <img className="hero__logo" src={logoTaera} alt="TÆRA Pilates Studio" />
+          <TaeraLogo className="hero__logo" />
           <nav className="hero__links" aria-label="Newsletter sections">
             <a href="#classes">Classes</a>
             <a href="#opening">Opening</a>
@@ -365,7 +369,10 @@ export default function Newsletter({
               </button>
             ))}
             <a className="class-panels__cta" href={ctaUrl}>
-              <span className="class-panels__cta-icon" aria-hidden="true">↗</span>
+              {/* Drawn, not typed: iPhones show the ↗ character as a blue emoji. */}
+              <span className="class-panels__cta-icon" aria-hidden="true">
+                <svg viewBox="0 0 12 12"><path d="M2 10 10 2M3.6 2H10v6.4" /></svg>
+              </span>
               <span className="class-panels__cta-text">Save my spot</span>
             </a>
           </div>
@@ -393,7 +400,7 @@ export default function Newsletter({
 
           <div className="taera-footer__top">
             <a className="taera-footer__mark" href="#hero" aria-label="TÆRA Studio, back to top">
-              <img src={logoIcon} alt="" />
+              <TaeraMark />
             </a>
             <p className="taera-footer__tagline">Move slow. Live strong.</p>
           </div>

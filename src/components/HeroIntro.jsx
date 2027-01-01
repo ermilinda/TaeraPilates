@@ -1,6 +1,6 @@
 import React from 'react';
 import useCountdown from '../hooks/useCountdown.js';
-import { WordmarkLetters, WORDMARK_HEIGHT, WORDMARK_WIDTH } from './TaeraWordmark.jsx';
+import { WordmarkLetters, WORDMARK_HEIGHT, WORDMARK_PATH, WORDMARK_WIDTH } from './TaeraWordmark.jsx';
 
 const pad = (n) => String(n).padStart(2, '0');
 
@@ -23,22 +23,16 @@ export default function HeroIntro({ openingDate }) {
   return (
     <div className="intro intro--15">
       {/* A dark veil with TÆRA cut out of it: the video plays inside the letters,
-          then the veil scales up around the Æ's stem until only video is left. */}
+          then the veil scales up around the Æ's stem until only video is left.
+          The letters are real holes, not a black-and-white mask: browsers that recolour
+          pages in dark mode (Samsung Internet) swap black and white and break a mask. */}
       <svg className="i15-veil" aria-hidden="true" focusable="false">
-        <defs>
-          <mask id="i15-letters" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%">
-            <rect width="100%" height="100%" fill="#fff" />
-            <g className="i15-veil__zoom">
-              {/* Invisible full-size box: gives the group the same box as the whole
-                  SVG, so the zoom origin below means the same in every browser. */}
-              <rect width="100%" height="100%" fill="none" />
-              <svg x="8%" y="25%" width="84%" height="50%" viewBox={`0 0 ${WORDMARK_WIDTH} ${WORDMARK_HEIGHT}`} overflow="visible">
-                <WordmarkLetters fill="#fff" letterClassName="i15-veil__letter" />
-              </svg>
-            </g>
-          </mask>
-        </defs>
-        <rect className="i15-veil__fill" width="100%" height="100%" mask="url(#i15-letters)" />
+        <svg x="8%" y="25%" width="84%" height="50%" viewBox={`0 0 ${WORDMARK_WIDTH} ${WORDMARK_HEIGHT}`} overflow="visible">
+          <g className="i15-veil__zoom">
+            <path className="i15-veil__fill" fillRule="evenodd" d={`M-6000-6000H7600V6400H-6000Z${WORDMARK_PATH}`} />
+            <WordmarkLetters letterClassName="i15-veil__letter" />
+          </g>
+        </svg>
       </svg>
       <p className="i15-veil-note" aria-hidden="true">
         <span>Pilates Studio</span>

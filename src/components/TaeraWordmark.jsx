@@ -19,6 +19,12 @@ const WORDMARK_LETTERS = [
   { key: 'a', d: pathOf(letterA), x: 1217 },
 ];
 
+/** The whole word as one path, for cutting it out of a shape (fill-rule evenodd).
+    The letter files only use absolute M, C and Z, so moving a letter is adding to every x. */
+export const WORDMARK_PATH = WORDMARK_LETTERS
+  .map(({ d, x }) => d.replace(/(-?[\d.]+)[\s,]+(-?[\d.]+)/g, (_, px, py) => `${(Number(px) + x).toFixed(2)} ${py}`))
+  .join('');
+
 /** The four letter paths, each in its own group so CSS can move one letter
     without losing its place in the word. Use inside an <svg> or <mask>. */
 export function WordmarkLetters({ fill = 'currentColor', letterClassName }) {
