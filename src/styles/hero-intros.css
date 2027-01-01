@@ -68,7 +68,10 @@
    Through the letters
    ========================================================= */
 .nl { --intro-nav-delay: 3s; }
-.nl .hero__video { filter: brightness(.88) contrast(1.06) saturate(.9) sepia(.06); }
+/* Not playing (yet): the still picture underneath shows instead, without Safari's play button. */
+.nl .hero__video--waiting { opacity: 0; }
+.hero__video::-webkit-media-controls-start-playback-button { display: none !important; }
+.nl .hero__video { pointer-events: none; filter: brightness(.88) contrast(1.06) saturate(.9) sepia(.06); }
 .nl .hero__shade {
   background:
     radial-gradient(ellipse 46% 34% at 50% 72%, rgba(28,18,13,.5), transparent 75%),

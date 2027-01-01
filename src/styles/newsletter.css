@@ -133,7 +133,7 @@ img { display: block; max-width: 100%; }
   align-items: center;
   justify-content: space-between;
 }
-.hero__logo { width: 158px; height: auto; filter: brightness(0) invert(1); }
+.hero__logo { --logo-w: 158px; color: #fff; }
 .hero__links {
   display: flex;
   align-items: center;
@@ -362,7 +362,7 @@ img { display: block; max-width: 100%; }
 }
 /* The menu sits on bright curtains: a soft shadow on the menu itself keeps it
    readable without darkening the video. */
-.nl .hero__logo { filter: brightness(0) invert(1) drop-shadow(0 1px 10px rgba(48,29,22,.55)); }
+.nl .hero__logo { text-shadow: 0 1px 10px rgba(48,29,22,.55); }
 .nl .hero__links a:not(.btn) { text-shadow: 0 1px 12px rgba(48,29,22,.75), 0 0 2px rgba(48,29,22,.35); }
 @media (max-width: 760px) {
   /* Phones: the whole video, smaller, in a rounded frame under the headline
@@ -400,7 +400,7 @@ img { display: block; max-width: 100%; }
   /* Hero */
   .hero { height: 720px; }
   .hero__nav { justify-content: flex-start; padding-top: 50px; }
-  .hero__logo { width: 104px; }
+  .hero__logo { --logo-w: 104px; }
   .hero__links {
     position: absolute;
     top: 26px;
@@ -537,7 +537,7 @@ img { display: block; max-width: 100%; }
   border-radius: 50%;
   transition: background 250ms ease, transform 400ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.taera-footer__mark img { width: 27px; height: auto; }
+.taera-footer__mark { --logo-w: 27px; color: var(--ivory); text-decoration: none; }
 .taera-footer__mark:hover { background: rgba(239, 229, 220, 0.12); transform: rotate(-10deg); }
 .taera-footer__tagline {
   margin: 17px 0 0;
@@ -659,19 +659,21 @@ img { display: block; max-width: 100%; }
 .taera-footer__wordmark:hover { color: var(--ivory); }
 .taera-footer__letter {
   display: block;
-  background: linear-gradient(180deg,
-    rgba(239, 229, 220, 0) 6%,
-    rgba(239, 229, 220, 0.2) 30%,
-    rgba(239, 229, 220, 0.7) 62%,
-    #f6efe8 94%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
   transform: translate3d(0, calc((1 - var(--letter-progress, 1)) * 1.05em), 0);
   opacity: calc(0.1 + var(--letter-progress, 1) * 0.9);
   transition: translate 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.taera-footer--scroll .taera-footer__letter { will-change: transform, opacity; }
+.taera-footer--scroll .taera-footer__letter,
+.taera-footer--rise .taera-footer__letter { will-change: transform, opacity; }
+/* Phones: the letters rise by themselves once the wordmark is in view (.is-risen, set in Newsletter.jsx).
+   Only transform and opacity move, so the phone's graphics chip does it without JavaScript. */
+.taera-footer--rise .taera-footer__letter { --letter-progress: 0; }
+.taera-footer--rise.is-risen .taera-footer__letter {
+  --letter-progress: 1;
+  transition:
+    transform 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 90ms),
+    opacity 700ms ease-out calc(var(--i) * 90ms);
+}
 .taera-footer__wordmark:hover .taera-footer__letter { translate: 0 -0.035em; }
 .taera-footer__wordmark:hover .taera-footer__letter:nth-child(2) { transition-delay: 40ms; }
 .taera-footer__wordmark:hover .taera-footer__letter:nth-child(3) { transition-delay: 80ms; }
@@ -708,7 +710,7 @@ img { display: block; max-width: 100%; }
     border-radius: 16px;
   }
   .taera-footer__mark { width: 42px; height: 42px; }
-  .taera-footer__mark img { width: 23px; }
+  .taera-footer__mark { --logo-w: 23px; }
   .taera-footer__tagline { margin-top: 14px; font-size: 9px; text-align: right; }
   .taera-footer__intro { grid-template-columns: 1fr; gap: 26px; padding-block: 44px 40px; }
   .taera-footer__lead,
@@ -1023,9 +1025,14 @@ body:has(.nl) { background: var(--espresso); }
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
   mask-image: linear-gradient(180deg, transparent 0%, #000 45%);
 }
+/* Phones and tablets: the blended film grain and the blur-in are the slowest things Safari can
+   draw here, and hardly visible on a small screen. Without them the footer scrolls smoothly. */
+@media (max-width: 760px), (hover: none) {
+  .taera-footer__grain { display: none; }
+  .nl--motion-ready .taera-footer [data-reveal] { filter: none; }
+}
 .taera-footer__tagline { color: var(--page-soft); }
 .taera-footer__mark { border-color: color-mix(in srgb, var(--page-fg) 85%, transparent); }
-.taera-footer__mark img { filter: var(--page-mark-filter, none); }
 .taera-footer__lead h2 { color: var(--page-fg); }
 .taera-footer__lead h2 span { background: none; color: var(--page-accent); }
 .taera-footer__actions a { border-color: color-mix(in srgb, var(--page-fg) 32%, transparent); color: var(--page-fg); }
@@ -1035,15 +1042,6 @@ body:has(.nl) { background: var(--espresso); }
 .taera-footer__city { color: var(--page-soft); }
 .taera-footer__wordmark,
 .taera-footer__wordmark:hover { color: var(--page-fg); }
-.taera-footer__letter {
-  background: linear-gradient(180deg,
-    color-mix(in srgb, var(--page-fg) 0%, transparent) 6%,
-    color-mix(in srgb, var(--page-fg) 22%, transparent) 30%,
-    color-mix(in srgb, var(--page-fg) 72%, transparent) 62%,
-    var(--page-fg) 94%);
-  -webkit-background-clip: text;
-  background-clip: text;
-}
 @media (min-width: 761px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
   .nl #footer { height: 165svh; }
   .nl .taera-footer { top: 0; height: 100svh; }
@@ -1220,17 +1218,14 @@ body:has(.nl) { background: var(--espresso); }
   flex: 0 0 auto;
 }
 /* thin strokes need a softer fade so the tops stay visible */
+/* Plain text colour under a fade: phones that recolour pages in dark mode leave it alone. */
 .taera-footer__letter {
-  background: linear-gradient(180deg,
-    color-mix(in srgb, var(--page-fg) 28%, transparent) 0%,
-    color-mix(in srgb, var(--page-fg) 60%, transparent) 40%,
-    var(--page-fg) 100%);
+  color: var(--page-fg);
+  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / .28) 0%, rgb(0 0 0 / .6) 40%, #000 100%);
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / .28) 0%, rgb(0 0 0 / .6) 40%, #000 100%);
 }
 .taera-footer__wordmark { margin-bottom: 0; padding-bottom: clamp(18px, 3svh, 36px); }
 .taera-footer__letter {
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 400;
   line-height: 0.8;

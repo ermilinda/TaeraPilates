@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import ReformerAnatomy from './ReformerAnatomy.jsx';
 import HeroIntro from './HeroIntro.jsx';
+import HeroVideo from './HeroVideo.jsx';
 import NewsletterSignup from './NewsletterSignup.jsx';
 
 import classSculpt from '../assets/class-sculpt-mat.jpg';
@@ -93,6 +94,8 @@ export default function Newsletter({
 }) {
   const newsletterRef = useRef(null);
   const isPhone = useMediaQuery('(max-width: 760px)');
+  // Same condition as in newsletter.css: on bigger screens the footer pins while its wordmark is built.
+  const footerPins = useMediaQuery('(min-width: 761px) and (min-height: 620px)');
   const [openPanel, setOpenPanel] = useState(1);
   const phoneHref = phone && `tel:${phone.replace(/[^\d+]/g, '')}`;
   const dateLabel = formatDate(openingDate);
@@ -197,8 +200,10 @@ export default function Newsletter({
     };
   }, []);
 
-  // Footer: the TÆRA wordmark rises letter by letter while you scroll,
-  // and settles into the footer exactly when the page ends.
+  // Footer: the TÆRA wordmark rises letter by letter.
+  // Pinned footer: it follows the scroll and settles exactly when the page ends.
+  // Phones: it rises once it comes into view, as a CSS transition. Safari on iPhone scrolls
+  // without waiting for JavaScript, so letters moved on scroll always arrive late and stutter.
   useEffect(() => {
     const root = newsletterRef.current;
     if (!root) return undefined;
@@ -208,6 +213,25 @@ export default function Newsletter({
     const wordmark = root.querySelector('.taera-footer__wordmark');
     const letters = Array.from(root.querySelectorAll('.taera-footer__letter'));
     if (!card || !wordmark || !letters.length) return undefined;
+
+    if (!footerPins) {
+      if (!('IntersectionObserver' in window)) return undefined;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[entries.length - 1]; // a fast flick reports several at once: the last is current
+          // Reset only when it is completely out of view, so nobody sees the letters drop.
+          if (!entry.isIntersecting) card.classList.remove('is-risen');
+          else if (entry.intersectionRatio >= 0.35) card.classList.add('is-risen');
+        },
+        { threshold: [0, 0.35] }
+      );
+      card.classList.add('taera-footer--rise');
+      observer.observe(wordmark);
+      return () => {
+        observer.disconnect();
+        card.classList.remove('taera-footer--rise', 'is-risen');
+      };
+    }
 
     let frame = null;
     const update = () => {
@@ -239,21 +263,16 @@ export default function Newsletter({
       card.classList.remove('taera-footer--scroll');
       letters.forEach((letter) => letter.style.removeProperty('--letter-progress'));
     };
-  }, []);
+  }, [footerPins]);
 
   return (
     <main className="nl" ref={newsletterRef}>
       {/* ---------- Hero ---------- */}
       <section className="hero" id="hero">
-        <video
-          className="hero__video"
+        <HeroVideo
+          key={isPhone ? 'phone' : 'wide'}
           src={isPhone ? reformerGlidePhoneVideo : reformerGlide4kVideo}
           poster={isPhone ? reformerGlidePhonePoster : reformerGlide4kPoster}
-          muted
-          autoPlay
-          loop
-          playsInline
-          aria-label="TÆRA Studio curtain video"
         />
         <div className="hero__shade" aria-hidden="true" />
         <HeroIntro openingDate={openingDate} />
