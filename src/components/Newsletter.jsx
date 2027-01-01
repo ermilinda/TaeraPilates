@@ -4,39 +4,27 @@ import HeroIntro from './HeroIntro.jsx';
 import HeroVideo from './HeroVideo.jsx';
 import NewsletterSignup from './NewsletterSignup.jsx';
 
-import classSculpt from '../assets/class-sculpt-mat.jpg';
-import classReformer from '../assets/class-reformer-studio.jpg';
-import classPrenatal from '../assets/class-prenatal-studio.jpg';
+import classMat from '../assets/class-mat-equipment.jpg';
+import classReformer from '../assets/class-reformer-equipment.jpg';
+import classChair from '../assets/class-chair-equipment.jpg';
+import classTower from '../assets/class-tower-equipment.jpg';
 import reformerGlide4kVideo from '../assets/hero-reformer-glide-4k.mp4';
 import reformerGlide4kPoster from '../assets/hero-reformer-glide-4k-poster.jpg';
 // The same video cut for tall screens: the camera stands further back, so the whole reformer is in view.
 import reformerGlidePhoneVideo from '../assets/hero-reformer-glide-phone.mp4';
 import reformerGlidePhonePoster from '../assets/hero-reformer-glide-phone-poster.jpg';
+import useLanguage, { LANGUAGES } from '../hooks/useLanguage.js';
 import useMediaQuery from '../hooks/useMediaQuery.js';
+import { TEXTS } from '../texts.js';
 import TaeraLogo, { TaeraMark } from './TaeraLogo.jsx';
 
+// `id` is the class's entry in texts.js (title and description).
+// `panelPos` / `openPos`: which part of the photo shows while the panel is closed / open.
 const CLASSES = [
-  {
-    title: 'Sculpt & Tone',
-    img: classSculpt,
-    alt: 'Woman doing a side stretch on a mat',
-    panelPos: '62% 50%',
-    text: 'Mat work that stretches and strengthens – long, lean lines built through slow, controlled flow.',
-  },
-  {
-    title: 'Reformer Pilates',
-    img: classReformer,
-    alt: 'Woman kneeling on a reformer with one leg extended',
-    panelPos: '58% 60%',
-    text: 'Our signature class on the reformer – spring resistance for deep core strength, posture and control.',
-  },
-  {
-    title: 'Pre & Postnatal',
-    img: classPrenatal,
-    alt: 'Pregnant woman kneeling on a mat',
-    panelPos: '55% 40%',
-    text: 'Gentle, adapted movement for pregnancy and the months after – breath, core and pelvic floor at your pace.',
-  },
+  { id: 'mat', img: classMat, panelPos: '80% 68%', openPos: '60% 50%' },
+  { id: 'reformer', img: classReformer, panelPos: '60% 76%', openPos: '67% 50%' },
+  { id: 'chair', img: classChair, panelPos: '40% 72%', openPos: '46% 50%' },
+  { id: 'tower', img: classTower, panelPos: '91% 55%', openPos: '64% 50%' },
 ];
 
 // The big footer TÆRA: one element per letter, so each one can rise on its own while scrolling.
@@ -45,13 +33,34 @@ const FOOTER_WORDMARK = Array.from('TÆRA');
 // The "Dear TÆRA community" letter between the opening and the classes. Set to true to show it.
 const SHOW_LETTER = false;
 
-function TitleLockup() {
+const LANGUAGE_NAMES = { de: 'Deutsch', en: 'English' };
+
+function LanguageSwitch({ language, onChange, label }) {
+  return (
+    <div className="language-switch" data-language={language} role="group" aria-label={label}>
+      {LANGUAGES.map((code) => (
+        <button
+          type="button"
+          key={code}
+          lang={code}
+          aria-label={LANGUAGE_NAMES[code]}
+          aria-pressed={language === code}
+          onClick={() => onChange(code)}
+        >
+          {code.toUpperCase()}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function TitleLockup({ tag, title }) {
   return (
     <h2 className="title-lockup">
       <span className="title-lockup__big" role="img" aria-label="TÆRA" />
       <span className="title-lockup__stack">
-        <span className="title-lockup__tag">Mat · Reformer · Prenatal</span>
-        <span className="title-lockup__word">Classes</span>
+        <span className="title-lockup__tag">{tag}</span>
+        <span className="title-lockup__word">{title}</span>
       </span>
     </h2>
   );
@@ -68,16 +77,6 @@ function SparkleGlyph() {
 const pad = (n) => String(n).padStart(2, '0');
 const clamp01 = (value) => Math.min(1, Math.max(0, value));
 
-function formatDate(date) {
-  const d = new Date(date);
-  return Number.isNaN(d.getTime()) ? '' : `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
-}
-
-function formatTime(date) {
-  const d = new Date(date);
-  return Number.isNaN(d.getTime()) ? '' : `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-}
-
 /**
  * TÆRA newsletter – one responsive component.
  * ≥ 761px: wide web layout (nav, side-by-side columns).
@@ -85,7 +84,8 @@ function formatTime(date) {
  * All switching happens in CSS (styles/newsletter.css).
  */
 export default function Newsletter({
-  openingDate = '2027-03-01T09:00:00',
+  openingMonth = 3, // 1–12; the name follows the page language
+  openingYear = 2027,
   ctaUrl = '#newsletter', // the sign-up form in the footer
   email = 'info@taera.ch',
   phone = '', // no number yet; while empty, the call buttons and number stay hidden
@@ -93,17 +93,18 @@ export default function Newsletter({
   instagramUrl = `https://www.instagram.com/${instagramHandle}/`,
 }) {
   const newsletterRef = useRef(null);
+  const [language, setLanguage] = useLanguage();
+  const t = TEXTS[language];
+  const monthName = new Intl.DateTimeFormat(language, { month: 'long' }).format(new Date(openingYear, openingMonth - 1));
   const isPhone = useMediaQuery('(max-width: 760px)');
   // Same condition as in newsletter.css: on bigger screens the footer pins while its wordmark is built.
   const footerPins = useMediaQuery('(min-width: 761px) and (min-height: 620px)');
   const [openPanel, setOpenPanel] = useState(1);
   const phoneHref = phone && `tel:${phone.replace(/[^\d+]/g, '')}`;
-  const dateLabel = formatDate(openingDate);
-  const timeLabel = formatTime(openingDate);
-  const parsedOpeningDate = new Date(openingDate);
-  const openingDayLabel = Number.isNaN(parsedOpeningDate.getTime())
-    ? '01 March'
-    : `${pad(parsedOpeningDate.getDate())} ${new Intl.DateTimeFormat('en', { month: 'long' }).format(parsedOpeningDate)}`;
+
+  useEffect(() => {
+    document.title = t.pageTitle;
+  }, [t]);
 
   useEffect(() => {
     const root = newsletterRef.current;
@@ -273,18 +274,20 @@ export default function Newsletter({
           key={isPhone ? 'phone' : 'wide'}
           src={isPhone ? reformerGlidePhoneVideo : reformerGlide4kVideo}
           poster={isPhone ? reformerGlidePhonePoster : reformerGlide4kPoster}
+          alt={t.hero.photoAlt}
         />
         <div className="hero__shade" aria-hidden="true" />
-        <HeroIntro openingDate={openingDate} />
+        <HeroIntro openingMonth={monthName} openingYear={openingYear} texts={t.hero} />
 
         <header className="hero__nav container" data-reveal="nav">
           <TaeraLogo className="hero__logo" />
-          <nav className="hero__links" aria-label="Newsletter sections">
-            <a href="#classes">Classes</a>
-            <a href="#opening">Opening</a>
+          <nav className="hero__links" aria-label={t.nav.label}>
+            <a href="#classes">{t.nav.classes}</a>
+            <a href="#opening">{t.nav.opening}</a>
             <a className="btn btn--pill btn--sm" href={ctaUrl}>
-              Save my spot
+              {t.saveSpot}
             </a>
+            <LanguageSwitch language={language} onChange={setLanguage} label={t.languageSwitch} />
           </nav>
         </header>
       </section>
@@ -296,24 +299,24 @@ export default function Newsletter({
           <div className="opening-art__sticky">
             <div className="opening-art__inner">
               <h2 className="opening-art__title" id="opening-art-title">
-                Body <i aria-hidden="true">•</i> Mind <i aria-hidden="true">•</i> Soul
+                {t.opening.title[0]} <i aria-hidden="true">•</i> {t.opening.title[1]} <i aria-hidden="true">•</i> {t.opening.title[2]}
               </h2>
-              <p className="opening-art__sub">how we shape the quality of our life</p>
+              <p className="opening-art__sub">{t.opening.sub}</p>
 
               <div className="opening-art__meta">
                 <p className="opening-art__when">
-                  <strong>{openingDayLabel}</strong>
-                  <strong>Doors <time dateTime={openingDate}>{timeLabel}</time></strong>
+                  <strong>{monthName}</strong>
+                  <strong>{openingYear}</strong>
                 </p>
                 <span className="opening-art__divider" aria-hidden="true" />
                 <p className="opening-art__where">
                   <strong>TÆRA</strong>
                   <strong>Pilates</strong>
-                  <small>7000 Chur, Switzerland</small>
+                  <small>7000 Chur, {t.country}</small>
                 </p>
               </div>
 
-              <ReformerAnatomy className="opening-art__anatomy" />
+              <ReformerAnatomy className="opening-art__anatomy" texts={t.reformer} />
             </div>
           </div>
         </section>
@@ -324,22 +327,15 @@ export default function Newsletter({
         <section className="letter container" id="letter" aria-labelledby="letter-heading">
           <div className="letter__card" data-reveal="letter-body">
             <header className="letter__heading">
-              <span className="letter__pill"><i aria-hidden="true" /> newsletter no. 01</span>
-              <h2 id="letter-heading">Dear TÆRA<br /><em>community,</em></h2>
+              <span className="letter__pill"><i aria-hidden="true" /> {t.letter.pill}</span>
+              <h2 id="letter-heading">{t.letter.greeting[0]}<br /><em>{t.letter.greeting[1]}</em></h2>
             </header>
 
             <div className="letter__copy">
-              <p>
-                thank you for being with us from the very beginning. In Chur, we're creating a place where movement feels
-                good: bright rooms, premium reformers and small-group classes where you are truly seen.
-              </p>
-              <p>
-                In this first newsletter, you'll find out what's ahead – and how to secure your spot as a Founding Member
-                before we officially open.
-              </p>
+              {t.letter.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </div>
 
-            <a className="letter__mail" href={`mailto:${email}`} aria-label="Email TÆRA Studio">
+            <a className="letter__mail" href={`mailto:${email}`} aria-label={t.letter.mail}>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
                 <rect x="3.5" y="5.5" width="17" height="13" rx="1.5" />
                 <path d="m4.5 7 7.5 6 7.5-6" />
@@ -349,9 +345,9 @@ export default function Newsletter({
 
           <div className="letter__actions">
             <span className="letter__city"><i aria-hidden="true" /> Chur</span>
-            <span className="letter__features">bright rooms · premium reformers · small groups</span>
+            <span className="letter__features">{t.letter.features}</span>
             <a className="letter__cta" href={ctaUrl}>
-              <strong>Become a Founding Member</strong>
+              <strong>{t.letter.cta}</strong>
               <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -363,10 +359,10 @@ export default function Newsletter({
         {/* Expanding panels: tap a class to open it */}
         <div className="class-panels">
           <div className="class-panels__intro" data-reveal="showcase">
-            <TitleLockup />
+            <TitleLockup tag={t.classes.tag} title={t.classes.title} />
             <p className="class-panels__lead">
-              From Mat to Reformer and Prenatal Pilates, embrace <SparkleGlyph /> strength, flexibility, and mindful
-              movement <span className="class-showcase__muted">at every stage of your journey.</span>
+              {t.classes.lead[0]} <SparkleGlyph /> {t.classes.lead[1]}{' '}
+              <span className="class-showcase__muted">{t.classes.lead[2]}</span>
             </p>
           </div>
 
@@ -374,16 +370,16 @@ export default function Newsletter({
             {CLASSES.map((item, index) => (
               <button
                 type="button"
-                key={item.title}
+                key={item.id}
                 className={`class-panels__panel ${openPanel === index ? 'is-open' : ''}`}
                 aria-expanded={openPanel === index}
                 onClick={() => setOpenPanel(index)}
               >
-                <img src={item.img} alt={item.alt} style={{ objectPosition: item.panelPos }} loading="lazy" />
+                <img src={item.img} alt={t.classes[item.id].alt} style={{ objectPosition: openPanel === index ? item.openPos : item.panelPos }} loading="lazy" />
                 <span className="class-panels__copy">
                   <span className="class-panels__num">{pad(index + 1)}</span>
-                  <span className="class-panels__title">{item.title}</span>
-                  <span className="class-panels__text">{item.text}</span>
+                  <span className="class-panels__title">{t.classes[item.id].title}</span>
+                  <span className="class-panels__text">{t.classes[item.id].text}</span>
                 </span>
               </button>
             ))}
@@ -392,7 +388,7 @@ export default function Newsletter({
               <span className="class-panels__cta-icon" aria-hidden="true">
                 <svg viewBox="0 0 12 12"><path d="M2 10 10 2M3.6 2H10v6.4" /></svg>
               </span>
-              <span className="class-panels__cta-text">Save my spot</span>
+              <span className="class-panels__cta-text">{t.saveSpot}</span>
             </a>
           </div>
         </div>
@@ -401,12 +397,12 @@ export default function Newsletter({
       {/* ---------- Opening / location ---------- */}
       <section className="facts container" id="details">
         <div className="facts__item" data-reveal="fact">
-          <span className="facts__label">Opening</span>
-          <span className="facts__value">{dateLabel}</span>
+          <span className="facts__label">{t.facts.opening}</span>
+          <span className="facts__value">{monthName} {openingYear}</span>
         </div>
         <div className="facts__item" data-reveal="fact">
-          <span className="facts__label">Location</span>
-          <span className="facts__value">Chur, Switzerland</span>
+          <span className="facts__label">{t.facts.location}</span>
+          <span className="facts__value">Chur, {t.country}</span>
         </div>
       </section>
 
@@ -418,7 +414,7 @@ export default function Newsletter({
           <div className="taera-footer__grain" aria-hidden="true" />
 
           <div className="taera-footer__top">
-            <a className="taera-footer__mark" href="#hero" aria-label="TÆRA Studio, back to top">
+            <a className="taera-footer__mark" href="#hero" aria-label={`TÆRA Studio, ${t.footer.backToTop}`}>
               <TaeraMark />
             </a>
             <p className="taera-footer__tagline">Move slow. Live strong.</p>
@@ -426,24 +422,24 @@ export default function Newsletter({
 
           <div className="taera-footer__intro">
             <div className="taera-footer__lead" id="newsletter" data-reveal="footer-intro">
-              <h2>Let’s begin <span>with a breath.</span></h2>
-              <NewsletterSignup email={email} />
+              <h2>{t.footer.headline[0]} <span>{t.footer.headline[1]}</span></h2>
+              <NewsletterSignup email={email} language={language} texts={t.signup} />
             </div>
             {phoneHref && (
               <div className="taera-footer__actions" data-reveal="footer-intro">
-                <a href={phoneHref}>Book a call <span aria-hidden="true">→</span></a>
+                <a href={phoneHref}>{t.footer.bookCall} <span aria-hidden="true">→</span></a>
               </div>
             )}
             <address className="taera-footer__contact" data-reveal="footer-intro">
               {phoneHref && (
-                <a href={phoneHref} aria-label={`Call TÆRA Studio ${phone}`}>
+                <a href={phoneHref} aria-label={`${t.footer.call} ${phone}`}>
                   <svg className="taera-footer__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
                     <path d="M21 16.4v2.9a1.9 1.9 0 0 1-2.1 1.9 18.8 18.8 0 0 1-8.2-2.9 18.5 18.5 0 0 1-5.7-5.7 18.8 18.8 0 0 1-2.9-8.2A1.9 1.9 0 0 1 4 2.3h2.9a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.8.7 2.7a1.9 1.9 0 0 1-.4 2L7.8 9.8a15.2 15.2 0 0 0 5.7 5.7l1.2-1.2a1.9 1.9 0 0 1 2-.4c.9.3 1.8.6 2.7.7a1.9 1.9 0 0 1 1.6 1.8Z" />
                   </svg>
                   <span>{phone}</span>
                 </a>
               )}
-              <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label={`TÆRA Studio on Instagram, @${instagramHandle}`}>
+              <a href={instagramUrl} target="_blank" rel="noreferrer" aria-label={`${t.footer.instagram} @${instagramHandle}`}>
                 <svg className="taera-footer__icon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
                   <rect x="3" y="3" width="18" height="18" rx="5" />
                   <circle cx="12" cy="12" r="4" />
@@ -456,12 +452,12 @@ export default function Newsletter({
                   <path d="M19.5 10c0 5.6-7.5 11-7.5 11s-7.5-5.4-7.5-11a7.5 7.5 0 0 1 15 0Z" />
                   <circle cx="12" cy="10" r="2.6" />
                 </svg>
-                <span>7000 Chur, Switzerland</span>
+                <span>7000 Chur, {t.country}</span>
               </p>
             </address>
           </div>
 
-          <a className="taera-footer__wordmark" href="#hero" aria-label="TÆRA Pilates Studio, back to top">
+          <a className="taera-footer__wordmark" href="#hero" aria-label={`TÆRA Pilates Studio, ${t.footer.backToTop}`}>
             {FOOTER_WORDMARK.map((letter, index) => (
               <span className="taera-footer__letter" aria-hidden="true" key={letter} style={{ '--i': index }}>
                 {letter}

@@ -20,15 +20,23 @@ npm run build    # production build in /dist
 
 ```
 src/
-  main.jsx                  entry – sets the opening date
+  main.jsx                  entry – sets the opening month
   components/Newsletter.jsx all sections (hero, opening, letter, classes, details, footer)
+  texts.js                  every text on the page, German and English
   components/NewsletterSignup.jsx  sign-up form in the footer
-  components/HeroIntro.jsx  opening screen with the countdown
+  components/HeroIntro.jsx  opening screen ("Coming soon")
   components/ReformerAnatomy.jsx  the reformer drawing
-  hooks/useCountdown.js     countdown logic
+  hooks/useLanguage.js      picks and remembers the language
   styles/newsletter.css     brand colors (CSS variables) + layout
   assets/                   photos and logos
 ```
+
+## Languages
+
+The site is in German and English. Devices set to English start in English, all others in German. The DE / EN switch in the hero changes it, and the choice is remembered in the browser. The links page follows the same language, without a switch of its own.
+
+- **Texts:** `src/texts.js`. Change both languages; the German uses Swiss spelling (ss, no ß).
+- **Sign-ups** carry a `language` line, so the studio knows which newsletter to send.
 
 ## Links page (QR code)
 
@@ -50,12 +58,13 @@ To send the sign-ups to another address, create a new key with that address.
 
 ## Changing content
 
-- **Opening date:** `src/main.jsx` → `openingDate="2027-03-01T09:00:00"` (the date label and countdown update automatically).
+- **Opening month:** `src/main.jsx` → `openingMonth={3}` and `openingYear={2027}` (updates everywhere on the page, in both languages).
 - **Links / email / phone:** props on `<Newsletter />`: `ctaUrl`, `email`, `phone`, `instagramHandle`.
 - **Letter ("Dear TÆRA community"):** hidden for now; set `SHOW_LETTER` to `true` at the top of `Newsletter.jsx` to show it.
-- **Classes:** the `CLASSES` array at the top of `Newsletter.jsx`.
+- **Texts:** `src/texts.js`, in both languages.
+- **Classes:** photos in the `CLASSES` array at the top of `Newsletter.jsx`, texts in `src/texts.js`.
 - **Colors:** CSS variables at the top of `newsletter.css`.
 
 ## Note on email clients
 
-This is a web version (for the website or "View in browser"). Email clients such as Gmail and Outlook do not run React or JavaScript, so a real send needs static HTML with inline styles, and the live countdown needs a timer service (e.g. a countdown GIF from Mailchimp, Klaviyo or Sendtric).
+This is a web version (for the website or "View in browser"). Email clients such as Gmail and Outlook do not run React or JavaScript, so a real send needs static HTML with inline styles.

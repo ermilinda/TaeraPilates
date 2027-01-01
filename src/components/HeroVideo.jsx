@@ -10,7 +10,7 @@ import React, { useEffect, useRef, useState } from 'react';
  *   3. the video, invisible until it really plays
  * Browsers that cannot do 2 keep the still, and the first tap starts the video.
  */
-export default function HeroVideo({ src, poster }) {
+export default function HeroVideo({ src, poster, alt }) {
   const videoRef = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [refused, setRefused] = useState(false);
@@ -37,7 +37,7 @@ export default function HeroVideo({ src, poster }) {
 
   return (
     <>
-      <img className="hero__video" src={poster} alt="Sunlit studio with reformers in front of tall curtained windows" />
+      <img className="hero__video" src={poster} alt={alt} />
       {refused && !playing && <img className="hero__video" src={src} alt="" onLoad={() => setMoving(true)} />}
       <video
         ref={videoRef}

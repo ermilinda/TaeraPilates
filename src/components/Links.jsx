@@ -1,5 +1,6 @@
 import React from 'react';
 import { LINKS, LINKS_VERSION } from '../links.config.js';
+import useLanguage from '../hooks/useLanguage.js';
 import TaeraLogo from './TaeraLogo.jsx';
 import studioMirror from '../assets/links-studio-mirror.jpg';
 import studioPortrait from '../assets/links-studio-portrait.jpg';
@@ -14,6 +15,11 @@ import '../styles/links.css';
    /links – the page behind the QR code, in five designs.
    Links, handles and the live design: src/links.config.js
    ========================================================= */
+
+const TEXTS = {
+  de: { city: '7000 Chur, Schweiz', photoAlt: 'Sonniges Studio mit drei Reformern vor hohen Fenstern' },
+  en: { city: '7000 Chur, Switzerland', photoAlt: 'Sunlit studio with three reformers in front of tall windows' },
+};
 
 const ICONS = {
   website: (
@@ -80,12 +86,12 @@ function LinkItem({ link, className, style, children }) {
 }
 
 /* 1 – Arch: a brass arched mirror on a dark wall, the studio in it, the name lettered on the glass */
-function ArchLinks({ links }) {
+function ArchLinks({ links, texts }) {
   return (
     <main className="lk lk-arch">
       <div className="lk-arch__mirror">
         <div className="lk-arch__glass">
-          <img className="lk-arch__view" src={studioMirror} alt="Sunlit studio with three reformers in front of tall windows" />
+          <img className="lk-arch__view" src={studioMirror} alt={texts.photoAlt} />
           <Logo light />
         </div>
       </div>
@@ -129,7 +135,7 @@ const SPRING_PATH = `M0 20 H8 ${Array.from({ length: COILS }, (_, i) => {
   return `C${x + 1} 2 ${x + 14} 2 ${x + 14} 20 C${x + 14} 38 ${x + 8} 38 ${x + 10} 20 L${x + 12} 20`;
 }).join(' ')} H200`;
 
-function SpringLinks({ links }) {
+function SpringLinks({ links, texts }) {
   return (
     <main className="lk lk-springs">
       <Logo light />
@@ -146,7 +152,7 @@ function SpringLinks({ links }) {
           </LinkItem>
         ))}
       </nav>
-      <p>7000 Chur, Switzerland</p>
+      <p>{texts.city}</p>
     </main>
   );
 }
@@ -214,8 +220,11 @@ function LetterLinks({ links }) {
 const VERSIONS = [ArchLinks, StudioLinks, SpringLinks, TileLinks, LetterLinks];
 
 export default function Links() {
+  const [language] = useLanguage();
+  const inLanguage = (text) => (typeof text === 'string' ? text : text[language]);
+  const links = LINKS.map((link) => ({ ...link, label: inLanguage(link.label), detail: inLanguage(link.detail) }));
   const requested = Number(new URLSearchParams(window.location.search).get('v'));
   const Page = VERSIONS[requested - 1] ?? VERSIONS[LINKS_VERSION - 1];
 
-  return <Page links={LINKS} />;
+  return <Page links={links} texts={TEXTS[language]} />;
 }

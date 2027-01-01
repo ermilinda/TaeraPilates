@@ -6,6 +6,6 @@ import './styles/hero-intros.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <Newsletter openingDate="2027-03-01T09:00:00" />
+    <Newsletter openingMonth={3} openingYear={2027} />
   </React.StrictMode>
 );

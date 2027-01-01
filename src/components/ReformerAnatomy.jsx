@@ -60,25 +60,26 @@ const FILLS = [
   'M747.3 225.5 L748.1 221.8 L749.6 218.4 L751.8 215.4 L754.5 213.3 L757.5 212 L760.4 211.9 L822.6 229.6 L831.8 232.2 L834.6 233.1 L836.9 235 L838.6 237.9 L839.4 241.3 L839.4 245.2 L838.6 249.1 L837 252.7 L834.7 255.8 L831.9 258.1 L828.9 259.4 L825.8 259.7 L807.5 254 L763.2 240.4 L755 237.9 L752.3 237 L750 235.2 L748.3 232.5 L747.4 229.2 Z',
 ];
 
+// the words come from texts.js
 const LABELS = [
-  {"text":"Straps","x":318,"y":150,"anchor":"middle","leader":"M414 312 C 414 238, 318 230.6, 318 164","head":"M312.5 173.5 L318 164 L323.5 173.5"},
-  {"text":"Shoulder","x":500,"y":118,"anchor":"middle","leader":"M476 244 C 476 202, 500 197.8, 500 160","head":"M494.5 169.5 L500 160 L505.5 169.5","text2":"pads"},
-  {"text":"Footbar","x":852,"y":160,"anchor":"start","leader":"M793 222 C 793 180.6, 813.3 153, 838 153","head":"M828.5 147.5 L838 153 L828.5 158.5"},
-  {"text":"Springs","x":872,"y":320,"anchor":"start","leader":"M685 284 C 685 301.4, 762.9 313, 858 313","head":"M848.5 307.5 L858 313 L848.5 318.5"},
-  {"text":"Risers","x":132,"y":236,"anchor":"end","leader":"M231 336 C 231 271.8, 192.8 229, 146 229","head":"M155.5 234.5 L146 229 L155.5 223.5"},
-  {"text":"Rails","x":150,"y":470,"anchor":"end","leader":"M365 395 C 365 435.8, 274.6 463, 164 463","head":"M173.5 468.5 L164 463 L173.5 457.5"},
-  {"text":"Headrest","x":408,"y":574,"anchor":"middle","leader":"M417 284 C 417 415, 408 428.1, 408 546","head":"M413.5 536.5 L408 546 L402.5 536.5"},
-  {"text":"Carriage","x":610,"y":574,"anchor":"middle","leader":"M643 291 C 643 418.5, 610 431.3, 610 546","head":"M615.5 536.5 L610 546 L604.5 536.5"},
-  {"text":"Platform","x":812,"y":540,"anchor":"middle","leader":"M790 272 C 790 392, 812 404, 812 512","head":"M817.5 502.5 L812 512 L806.5 502.5"},
+  {"id":"straps","x":318,"y":150,"anchor":"middle","leader":"M414 312 C 414 238, 318 230.6, 318 164","head":"M312.5 173.5 L318 164 L323.5 173.5"},
+  {"id":"shoulderPads","x":500,"y":118,"anchor":"middle","leader":"M476 244 C 476 202, 500 197.8, 500 160","head":"M494.5 169.5 L500 160 L505.5 169.5"},
+  {"id":"footbar","x":852,"y":160,"anchor":"start","leader":"M793 222 C 793 180.6, 813.3 153, 838 153","head":"M828.5 147.5 L838 153 L828.5 158.5"},
+  {"id":"springs","x":872,"y":320,"anchor":"start","leader":"M685 284 C 685 301.4, 762.9 313, 858 313","head":"M848.5 307.5 L858 313 L848.5 318.5"},
+  {"id":"risers","x":132,"y":236,"anchor":"end","leader":"M231 336 C 231 271.8, 192.8 229, 146 229","head":"M155.5 234.5 L146 229 L155.5 223.5"},
+  {"id":"rails","x":150,"y":470,"anchor":"end","leader":"M365 395 C 365 435.8, 274.6 463, 164 463","head":"M173.5 468.5 L164 463 L173.5 457.5"},
+  {"id":"headrest","x":408,"y":574,"anchor":"middle","leader":"M417 284 C 417 415, 408 428.1, 408 546","head":"M413.5 536.5 L408 546 L402.5 536.5"},
+  {"id":"carriage","x":610,"y":574,"anchor":"middle","leader":"M643 291 C 643 418.5, 610 431.3, 610 546","head":"M615.5 536.5 L610 546 L604.5 536.5"},
+  {"id":"platform","x":812,"y":540,"anchor":"middle","leader":"M790 272 C 790 392, 812 404, 812 512","head":"M817.5 502.5 L812 512 L806.5 502.5"},
 ];
 
-export default function ReformerAnatomy({ className = '' }) {
+export default function ReformerAnatomy({ className = '', texts }) {
   return (
     <svg
       className={`anatomy-art ${className}`}
       viewBox="0 78 990 534"
       role="img"
-      aria-label="Reformer with its parts: straps, shoulder pads, footbar, springs, risers, rails, headrest, carriage and platform"
+      aria-label={texts.alt}
     >
       {FILLS.map((d) => (
         <path key={d} className="anatomy-art__fill" d={d} />
@@ -90,12 +91,13 @@ export default function ReformerAnatomy({ className = '' }) {
         <path key={d} className="anatomy-art__line" data-stage="detail" d={d} pathLength="1" />
       ))}
       {LABELS.map((label, index) => (
-        <g className="anatomy-art__label" key={label.text} style={{ '--i': index }}>
+        <g className="anatomy-art__label" key={label.id} style={{ '--i': index }}>
           <path className="anatomy-art__leader" d={label.leader} />
           {label.head && <path className="anatomy-art__head" d={label.head} />}
           <text x={label.x} y={label.y} textAnchor={label.anchor}>
-            {label.text.toUpperCase()}
-            {label.text2 && <tspan x={label.x} dy="28">{label.text2.toUpperCase()}</tspan>}
+            {texts[label.id].map((line, lineIndex) => (
+              <tspan key={lineIndex} x={label.x} dy={lineIndex ? 28 : 0}>{line.toUpperCase()}</tspan>
+            ))}
           </text>
         </g>
       ))}

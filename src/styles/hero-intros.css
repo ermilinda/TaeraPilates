@@ -175,30 +175,6 @@
   text-shadow: 0 1px 16px rgba(28,18,13,.6);
   animation: introRise 1s 3.5s cubic-bezier(.2,.7,.2,1) both;
 }
-.i15-count {
-  margin-top: 18px;
-  display: flex;
-  gap: 32px;
-  animation: introRise 1s 3.7s cubic-bezier(.2,.7,.2,1) both;
-}
-.i15-count span {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-}
-.i15-count strong {
-  font-size: 21px;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-}
-.i15-count small {
-  color: var(--sand);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-}
-
 /* =========================================================
    Phones
    ========================================================= */
@@ -245,12 +221,8 @@
   .i15-veil { height: var(--view); } /* its dark surface reaches far beyond its box */
   .i15-veil-note { top: calc(var(--view) / 2 + 7.6vw + 22px); font-size: 9px; letter-spacing: .4em; }
   .i15-copy { bottom: calc(var(--under-bar) + 56px); }
-  .i15-title { font-size: 88px; }
+  .i15-title { font-size: min(88px, 22.5vw); } /* "Bald in Chur" just fits on every phone */
   .i15-sub { font-size: 18px; }
-  .i15-count { gap: 22px; }
-  .i15-count span { gap: 6px; }
-  .i15-count strong { font-size: 18px; }
-  .i15-count small { font-size: 10px; letter-spacing: .16em; }
 }
 
 /* Safari on newer iPhones floats its address bar over the page. The hero runs on behind it,

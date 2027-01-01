@@ -4,6 +4,7 @@
 // Preview the others at /links?v=1 … /links?v=5.
 export const LINKS_VERSION = 4;
 
+// Texts that differ by language are written as { de: '…', en: '…' }.
 // Leave a value empty ('') and that link stays hidden,
 // so nobody lands on a dead button. Fill it in and the link appears.
 const INSTAGRAM_HANDLE = 'taerastudio';
@@ -21,7 +22,7 @@ const ALL_LINKS = [
     detail: `@${INSTAGRAM_HANDLE}`,
     href: INSTAGRAM_HANDLE && `https://www.instagram.com/${INSTAGRAM_HANDLE}/`,
   },
-  { id: 'email', label: 'Email', detail: EMAIL, href: EMAIL && `mailto:${EMAIL}` },
+  { id: 'email', label: { de: 'E-Mail', en: 'Email' }, detail: EMAIL, href: EMAIL && `mailto:${EMAIL}` },
   {
     id: 'tiktok',
     label: 'TikTok',
@@ -31,7 +32,7 @@ const ALL_LINKS = [
   {
     id: 'whatsapp',
     label: 'WhatsApp',
-    detail: 'Send us a message',
+    detail: { de: 'Schreib uns', en: 'Send us a message' },
     href: whatsappDigits && `https://wa.me/${whatsappDigits}`,
   },
 ];
